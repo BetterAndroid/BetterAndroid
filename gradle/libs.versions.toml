@@ -1,8 +1,8 @@
 [versions]
-agp = "9.3.3"
+agp = "9.5.3"
 kotlin = "2.4.21"
 compose = "1.10.3"
-dokka = "2.2.0"
+dokka = "2.3.0"
 maven-publish = "0.37.0"
 kavaref-bom = "1.1.1"
 androidx-core-ktx = "1.19.1"
@@ -18,7 +18,7 @@ constraintlayout = "2.2.2"
 androidx-test-ext-junit = "1.3.0"
 androidx-test-espresso-core = "3.7.0"
 junit = "4.13.2"
-android-lint = "32.4.1"
+android-lint = "32.5.3"
 
 [plugins]
 kotlin-multiplatform = { id = "org.jetbrains.kotlin.multiplatform", version.ref = "kotlin" }
