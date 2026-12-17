@@ -107,23 +107,43 @@ kotlin {
 
 > commonMain
 
-[Color → isBrightColor](kdoc://compose-extension/compose-extension/com.highcapable.betterandroid.compose.extension.ui/is-bright-color)
+[Color → isLight](kdoc://compose-extension/compose-extension/com.highcapable.betterandroid.compose.extension.ui/is-light)
 
-[Color → toHexColor](kdoc://compose-extension/compose-extension/com.highcapable.betterandroid.compose.extension.ui/to-hex-color)
+[Color → toHexString](kdoc://compose-extension/compose-extension/com.highcapable.betterandroid.compose.extension.ui/to-hex-string)
 
-[Color → mixColorOf](kdoc://compose-extension/compose-extension/com.highcapable.betterandroid.compose.extension.ui/mix-color-of)
-
-[Color → orNull](kdoc://compose-extension/compose-extension/com.highcapable.betterandroid.compose.extension.ui/or-null)
-
-[Color → toComposeColor](kdoc://compose-extension/compose-extension/com.highcapable.betterandroid.compose.extension.ui/to-compose-color)
+[Color → takeOrNull](kdoc://compose-extension/compose-extension/com.highcapable.betterandroid.compose.extension.ui/take-or-null)
 
 > desktopMain
 
-[Color → toPlatformColor](kdoc://compose-extension/compose-extension/com.highcapable.betterandroid.compose.extension.ui/[desktop]to-platform-color)
+[Color → toAwtColor](kdoc://compose-extension/compose-extension/com.highcapable.betterandroid.compose.extension.ui/to-awt-color)
+
+[Color → toComposeColor](kdoc://compose-extension/compose-extension/com.highcapable.betterandroid.compose.extension.ui/to-compose-color)
+
+[Color → isLight](kdoc://compose-extension/compose-extension/com.highcapable.betterandroid.compose.extension.ui/is-light)
+
+[Color → toHexString](kdoc://compose-extension/compose-extension/com.highcapable.betterandroid.compose.extension.ui/to-hex-string)
+
+[Color → compositeOver](kdoc://compose-extension/compose-extension/com.highcapable.betterandroid.compose.extension.ui/composite-over)
+
+[Color → luminance](kdoc://compose-extension/compose-extension/com.highcapable.betterandroid.compose.extension.ui/luminance)
+
+[Color → lerp](kdoc://compose-extension/compose-extension/com.highcapable.betterandroid.compose.extension.ui/lerp)
 
 > iosMain
 
-[Color → toPlatformColor](kdoc://compose-extension/compose-extension/com.highcapable.betterandroid.compose.extension.ui/[ios]to-platform-color)
+[Color → toUIColor](kdoc://compose-extension/compose-extension/com.highcapable.betterandroid.compose.extension.ui/to-u-i-color)
+
+[Color → toComposeColor](kdoc://compose-extension/compose-extension/com.highcapable.betterandroid.compose.extension.ui/to-compose-color)
+
+[Color → isLight](kdoc://compose-extension/compose-extension/com.highcapable.betterandroid.compose.extension.ui/is-light)
+
+[Color → toHexString](kdoc://compose-extension/compose-extension/com.highcapable.betterandroid.compose.extension.ui/to-hex-string)
+
+[Color → compositeOver](kdoc://compose-extension/compose-extension/com.highcapable.betterandroid.compose.extension.ui/composite-over)
+
+[Color → luminance](kdoc://compose-extension/compose-extension/com.highcapable.betterandroid.compose.extension.ui/luminance)
+
+[Color → lerp](kdoc://compose-extension/compose-extension/com.highcapable.betterandroid.compose.extension.ui/lerp)
 
 适用于 `Color` 的扩展。
 
@@ -133,7 +153,7 @@ Jetpack Compose 中的 `Color` 封装了颜色相关的实现，它解决了原�
 
 BetterAndroid 同样为 `Color` 提供了与在 [ui-extension → 颜色 (Color) 扩展](ui-extension.md#颜色-color-扩展) 中类似的扩展，使其更加易用。
 
-由于 `Color` 提供了 `alpha` 属性，所以原生中提供的 `toAlphaColor` 扩展在 `Color` 中已不再需要。
+由于 `Color` 提供了 `copy` 方法，所以原生中提供的 `withAlphaColor` 扩展在 `Color` 中已不再需要。
 
 下面是一些对颜色扩展的相关示例用法。
 
@@ -148,7 +168,7 @@ BetterAndroid 同样为 `Color` 提供了与在 [ui-extension → 颜色 (Color)
 val color = Color.White
 // 要判断其明亮程度，你只需要使用以下方法
 // 你肯定会得到一个 true，因为这是一个白色
-val isBright = color.isBrightColor
+val isLight = color.isLight
 ```
 
 将颜色转换为 HEX 字符串。
@@ -160,22 +180,16 @@ val isBright = color.isBrightColor
 val color = Color.White
 // 要将其转换为 HEX 字符串，你只需要使用以下方法
 // 将会得到一个包含透明度的 "#FFFFFFFF"
-val hexString = color.toHexColor()
+val hexString = color.toHexString()
+// 你还可以省略透明度，得到 "#FFFFFF"
+val rgbString = color.toHexString(includeAlpha = false)
 ```
 
-混合两个颜色。
+::: tip
 
-> 示例如下
+颜色会转换为 sRGB，`Color.Unspecified` 默认输出为 `"#00000000"`，省略透明度时输出为 `"#000000"`。
 
-```kotlin
-// 假设我们有以下颜色
-val color1 = Color.White
-val color2 = Color.Black
-// 你可以使用以下方法非常简单地将它们进行混合
-val mixColor = mixColorOf(color1, color2)
-// 你还可以设置混合的比率，默认为 0.5f
-val mixColor = mixColorOf(color1, color2, 0.2f)
-```
+:::
 
 判断 `Color` 是否未定义。
 
@@ -187,7 +201,7 @@ val mixColor = mixColorOf(color1, color2, 0.2f)
 // 假设我们有以下颜色
 val color = Color.Unspecified
 // 在此状态下将会返回 null，然后你就可以使用 ?: 传递在未定义情况下的默认值
-val myColor = color.orNull() ?: Color.White
+val myColor = color.takeOrNull() ?: Color.White
 ```
 
 在非 Android 平台中，你可以通过以下方式将对应的 `Color` 对象转换为平台的颜色对象。
@@ -197,15 +211,17 @@ val myColor = color.orNull() ?: Color.White
 ```kotlin
 // 假设我们有以下颜色
 val color = Color.White
-// 例如，你可以将其转换为 JavaFX 中的颜色对象
-val awtColor = color.toPlatformColor()
+// 例如，在 Desktop 中，你可以将其转换为 AWT 中的颜色对象
+val awtColor = color.toAwtColor()
 // 在 iOS 中，你可以将其转换为 UIColor 对象
-val uiColor = color.toPlatformColor()
+val uiColor = color.toUIColor()
 ```
 
 ::: tip
 
-在 Android 平台中，你可以使用 `Color.toArgb()` 方法将 `Color` 对象转换为 `Integer` 类型。
+颜色会转换为 sRGB，`Color.Unspecified` 转换为透明黑。
+
+你可以使用 `Color.toArgb` 方法将 `Color` 对象转换为 `Integer` 类型。
 
 :::
 
@@ -214,10 +230,10 @@ val uiColor = color.toPlatformColor()
 > 示例如下
 
 ```kotlin
-// 假设这是 JavaFX 中的颜色对象
+// 假设这是 AWT 中的颜色对象
 val awtColor = Color.WHITE
 // 假设这是 iOS 中的颜色对象
-val uiColor = UIColor.whiteColor()
+val uiColor = UIColor.whiteColor
 // 将其转换为 Compose 的 Color 对象
 val composeColor = awtColor.toComposeColor()
 val composeColor = uiColor.toComposeColor()
@@ -225,7 +241,41 @@ val composeColor = uiColor.toComposeColor()
 
 ::: tip
 
-在 Android 平台中，你可以使用类似 `Color(0xFFFFFFFF)` 的形式将 `Long` 类型的颜色转换为 `Color` 对象。
+你可以使用类似 `Color(0xFFFFFFFF)` 的形式将 `Long` 类型的颜色转换为 `Color` 对象。
+
+:::
+
+同样地，你可以直接对平台的颜色对象使用 `isLight`、`toHexString`、`compositeOver`、`luminance` 和 `lerp`。
+
+> 示例如下
+
+```kotlin
+// 假设这是 AWT 中的颜色对象
+val color1 = Color.WHITE
+val color2 = Color.BLACK
+// 将颜色叠加到背景颜色上
+val compositeColor = color1.compositeOver(color2)
+// 得到颜色的相对亮度
+val luminance = color1.luminance()
+// 在两个颜色之间进行线性插值
+val interpolatedColor = lerp(color1, color2, 0.5f)
+```
+
+```kotlin
+// 假设这是 iOS 中的颜色对象
+val color1 = UIColor.whiteColor
+val color2 = UIColor.blackColor
+// 将颜色叠加到背景颜色上
+val compositeColor = color1.compositeOver(color2)
+// 得到颜色的相对亮度
+val luminance = color1.luminance()
+// 在两个颜色之间进行线性插值
+val interpolatedColor = lerp(color1, color2, 0.5f)
+```
+
+::: tip
+
+当 `UIColor.getRed` 返回 `false` 时，`toComposeColor` 返回 `Color.Unspecified`，`isLight` 返回 `false`，`toHexString` 输出透明黑的 HEX 字符串。
 
 :::
 

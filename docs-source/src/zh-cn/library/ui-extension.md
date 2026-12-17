@@ -1530,30 +1530,23 @@ val isDarkMode = context.resources.configuration.isUiInNightMode
 
 ::: tip 本节内容
 
-[AttrState](kdoc://ui-extension/ui-extension/com.highcapable.betterandroid.ui.extension.graphics/-attr-state)
+[Color → isLightColor](kdoc://ui-extension/ui-extension/com.highcapable.betterandroid.ui.extension.graphics/is-light-color)
 
-基于 `ColorStateList` 的颜色状态。
+[Color → toHexColorString](kdoc://ui-extension/ui-extension/com.highcapable.betterandroid.ui.extension.graphics/to-hex-color-string)
 
-[Color → isBrightColor](kdoc://ui-extension/ui-extension/com.highcapable.betterandroid.ui.extension.graphics/is-bright-color)
+[Color → withAlphaColor](kdoc://ui-extension/ui-extension/com.highcapable.betterandroid.ui.extension.graphics/with-alpha-color)
 
-[Color → toHexColor](kdoc://ui-extension/ui-extension/com.highcapable.betterandroid.ui.extension.graphics/to-hex-color)
+[Color → toColorStateList](kdoc://ui-extension/ui-extension/com.highcapable.betterandroid.ui.extension.graphics/to-color-state-list)
 
-[Color → toAlphaColor](kdoc://ui-extension/ui-extension/com.highcapable.betterandroid.ui.extension.graphics/to-alpha-color)
+[Color → lerp](kdoc://ui-extension/ui-extension/com.highcapable.betterandroid.ui.extension.graphics/lerp)
 
-[Color → mixColorOf](kdoc://ui-extension/ui-extension/com.highcapable.betterandroid.ui.extension.graphics/mix-color-of)
-
-[Color → toNormalColorStateList](kdoc://ui-extension/ui-extension/com.highcapable.betterandroid.ui.extension.graphics/to-normal-color-state-list)
-
-[Color → toNullableColorStateList](kdoc://ui-extension/ui-extension/com.highcapable.betterandroid.ui.extension.graphics/to-nullable-color-state-list)
-
-[Color → ColorStateList](kdoc://ui-extension/ui-extension/com.highcapable.betterandroid.ui.extension.graphics/-color-state-list)
+[Color → colorStateListOf](kdoc://ui-extension/ui-extension/com.highcapable.betterandroid.ui.extension.graphics/color-state-list-of)
 
 适用于颜色的扩展。
 
 :::
 
-颜色在 Android 中是以 `Integer` (整型) 的形式存在的，虽然存在一个名为 `Color` 的类对其进行封装，但是很多方法都是在高版本的系统中添加的且 `androidx` 也没有针对其特定的兼容实现，
-在代码上下文中传递的对象通常也是直接使用 `Integer`。
+颜色在 Android 中是以 `Integer` (整型) 的形式存在的，虽然存在一个名为 `Color` 的类对其进行封装，但是很多方法都是在高版本的系统中添加的，在代码上下文中传递的对象通常也是直接使用 `Integer`。
 
 BetterAndroid 没有理由且无任何必要重新设计一个封装类来管理颜色，于是 BetterAndroid 仅针对 `Integer` 类型提供了相关扩展。
 
@@ -1572,7 +1565,7 @@ BetterAndroid 没有理由且无任何必要重新设计一个封装类来管理
 val color = Color.WHITE
 // 要判断其明亮程度，你只需要使用以下方法
 // 你肯定会得到一个 true，因为这是一个白色
-val isBright = color.isBrightColor
+val isLight = color.isLightColor
 ```
 
 将颜色转换为 HEX 字符串。
@@ -1584,7 +1577,9 @@ val isBright = color.isBrightColor
 val color = Color.WHITE
 // 要将其转换为 HEX 字符串，你只需要使用以下方法
 // 将会得到一个包含透明度的 "#FFFFFFFF"
-val hexString = color.toHexColor()
+val hexString = color.toHexColorString()
+// 你还可以省略透明度，得到 "#FFFFFF"
+val rgbString = color.toHexColorString(includeAlpha = false)
 ```
 
 设置当前颜色的透明度。
@@ -1595,12 +1590,12 @@ val hexString = color.toHexColor()
 // 假设我们有以下颜色
 val color = Color.WHITE
 // 你可以使用 0f-1f 的浮点数来设置透明度
-val alphaColor = color.toAlphaColor(0.5f)
+val alphaColor = color.withAlphaColor(0.5f)
 // 你还可以使用 0-255 的整数来设置透明度
-val alphaColor = color.toAlphaColor(127)
+val alphaColor = color.withAlphaColor(127)
 ```
 
-混合两个颜色。
+在两个颜色之间进行线性插值。
 
 > 示例如下
 
@@ -1608,10 +1603,10 @@ val alphaColor = color.toAlphaColor(127)
 // 假设我们有以下颜色
 val color1 = Color.WHITE
 val color2 = Color.BLACK
-// 你可以使用以下方法非常简单地将它们进行混合
-val mixColor = mixColorOf(color1, color2)
-// 你还可以设置混合的比率，默认为 0.5f
-val mixColor = mixColorOf(color1, color2, 0.2f)
+// 你可以使用以下方法非常简单地在它们之间进行线性插值
+val interpolatedColor = lerp(color1, color2, 0.5f)
+// 你还可以设置插值的比例
+val interpolatedColor = lerp(color1, color2, 0.2f)
 ```
 
 BetterAndroid 也同样为 `ColorStateList` 提供了一些扩展功能。
@@ -1624,20 +1619,20 @@ BetterAndroid 也同样为 `ColorStateList` 提供了一些扩展功能。
 // 假设我们有以下颜色
 val color = Color.WHITE
 // 使用以下方法将其转换为一个拥有默认颜色的 ColorStateList
-val colorStateList = color.toNormalColorStateList()
-// 你还可以转换为一个在颜色为透明时返回 null 的 ColorStateList
-val colorStateList = color.toNullableColorStateList()
+val colorStateList = color.toColorStateList()
+// 你还可以转换为一个在颜色为 Color.TRANSPARENT 时返回 null 的 ColorStateList
+val colorStateList = color.takeIf { it != Color.TRANSPARENT }?.toColorStateList()
 ```
 
-你还可以通过 `AttrState` 手动创建一个 `ColorStateList`。
+你还可以通过系统状态属性手动创建一个 `ColorStateList`。
 
 > 示例如下
 
 ```kotlin
-val colorStateList = ColorStateList(
-    AttrState.CHECKED to Color.WHITE,
-    AttrState.PRESSED to Color.BLACK,
-    AttrState.NORMAL to Color.TRANSPARENT
+val colorStateList = colorStateListOf(
+    intArrayOf(android.R.attr.state_checked) to Color.WHITE,
+    intArrayOf(android.R.attr.state_pressed) to Color.BLACK,
+    defaultColor = Color.TRANSPARENT
 )
 ```
 

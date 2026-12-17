@@ -1591,23 +1591,17 @@ val isDarkMode = context.resources.configuration.isUiInNightMode
 
 ::: tip Contents of This Section
 
-[AttrState](kdoc://ui-extension/ui-extension/com.highcapable.betterandroid.ui.extension.graphics/-attr-state)
+[Color → isLightColor](kdoc://ui-extension/ui-extension/com.highcapable.betterandroid.ui.extension.graphics/is-light-color)
 
-Color state based on `ColorStateList`.
+[Color → toHexColorString](kdoc://ui-extension/ui-extension/com.highcapable.betterandroid.ui.extension.graphics/to-hex-color-string)
 
-[Color → isBrightColor](kdoc://ui-extension/ui-extension/com.highcapable.betterandroid.ui.extension.graphics/is-bright-color)
+[Color → withAlphaColor](kdoc://ui-extension/ui-extension/com.highcapable.betterandroid.ui.extension.graphics/with-alpha-color)
 
-[Color → toHexColor](kdoc://ui-extension/ui-extension/com.highcapable.betterandroid.ui.extension.graphics/to-hex-color)
+[Color → toColorStateList](kdoc://ui-extension/ui-extension/com.highcapable.betterandroid.ui.extension.graphics/to-color-state-list)
 
-[Color → toAlphaColor](kdoc://ui-extension/ui-extension/com.highcapable.betterandroid.ui.extension.graphics/to-alpha-color)
+[Color → lerp](kdoc://ui-extension/ui-extension/com.highcapable.betterandroid.ui.extension.graphics/lerp)
 
-[Color → mixColorOf](kdoc://ui-extension/ui-extension/com.highcapable.betterandroid.ui.extension.graphics/mix-color-of)
-
-[Color → toNormalColorStateList](kdoc://ui-extension/ui-extension/com.highcapable.betterandroid.ui.extension.graphics/to-normal-color-state-list)
-
-[Color → toNullableColorStateList](kdoc://ui-extension/ui-extension/com.highcapable.betterandroid.ui.extension.graphics/to-nullable-color-state-list)
-
-[Color → ColorStateList](kdoc://ui-extension/ui-extension/com.highcapable.betterandroid.ui.extension.graphics/-color-state-list)
+[Color → colorStateListOf](kdoc://ui-extension/ui-extension/com.highcapable.betterandroid.ui.extension.graphics/color-state-list-of)
 
 Extensions for color.
 
@@ -1615,7 +1609,7 @@ Extensions for color.
 
 Color exists in the form of `Integer` in Android.
 
-Although there is a class named `Color` to encapsulate it, many methods are added in higher versions of the system and `androidx` is no specific compatible implementation for it,
+Although there is a class named `Color` to encapsulate it, many methods are added in higher versions of the system,
 objects passed in code context are also usually passed directly using `Integer`.
 
 BetterAndroid has no reason and no need to redesign a wrapper class to manage colors, so BetterAndroid only provides relevant extensions for the `Integer` type.
@@ -1635,7 +1629,7 @@ This is useful when you need to decide whether to use dark text based on how bri
 val color = Color.WHITE
 // To determine how bright it is, you just need to use the following method.
 // You will definitely get a true because this is a white color.
-val isBright = color.isBrightColor
+val isLight = color.isLightColor
 ```
 
 Convert color to HEX string.
@@ -1647,7 +1641,9 @@ Convert color to HEX string.
 val color = Color.WHITE
 // To convert it to a HEX string you just need to use the following method.
 // You will get a "#FFFFFFFF" with transparency.
-val hexString = color.toHexColor()
+val hexString = color.toHexColorString()
+// You can also omit transparency to get "#FFFFFF".
+val rgbString = color.toHexColorString(includeAlpha = false)
 ```
 
 Set the transparency of the current color.
@@ -1658,12 +1654,12 @@ Set the transparency of the current color.
 // Assume we have the following colors.
 val color = Color.WHITE
 // You can use a floating point number from 0f-1f to set transparency.
-val alphaColor = color.toAlphaColor(0.5f)
+val alphaColor = color.withAlphaColor(0.5f)
 // You can also use an integer from 0-255 to set transparency.
-val alphaColor = color.toAlphaColor(127)
+val alphaColor = color.withAlphaColor(127)
 ```
 
-Mix two colors.
+Linearly interpolate between two colors.
 
 > The following example
 
@@ -1671,10 +1667,10 @@ Mix two colors.
 // Assume we have the following colors.
 val color1 = Color.WHITE
 val color2 = Color.BLACK
-// You can mix them very easily using.
-val mixColor = mixColorOf(color1, color2)
-// You can also set the mixing ratio, the default is 0.5f.
-val mixColor = mixColorOf(color1, color2, 0.2f)
+// You can linearly interpolate between them very easily using the following method.
+val interpolatedColor = lerp(color1, color2, 0.5f)
+// You can also set the interpolation fraction.
+val interpolatedColor = lerp(color1, color2, 0.2f)
 ```
 
 BetterAndroid also provides some extended functions for `ColorStateList`.
@@ -1687,20 +1683,20 @@ You can quickly convert existing colors to a `ColorStateList` with default color
 // Assume we have the following colors.
 val color = Color.WHITE
 // Convert it to a ColorStateList with default colors using the following method.
-val colorStateList = color.toNormalColorStateList()
-// You can also convert to a ColorStateList that returns null when the color is transparent.
-val colorStateList = color.toNullableColorStateList()
+val colorStateList = color.toColorStateList()
+// You can also convert to a ColorStateList that returns null when the color is Color.TRANSPARENT.
+val colorStateList = color.takeIf { it != Color.TRANSPARENT }?.toColorStateList()
 ```
 
-You can also manually create a `ColorStateList` via `AttrState`.
+You can also manually create a `ColorStateList` via platform state attributes.
 
 > The following example
 
 ```kotlin
-val colorStateList = ColorStateList(
-    AttrState.CHECKED to Color.WHITE,
-    AttrState.PRESSED to Color.BLACK,
-    AttrState.NORMAL to Color.TRANSPARENT
+val colorStateList = colorStateListOf(
+    intArrayOf(android.R.attr.state_checked) to Color.WHITE,
+    intArrayOf(android.R.attr.state_pressed) to Color.BLACK,
+    defaultColor = Color.TRANSPARENT
 )
 ```
 
