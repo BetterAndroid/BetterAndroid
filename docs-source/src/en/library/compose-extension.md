@@ -546,7 +546,7 @@ val myVector = ImageVector(
 
 > commonMain
 
-[Unit → orNull](kdoc://compose-extension/compose-extension/com.highcapable.betterandroid.compose.extension.ui/or-null)
+[Unit → takeOrNull](kdoc://compose-extension/compose-extension/com.highcapable.betterandroid.compose.extension.ui/take-or-null)
 
 Extensions for `Unit`.
 
@@ -554,9 +554,9 @@ Extensions for `Unit`.
 
 In all units that can use `isSpecified` for judgment, Jetpack Compose provides the `takeOrElse` method, but it is not concise and easy to understand.
 
-So BetterAndroid provides the `orNull` method for this, you can use it to get an object that can be `null` in this state.
+So BetterAndroid provides the `takeOrNull` method for this, you can use it to get an object that can be `null` in this state.
 
-Below is a comparison of using `takeOrElse` versus `orNull`.
+Below is a comparison of using `takeOrElse` versus `takeOrNull`.
 
 > The following example
 
@@ -567,12 +567,12 @@ val sp: TextUnit
 // Use takeOrElse.
 val dpValue = dp.takeOrElse { 10.dp }
 val spValue = sp.takeOrElse { 10.sp }
-// Use orNull.
-val dpValue = dp.orNull() ?: 10.dp
-val spValue = sp.orNull() ?: 10.sp
+// Use takeOrNull.
+val dpValue = dp.takeOrNull() ?: 10.dp
+val spValue = sp.takeOrNull() ?: 10.sp
 ```
 
-You will find that `orNull` is more concise and easier to understand.
+You will find that `takeOrNull` is more concise and easier to understand.
 
 ### Adaptive Layout
 

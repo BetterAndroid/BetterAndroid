@@ -539,7 +539,7 @@ val myVector = ImageVector(
 
 > commonMain
 
-[Unit → orNull](kdoc://compose-extension/compose-extension/com.highcapable.betterandroid.compose.extension.ui/or-null)
+[Unit → takeOrNull](kdoc://compose-extension/compose-extension/com.highcapable.betterandroid.compose.extension.ui/take-or-null)
 
 适用于 `Unit` 的扩展。
 
@@ -547,9 +547,9 @@ val myVector = ImageVector(
 
 在所有能够使用 `isSpecified` 进行判断的单位中，Jetpack Compose 都提供了 `takeOrElse` 方法，但是它并不简洁且不容易理解。
 
-于是 BetterAndroid 为此提供了 `orNull` 方法，你可以使用它来得到一个可在此状态下为 `null` 的对象。
+于是 BetterAndroid 为此提供了 `takeOrNull` 方法，你可以使用它来得到一个可在此状态下为 `null` 的对象。
 
-下面是使用 `takeOrElse` 与 `orNull` 的对比。
+下面是使用 `takeOrElse` 与 `takeOrNull` 的对比。
 
 > 示例如下
 
@@ -560,12 +560,12 @@ val sp: TextUnit
 // 使用 takeOrElse
 val dpValue = dp.takeOrElse { 10.dp }
 val spValue = sp.takeOrElse { 10.sp }
-// 使用 orNull
-val dpValue = dp.orNull() ?: 10.dp
-val spValue = sp.orNull() ?: 10.sp
+// 使用 takeOrNull
+val dpValue = dp.takeOrNull() ?: 10.dp
+val spValue = sp.takeOrNull() ?: 10.sp
 ```
 
-你会发现 `orNull` 的写法更加简洁，而且更容易理解。
+你会发现 `takeOrNull` 的写法更加简洁，而且更容易理解。
 
 ### 自适应布局 (Adaptive Layout)
 
