@@ -1595,7 +1595,7 @@ val alphaColor = color.withAlphaColor(0.5f)
 val alphaColor = color.withAlphaColor(127)
 ```
 
-在两个颜色之间进行线性插值。
+BetterAndroid 提供了 Jetpack Compose 风格的 `lerp`，让原生 Android 开发也能以相近的方式在两个颜色之间进行线性插值。
 
 > 示例如下
 

@@ -1659,7 +1659,7 @@ val alphaColor = color.withAlphaColor(0.5f)
 val alphaColor = color.withAlphaColor(127)
 ```
 
-Linearly interpolate between two colors.
+BetterAndroid provides Jetpack Compose style `lerp`, allowing native Android development to linearly interpolate between two colors in a similar way.
 
 > The following example
 
