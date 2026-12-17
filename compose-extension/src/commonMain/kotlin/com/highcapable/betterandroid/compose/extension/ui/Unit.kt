@@ -41,7 +41,7 @@ import androidx.compose.ui.unit.isSpecified
  * @return [Dp] or null.
  */
 @Stable
-fun Dp.orNull() = if (isSpecified) this else null
+fun Dp.takeOrNull() = if (isSpecified) this else null
 
 /**
  * [DpSize] extension, if [DpSize] is not specified, return null.
@@ -49,7 +49,7 @@ fun Dp.orNull() = if (isSpecified) this else null
  * @return [DpSize] or null.
  */
 @Stable
-fun DpSize.orNull() = if (isSpecified) this else null
+fun DpSize.takeOrNull() = if (isSpecified) this else null
 
 /**
  * [TextUnit] extension, if [TextUnit] is not specified, return null.
@@ -57,7 +57,7 @@ fun DpSize.orNull() = if (isSpecified) this else null
  * @return [TextUnit] or null.
  */
 @Stable
-fun TextUnit.orNull() = if (isSpecified) this else null
+fun TextUnit.takeOrNull() = if (isSpecified) this else null
 
 /**
  * [Size] extension, if [Size] is not specified, return null.
@@ -65,7 +65,7 @@ fun TextUnit.orNull() = if (isSpecified) this else null
  * @return [Size] or null.
  */
 @Stable
-fun Size.orNull() = if (isSpecified) this else null
+fun Size.takeOrNull() = if (isSpecified) this else null
 
 /**
  * [Offset] extension, if [Offset] is not specified, return null.
@@ -73,7 +73,7 @@ fun Size.orNull() = if (isSpecified) this else null
  * @return [Offset] or null.
  */
 @Stable
-fun Offset.orNull() = if (isSpecified) this else null
+fun Offset.takeOrNull() = if (isSpecified) this else null
 
 /**
  * [DpOffset] extension, if [DpOffset] is not specified, return null.
@@ -81,7 +81,7 @@ fun Offset.orNull() = if (isSpecified) this else null
  * @return [DpOffset] or null.
  */
 @Stable
-fun DpOffset.orNull() = if (isSpecified) this else null
+fun DpOffset.takeOrNull() = if (isSpecified) this else null
 
 /**
  * [ScaleFactor] extension, if [ScaleFactor] is not specified, return null.
@@ -89,4 +89,71 @@ fun DpOffset.orNull() = if (isSpecified) this else null
  * @return [ScaleFactor] or null.
  */
 @Stable
-fun ScaleFactor.orNull() = if (isSpecified) this else null
+fun ScaleFactor.takeOrNull() = if (isSpecified) this else null
+
+// region Deprecated functions for backward compatibility
+
+/**
+ * [Dp] extension, if [Dp] is not specified, return null.
+ *
+ * - Use [takeOrNull] instead.
+ */
+@Deprecated(message = "Use takeOrNull instead.", replaceWith = ReplaceWith("takeOrNull()"))
+@Stable
+fun Dp.orNull() = takeOrNull()
+
+/**
+ * [DpSize] extension, if [DpSize] is not specified, return null.
+ *
+ * - Use [takeOrNull] instead.
+ */
+@Deprecated(message = "Use takeOrNull instead.", replaceWith = ReplaceWith("takeOrNull()"))
+@Stable
+fun DpSize.orNull() = takeOrNull()
+
+/**
+ * [TextUnit] extension, if [TextUnit] is not specified, return null.
+ *
+ * - Use [takeOrNull] instead.
+ */
+@Deprecated(message = "Use takeOrNull instead.", replaceWith = ReplaceWith("takeOrNull()"))
+@Stable
+fun TextUnit.orNull() = takeOrNull()
+
+/**
+ * [Size] extension, if [Size] is not specified, return null.
+ *
+ * - Use [takeOrNull] instead.
+ */
+@Deprecated(message = "Use takeOrNull instead.", replaceWith = ReplaceWith("takeOrNull()"))
+@Stable
+fun Size.orNull() = takeOrNull()
+
+/**
+ * [Offset] extension, if [Offset] is not specified, return null.
+ *
+ * - Use [takeOrNull] instead.
+ */
+@Deprecated(message = "Use takeOrNull instead.", replaceWith = ReplaceWith("takeOrNull()"))
+@Stable
+fun Offset.orNull() = takeOrNull()
+
+/**
+ * [DpOffset] extension, if [DpOffset] is not specified, return null.
+ *
+ * - Use [takeOrNull] instead.
+ */
+@Deprecated(message = "Use takeOrNull instead.", replaceWith = ReplaceWith("takeOrNull()"))
+@Stable
+fun DpOffset.orNull() = takeOrNull()
+
+/**
+ * [ScaleFactor] extension, if [ScaleFactor] is not specified, return null.
+ *
+ * - Use [takeOrNull] instead.
+ */
+@Deprecated(message = "Use takeOrNull instead.", replaceWith = ReplaceWith("takeOrNull()"))
+@Stable
+fun ScaleFactor.orNull() = takeOrNull()
+
+// endregion
