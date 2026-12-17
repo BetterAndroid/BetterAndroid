@@ -25,57 +25,46 @@ package com.highcapable.betterandroid.compose.extension.ui
 
 import androidx.compose.runtime.Stable
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.colorspace.ColorSpaces
 import androidx.compose.ui.graphics.isSpecified
 import androidx.compose.ui.graphics.isUnspecified
+import androidx.compose.ui.graphics.lerp
+import androidx.compose.ui.graphics.luminance
+import androidx.compose.ui.graphics.toArgb
 
 /**
- * Determine whether the current color is a bright tone.
+ * Determine whether the current color is a light tone after conversion to sRGB.
+ *
+ * - Note: [Color.Unspecified] returns false. Alpha is ignored.
+ * @see Color.luminance
  * @receiver the current color.
  * @return [Boolean]
  */
 @Stable
-val Color.isBrightColor get() = runCatching {
-    if (isUnspecified) return@runCatching false
-
-    ((299 * red + 587 * green + 114 * blue) / 1000) >= 0.5f
-}.getOrNull() ?: false
+val Color.isLight get() = isSpecified && convert(ColorSpaces.Srgb).luminance() > 0.5f
 
 /**
- * Convert [Color] to hex string.
+ * Convert [Color] to an uppercase sRGB hex string.
+ *
+ * - Note: [Color.Unspecified] is represented as transparent black.
+ * @see Color.toArgb
  * @receiver the current color.
+ * @param includeAlpha whether to output `#AARRGGBB` instead of `#RRGGBB`, default is true.
  * @return [String]
  */
 @Stable
-fun Color.toHexColor() = runCatching {
-    if (isUnspecified) return@runCatching "#00000000"
+fun Color.toHexString(includeAlpha: Boolean = true): String {
+    val argb = if (isUnspecified) 0 else toArgb()
+    val value = if (includeAlpha) argb else argb and 0x00FFFFFF
 
-    val a = (alpha * 255).toInt().toString(16).padStart(2, '0')
-    val r = (red * 255).toInt().toString(16).padStart(2, '0')
-    val g = (green * 255).toInt().toString(16).padStart(2, '0')
-    val b = (blue * 255).toInt().toString(16).padStart(2, '0')
-
-    "#${a.uppercase()}${r.uppercase()}${g.uppercase()}${b.uppercase()}"
-}.getOrNull() ?: "#00000000"
-
-/**
- * Mix two colors.
- * @param color1 the first color.
- * @param color2 the second color.
- * @param ratio the mixing ratio, default 0.5f.
- * @return [Color] mixed color.
- */
-@Stable
-fun mixColorOf(color1: Color, color2: Color, ratio: Float = 0.5f): Color {
-    if (color1.isUnspecified || color2.isUnspecified) return Color.Unspecified
-
-    val inverseRatio = 1 - ratio
-
-    return Color(
-        alpha = color1.alpha * inverseRatio + color2.alpha * ratio,
-        red = color1.red * inverseRatio + color2.red * ratio,
-        green = color1.green * inverseRatio + color2.green * ratio,
-        blue = color1.blue * inverseRatio + color2.blue * ratio
-    )
+    return value.toHexString(HexFormat {
+        upperCase = true
+        number {
+            prefix = "#"
+            removeLeadingZeros = true
+            minLength = if (includeAlpha) 8 else 6
+        }
+    })
 }
 
 /**
@@ -84,4 +73,51 @@ fun mixColorOf(color1: Color, color2: Color, ratio: Float = 0.5f): Color {
  * @return [Color] or null.
  */
 @Stable
-fun Color.orNull() = if (isSpecified) this else null
+fun Color.takeOrNull() = if (isSpecified) this else null
+
+// region Deprecated properties and functions for backward compatibility
+
+/**
+ * Determine whether the current color is a bright tone.
+ *
+ * - Use [isLight] instead.
+ */
+@Deprecated(message = "Use isLight instead.", replaceWith = ReplaceWith("isLight"))
+@Stable
+val Color.isBrightColor get() = isLight
+
+/**
+ * Convert [Color] to hex string.
+ *
+ * - Use [toHexString] instead.
+ */
+@Deprecated(message = "Use toHexString instead.", replaceWith = ReplaceWith("toHexString()"))
+@Stable
+fun Color.toHexColor() = toHexString()
+
+/**
+ * Mix two colors.
+ *
+ * - Use [lerp] instead.
+ * @see lerp
+ */
+@Deprecated(
+    message = "Use lerp instead.",
+    replaceWith = ReplaceWith(
+        expression = "lerp(color1, color2, ratio)",
+        imports = ["androidx.compose.ui.graphics.lerp"]
+    )
+)
+@Stable
+fun mixColorOf(color1: Color, color2: Color, ratio: Float = 0.5f) = lerp(color1, color2, ratio)
+
+/**
+ * [Color] extension, if [Color] is not specified, return null.
+ *
+ * - Use [takeOrNull] instead.
+ */
+@Deprecated(message = "Use takeOrNull instead.", replaceWith = ReplaceWith("takeOrNull()"))
+@Stable
+fun Color.orNull() = takeOrNull()
+
+// endregion

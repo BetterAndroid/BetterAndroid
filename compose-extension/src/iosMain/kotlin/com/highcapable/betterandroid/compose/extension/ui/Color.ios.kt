@@ -25,43 +25,52 @@ package com.highcapable.betterandroid.compose.extension.ui
 
 import androidx.compose.runtime.Stable
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.colorspace.ColorSpaces
+import androidx.compose.ui.graphics.compositeOver
 import androidx.compose.ui.graphics.isSpecified
+import androidx.compose.ui.graphics.lerp
+import androidx.compose.ui.graphics.luminance
 import kotlinx.cinterop.alloc
-import kotlinx.cinterop.nativeHeap
+import kotlinx.cinterop.memScoped
 import kotlinx.cinterop.ptr
 import kotlinx.cinterop.value
 import platform.CoreGraphics.CGFloatVar
 import platform.UIKit.UIColor
 
 /**
- * Convert [Color] to [UIColor].
+ * Convert [Color] to an sRGB [UIColor].
+ *
+ * - Note: [Color.Unspecified] is represented as transparent black.
+ * @see Color.convert
  * @receiver the current color.
  * @return [UIColor]
  */
 @Stable
-fun Color.toPlatformColor() =
-    if (isSpecified) UIColor(
+fun Color.toUIColor() = if (isSpecified) convert(ColorSpaces.Srgb).run {
+    UIColor(
         red = red.toDouble(),
         green = green.toDouble(),
         blue = blue.toDouble(),
         alpha = alpha.toDouble()
-    ) else DefaultPlatformColor
+    )
+} else DefaultPlatformColor
 
 /**
  * Convert [UIColor] to [Color].
  *
- * - Note: If the [UIColor.getRed] returns false, the [Color.Unspecified] will be returned.
+ * - Note: If [UIColor.getRed] returns false, [Color.Unspecified] will be returned.
+ * @see UIColor.getRed
  * @receiver the current color.
  * @return [Color]
  */
 @Stable
-fun UIColor.toComposeColor(): Color {
-    val red = nativeHeap.alloc<CGFloatVar>()
-    val green = nativeHeap.alloc<CGFloatVar>()
-    val blue = nativeHeap.alloc<CGFloatVar>()
-    val alpha = nativeHeap.alloc<CGFloatVar>()
+fun UIColor.toComposeColor() = memScoped {
+    val red = alloc<CGFloatVar>()
+    val green = alloc<CGFloatVar>()
+    val blue = alloc<CGFloatVar>()
+    val alpha = alloc<CGFloatVar>()
 
-    return if (getRed(red.ptr, green.ptr, blue.ptr, alpha.ptr)) Color(
+    if (getRed(red.ptr, green.ptr, blue.ptr, alpha.ptr)) Color(
         red = red.value.toFloat(),
         green = green.value.toFloat(),
         blue = blue.value.toFloat(),
@@ -70,31 +79,96 @@ fun UIColor.toComposeColor(): Color {
 }
 
 /**
- * Determine whether the current color is a bright tone.
+ * Determine whether the current color is a light tone in sRGB.
+ *
+ * - Note: If [UIColor.getRed] returns false, false will be returned.
  * @receiver the current color.
  * @return [Boolean]
  */
 @Stable
-val UIColor.isBrightColor get() = toComposeColor().isBrightColor
+val UIColor.isLight get() = toComposeColor().isLight
 
 /**
- * Convert [UIColor] to hex string.
+ * Convert [UIColor] to an uppercase sRGB hex string.
+ *
+ * - Note: If [UIColor.getRed] returns false, the hex string of transparent black will be returned.
  * @receiver the current color.
+ * @param includeAlpha whether to output `#AARRGGBB` instead of `#RRGGBB`, default is true.
  * @return [String]
  */
 @Stable
-fun UIColor.toHexColor() = toComposeColor().toHexColor()
+fun UIColor.toHexString(includeAlpha: Boolean = true) = toComposeColor().toHexString(includeAlpha)
 
 /**
- * Mix two colors.
- * @param color1 the first color.
- * @param color2 the second color.
- * @param ratio the mixing ratio, default 0.5f.
- * @return [UIColor] mixed color.
+ * Composites [this] color on top of [background] using the Porter-Duff 'source over' mode.
+ * @see Color.compositeOver
+ * @receiver the foreground color.
+ * @param background the background color.
+ * @return [UIColor]
  */
 @Stable
-fun mixColorOf(color1: UIColor, color2: UIColor, ratio: Float = 0.5f) =
-    mixColorOf(color1.toComposeColor(), color2.toComposeColor(), ratio).toPlatformColor()
+fun UIColor.compositeOver(background: UIColor) = toComposeColor().compositeOver(background.toComposeColor()).toUIColor()
+
+/**
+ * Returns the relative luminance of this color.
+ * @see Color.luminance
+ * @receiver the current color.
+ * @return [Float]
+ */
+@Stable
+fun UIColor.luminance() = toComposeColor().luminance()
+
+/**
+ * Linear interpolate between two colors.
+ * @see lerp
+ * @param start the starting color.
+ * @param stop the ending color.
+ * @param fraction the interpolation fraction.
+ * @return [UIColor]
+ */
+@Stable
+fun lerp(start: UIColor, stop: UIColor, fraction: Float) = lerp(start.toComposeColor(), stop.toComposeColor(), fraction).toUIColor()
 
 /** Default platform color. */
 private val DefaultPlatformColor = UIColor(red = 0.0, green = 0.0, blue = 0.0, alpha = 0.0)
+
+// region Deprecated properties and functions for backward compatibility
+
+/**
+ * Convert [Color] to [UIColor].
+ *
+ * - Use [toUIColor] instead.
+ */
+@Deprecated(message = "Use toUIColor instead.", replaceWith = ReplaceWith("toUIColor()"))
+@Stable
+fun Color.toPlatformColor() = toUIColor()
+
+/**
+ * Determine whether the current color is a bright tone.
+ *
+ * - Use [isLight] instead.
+ */
+@Deprecated(message = "Use isLight instead.", replaceWith = ReplaceWith("isLight"))
+@Stable
+val UIColor.isBrightColor get() = isLight
+
+/**
+ * Convert [UIColor] to hex string.
+ *
+ * - Use [toHexString] instead.
+ */
+@Deprecated(message = "Use toHexString instead.", replaceWith = ReplaceWith("toHexString()"))
+@Stable
+fun UIColor.toHexColor() = toHexString()
+
+/**
+ * Mix two colors.
+ *
+ * - Use [lerp] instead.
+ * @see lerp
+ */
+@Deprecated(message = "Use lerp instead.", replaceWith = ReplaceWith("lerp(color1, color2, ratio)"))
+@Stable
+fun mixColorOf(color1: UIColor, color2: UIColor, ratio: Float = 0.5f) = lerp(color1, color2, ratio)
+
+// endregion

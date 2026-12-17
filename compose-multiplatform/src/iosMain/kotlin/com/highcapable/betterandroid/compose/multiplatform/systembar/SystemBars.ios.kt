@@ -33,8 +33,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.uikit.LocalUIViewController
 import com.highcapable.betterandroid.compose.extension.ui.toComposeColor
-import com.highcapable.betterandroid.compose.extension.ui.toPlatformColor
-import com.highcapable.betterandroid.compose.multiplatform.platform.AppComponentUIViewController
+import com.highcapable.betterandroid.compose.extension.ui.toUIColor
 import com.highcapable.betterandroid.compose.multiplatform.platform.systembar.SystemBarsController
 import com.highcapable.betterandroid.compose.multiplatform.platform.systembar.style.SystemBarStyle
 import com.highcapable.betterandroid.compose.multiplatform.platform.systembar.type.SystemBarBehavior
@@ -208,7 +207,7 @@ private fun SystemBarBehavior.toPlatformExpect() = when (this) {
  * @receiver [PlatformSystemBarStyle]
  * @return [SystemBarStyle]
  */
-private fun PlatformSystemBarStyle.toPlatformActual() = SystemBarStyle(color.toPlatformColor(), darkContent)
+private fun PlatformSystemBarStyle.toPlatformActual() = SystemBarStyle(color.toUIColor(), darkContent)
 
 /**
  * Convert [SystemBarStyle] to [PlatformSystemBarStyle].

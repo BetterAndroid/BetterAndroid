@@ -27,161 +27,332 @@ package com.highcapable.betterandroid.ui.extension.graphics
 import android.content.res.ColorStateList
 import android.graphics.Color
 import androidx.annotation.ColorInt
+import androidx.core.graphics.ColorUtils
+import kotlin.math.roundToInt
 import android.R as Android_R
 
 /**
- * Determine whether the current color is a bright tone.
+ * Determine whether the current color is a light tone.
+ * @see ColorUtils.calculateLuminance
  * @receiver the current color.
  * @return [Boolean]
  */
-val @receiver:ColorInt Int.isBrightColor get() = runCatching {
-    (1 - (0.299 * Color.red(this) + 0.587 * Color.green(this) + 0.114 * Color.blue(this)) / 255) < 0.5
-}.getOrNull() ?: false
+val @receiver:ColorInt Int.isLightColor get() = ColorUtils.calculateLuminance(this) > 0.5
 
 /**
- * Convert integer color to hex string.
+ * Convert integer color to an uppercase hex string.
  * @receiver the current color.
+ * @param includeAlpha whether to output `#AARRGGBB` instead of `#RRGGBB`, default is true.
  * @return [String]
  */
-@JvmName("convertToHexColor")
-fun @receiver:ColorInt Int.toHexColor() = runCatching {
-    var r = Integer.toHexString(Color.red(this))
-    var g = Integer.toHexString(Color.green(this))
-    var b = Integer.toHexString(Color.blue(this))
-
-    r = if (r.length == 1) "0$r" else r
-    g = if (g.length == 1) "0$g" else g
-    b = if (b.length == 1) "0$b" else b
-
-    buildString {
-        append("#")
-        append(r.uppercase())
-        append(g.uppercase())
-        append(b.uppercase())
-    }
-}.getOrNull() ?: "#00000000"
-
-/**
- * Use (0.0f - 1.0f) to modify color transparency.
- * @receiver the current color.
- * @param value the transparency (0.0f - 1.0f).
- * @return [Int] modified color.
- */
-@JvmName("convertToAlphaColor")
-fun @receiver:ColorInt Int.toAlphaColor(value: Float) = runCatching {
-    (255.coerceAtMost(0.coerceAtLeast((value.coerceIn(0f, 1f) * 255).toInt())) shl 24) + (0x00ffffff and this)
-}.getOrNull() ?: this
-
-/**
- * Use (0 - 255) to modify color transparency.
- * @receiver the current color.
- * @param value the transparency (0 - 255).
- * @return [Int] modified color.
- */
-@JvmName("convertToAlphaColor")
-fun @receiver:ColorInt Int.toAlphaColor(value: Int) = runCatching {
-    (value.coerceIn(0, 255) shl 24) or (0x00ffffff and this)
-}.getOrNull() ?: this
-
-/**
- * Converts to [AttrState.NORMAL] state of [ColorStateList].
- * @receiver the current color.
- * @return [ColorStateList]
- */
-@JvmName("convertToNormalColorStateList")
-fun @receiver:ColorInt Int.toNormalColorStateList() = ColorStateList(AttrState.NORMAL to this)
-
-/**
- * Converts to [AttrState.NORMAL] state of [ColorStateList].
- *
- * If the current color is [Color.TRANSPARENT] will be return null.
- * @receiver the current color.
- * @return [ColorStateList] or null
- */
-@JvmName("convertToNullableColorStateList")
-fun @receiver:ColorInt Int.toNullableColorStateList() = if (this == Color.TRANSPARENT) null else toNormalColorStateList()
-
-/**
- * Mix two colors.
- * @param color1 the first color.
- * @param color2 the second color.
- * @param ratio the mixing ratio, default 0.5f.
- * @return [Int] mixed color.
- */
 @JvmOverloads
-fun mixColorOf(@ColorInt color1: Int, @ColorInt color2: Int, ratio: Float = 0.5f): Int {
-    val inverse = 1 - ratio
-
-    val a = (color1 ushr 24) * inverse + (color2 ushr 24) * ratio
-    val r = (color1 shr 16 and 0xFF) * inverse + (color2 shr 16 and 0xFF) * ratio
-    val g = (color1 shr 8 and 0xFF) * inverse + (color2 shr 8 and 0xFF) * ratio
-    val b = (color1 and 0xFF) * inverse + (color2 and 0xFF) * ratio
-
-    return a.toInt() shl 24 or (r.toInt() shl 16) or (g.toInt() shl 8) or b.toInt()
+fun @receiver:ColorInt Int.toHexColorString(includeAlpha: Boolean = true): String {
+    val value = if (includeAlpha) this else this and 0x00ffffff
+    return value.toHexString(HexFormat {
+        upperCase = true
+        number {
+            prefix = "#"
+            removeLeadingZeros = true
+            minLength = if (includeAlpha) 8 else 6
+        }
+    })
 }
 
 /**
- * Event state attribute ID list definition.
+ * Modify color transparency using a normalized alpha value.
+ *
+ * - Note: The value is clamped to 0.0f–1.0f and rounded to the nearest integer alpha.
+ *   NaN and negative infinity produce alpha 0. Positive infinity produces alpha 255.
+ *   Use 1f for full opacity. The integer overload treats 1 as alpha 1 out of 255.
+ * @see ColorUtils.setAlphaComponent
+ * @receiver the current color.
+ * @param alpha the transparency (0.0f–1.0f).
+ * @return [Int] modified color.
  */
+@ColorInt
+fun @receiver:ColorInt Int.withAlphaColor(alpha: Float) =
+    withAlphaColor(if (alpha.isNaN()) 0 else (alpha.coerceIn(0f, 1f) * 255).roundToInt())
+
+/**
+ * Modify color transparency using an integer alpha value.
+ *
+ * - Note: The value is clamped to 0–255. Use 255 for full opacity, or 1f with the float overload.
+ * @see ColorUtils.setAlphaComponent
+ * @receiver the current color.
+ * @param alpha the transparency (0–255).
+ * @return [Int] modified color.
+ */
+@ColorInt
+fun @receiver:ColorInt Int.withAlphaColor(alpha: Int) = ColorUtils.setAlphaComponent(this, alpha.coerceIn(0, 255))
+
+/**
+ * Convert integer color to a [ColorStateList] with a single default color.
+ * @see ColorStateList.valueOf
+ * @receiver the current color.
+ * @return [ColorStateList]
+ */
+fun @receiver:ColorInt Int.toColorStateList() = ColorStateList.valueOf(this)
+
+/**
+ * Linear interpolate between two colors.
+ * @see ColorUtils.blendARGB
+ * @param start the starting color.
+ * @param stop the ending color.
+ * @param fraction the interpolation fraction, clamped to 0.0f–1.0f.
+ * @return [Int] interpolated color.
+ */
+@ColorInt
+fun lerp(@ColorInt start: Int, @ColorInt stop: Int, fraction: Float) =
+    ColorUtils.blendARGB(start, stop, fraction.coerceIn(0f, 1f))
+
+/**
+ * Create a [ColorStateList] from ordered state specifications.
+ *
+ * - Note: Each state array may contain multiple attributes. A negative attribute represents an
+ *   absent state. An empty array matches any state. The first matching specification wins.
+ * @see ColorStateList
+ * @param statesAndColors the ordered state specifications and colors.
+ * @param defaultColor an optional default color appended after the supplied specifications.
+ * @return [ColorStateList]
+ */
+@JvmOverloads
+fun colorStateListOf(vararg statesAndColors: Pair<IntArray, Int>, @ColorInt defaultColor: Int? = null): ColorStateList {
+    val entries = if (defaultColor != null)
+        statesAndColors.toList() + (intArrayOf() to defaultColor)
+    else statesAndColors.toList()
+
+    return ColorStateList(entries.map { it.first }.toTypedArray(), entries.map { it.second }.toIntArray())
+}
+
+// region Deprecated properties, functions and classes for backward compatibility
+
+/**
+ * Determine whether the current color is a bright tone.
+ *
+ * - Use [isLightColor] instead.
+ */
+@Deprecated(message = "Use isLightColor instead.", replaceWith = ReplaceWith("isLightColor"))
+val @receiver:ColorInt Int.isBrightColor get() = isLightColor
+
+/**
+ * Convert integer color to hex string.
+ *
+ * - Use [toHexColorString] instead. Pass `includeAlpha = false` to retain RGB output.
+ */
+@Deprecated(message = "Use toHexColorString instead.", replaceWith = ReplaceWith("toHexColorString(includeAlpha = false)"))
+@JvmName("convertToHexColor")
+fun @receiver:ColorInt Int.toHexColor() = toHexColorString(includeAlpha = false)
+
+/**
+ * Use (0.0f - 1.0f) to modify color transparency.
+ *
+ * - Use [withAlphaColor] instead.
+ */
+@Deprecated(message = "Use withAlphaColor instead.", replaceWith = ReplaceWith("withAlphaColor(value)"))
+@JvmName("convertToAlphaColor")
+fun @receiver:ColorInt Int.toAlphaColor(value: Float) = withAlphaColor(value)
+
+/**
+ * Use (0 - 255) to modify color transparency.
+ *
+ * - Use [withAlphaColor] instead.
+ */
+@Deprecated(message = "Use withAlphaColor instead.", replaceWith = ReplaceWith("withAlphaColor(value)"))
+@JvmName("convertToAlphaColor")
+fun @receiver:ColorInt Int.toAlphaColor(value: Int) = withAlphaColor(value)
+
+/**
+ * Convert integer color to a default [ColorStateList].
+ *
+ * - Use [toColorStateList] instead.
+ */
+@Deprecated(message = "Use toColorStateList instead.", replaceWith = ReplaceWith("toColorStateList()"))
+@JvmName("convertToNormalColorStateList")
+fun @receiver:ColorInt Int.toNormalColorStateList() = toColorStateList()
+
+/**
+ * Convert integer color to a default [ColorStateList].
+ *
+ * - Use [takeIf] with [toColorStateList] instead. Filter only [Color.TRANSPARENT].
+ */
+@Deprecated(
+    message = "Use takeIf and toColorStateList instead.",
+    replaceWith = ReplaceWith(
+        expression = "takeIf { it != Color.TRANSPARENT }?.toColorStateList()",
+        imports = ["android.graphics.Color"]
+    )
+)
+@JvmName("convertToNullableColorStateList")
+fun @receiver:ColorInt Int.toNullableColorStateList() = takeIf { it != Color.TRANSPARENT }?.toColorStateList()
+
+/**
+ * Mix two colors.
+ *
+ * - Use [lerp] instead.
+ */
+@Deprecated(message = "Use lerp instead.", replaceWith = ReplaceWith("lerp(color1, color2, ratio)"))
+@JvmOverloads
+fun mixColorOf(@ColorInt color1: Int, @ColorInt color2: Int, ratio: Float = 0.5f): Int = lerp(color1, color2, ratio)
+
+/**
+ * Event state attribute ID list definition.
+ *
+ * - Use platform state attributes instead. The default state is an empty [IntArray].
+ */
+@Deprecated(message = "Use android.R.attr.state_* instead.")
 object AttrState {
+
+    @Deprecated(message = "Use an empty IntArray instead.")
     const val NORMAL = 0x0
+
+    @Deprecated(
+        message = "Use android.R.attr.state_checked instead.",
+        replaceWith = ReplaceWith("android.R.attr.state_checked")
+    )
     const val CHECKED = Android_R.attr.state_checked
+
+    @Deprecated(
+        message = "Use android.R.attr.state_enabled instead.",
+        replaceWith = ReplaceWith("android.R.attr.state_enabled")
+    )
     const val ENABLED = Android_R.attr.state_enabled
+
+    @Deprecated(
+        message = "Use android.R.attr.state_pressed instead.",
+        replaceWith = ReplaceWith("android.R.attr.state_pressed")
+    )
     const val PRESSED = Android_R.attr.state_pressed
+
+    @Deprecated(
+        message = "Use android.R.attr.state_focused instead.",
+        replaceWith = ReplaceWith("android.R.attr.state_focused")
+    )
     const val FOCUSED = Android_R.attr.state_focused
+
+    @Deprecated(
+        message = "Use android.R.attr.state_above_anchor instead.",
+        replaceWith = ReplaceWith("android.R.attr.state_above_anchor")
+    )
     const val ABOVE_ANCHOR = Android_R.attr.state_above_anchor
+
+    @Deprecated(
+        message = "Use android.R.attr.state_accelerated instead.",
+        replaceWith = ReplaceWith("android.R.attr.state_accelerated")
+    )
     const val ACCELERATED = Android_R.attr.state_accelerated
+
+    @Deprecated(
+        message = "Use android.R.attr.state_activated instead.",
+        replaceWith = ReplaceWith("android.R.attr.state_activated")
+    )
     const val ACTIVATED = Android_R.attr.state_activated
+
+    @Deprecated(
+        message = "Use android.R.attr.state_active instead.",
+        replaceWith = ReplaceWith("android.R.attr.state_active")
+    )
     const val ACTIVE = Android_R.attr.state_active
+
+    @Deprecated(
+        message = "Use android.R.attr.state_checkable instead.",
+        replaceWith = ReplaceWith("android.R.attr.state_checkable")
+    )
     const val CHECKABLE = Android_R.attr.state_checkable
+
+    @Deprecated(
+        message = "Use android.R.attr.state_drag_can_accept instead.",
+        replaceWith = ReplaceWith("android.R.attr.state_drag_can_accept")
+    )
     const val DRAG_CAN_ACCEPT = Android_R.attr.state_drag_can_accept
+
+    @Deprecated(
+        message = "Use android.R.attr.state_drag_hovered instead.",
+        replaceWith = ReplaceWith("android.R.attr.state_drag_hovered")
+    )
     const val DRAG_HOVERED = Android_R.attr.state_drag_hovered
+
+    @Deprecated(
+        message = "Use android.R.attr.state_empty instead.",
+        replaceWith = ReplaceWith("android.R.attr.state_empty")
+    )
     const val EMPTY = Android_R.attr.state_empty
+
+    @Deprecated(
+        message = "Use android.R.attr.state_expanded instead.",
+        replaceWith = ReplaceWith("android.R.attr.state_expanded")
+    )
     const val EXPANDED = Android_R.attr.state_expanded
+
+    @Deprecated(
+        message = "Use android.R.attr.state_first instead.",
+        replaceWith = ReplaceWith("android.R.attr.state_first")
+    )
     const val FIRST = Android_R.attr.state_first
+
+    @Deprecated(
+        message = "Use android.R.attr.state_hovered instead.",
+        replaceWith = ReplaceWith("android.R.attr.state_hovered")
+    )
     const val HOVERED = Android_R.attr.state_hovered
+
+    @Deprecated(
+        message = "Use android.R.attr.state_last instead.",
+        replaceWith = ReplaceWith("android.R.attr.state_last")
+    )
     const val LAST = Android_R.attr.state_last
+
+    @Deprecated(
+        message = "Use android.R.attr.state_middle instead.",
+        replaceWith = ReplaceWith("android.R.attr.state_middle")
+    )
     const val MIDDLE = Android_R.attr.state_middle
+
+    @Deprecated(
+        message = "Use android.R.attr.state_multiline instead.",
+        replaceWith = ReplaceWith("android.R.attr.state_multiline")
+    )
     const val MULTILINE = Android_R.attr.state_multiline
+
+    @Deprecated(
+        message = "Use android.R.attr.state_selected instead.",
+        replaceWith = ReplaceWith("android.R.attr.state_selected")
+    )
     const val SELECTED = Android_R.attr.state_selected
+
+    @Deprecated(
+        message = "Use android.R.attr.state_single instead.",
+        replaceWith = ReplaceWith("android.R.attr.state_single")
+    )
     const val SINGLE = Android_R.attr.state_single
+
+    @Deprecated(
+        message = "Use android.R.attr.state_window_focused instead.",
+        replaceWith = ReplaceWith("android.R.attr.state_window_focused")
+    )
     const val WINDOW_FOCUSED = Android_R.attr.state_window_focused
 
     @Suppress("DEPRECATION")
-    @Deprecated(message = "Deprecated in Java")
+    @Deprecated(
+        message = "Use android.R.attr.state_long_pressable instead.",
+        replaceWith = ReplaceWith("android.R.attr.state_long_pressable")
+    )
     const val LONG_PRESSABLE = Android_R.attr.state_long_pressable
 }
 
 /**
  * Create a new [ColorStateList].
  *
- * Please use [AttrState] to set the preset state.
- *
- * Usage:
- *
- * ```kotlin
- * ColorStateList(
- *     AttrState.CHECKED to Color.WHITE,
- *     AttrState.PRESSED to Color.BLACK,
- *     AttrState.NORMAL to Color.TRANSPARENT
- * )
- * ```
- * @see AttrState
- * @param statesAndColors the state and color [Map].
- * @return [ColorStateList]
+ * - Use [colorStateListOf] with state arrays instead. Replace [AttrState.NORMAL] with an empty array.
  */
+@Deprecated(
+    message = "Use colorStateListOf instead.",
+    replaceWith = ReplaceWith(
+        "colorStateListOf(*statesAndColors.map { [state, color] -> (if (state == 0) intArrayOf() else intArrayOf(state)) to color }.toTypedArray())"
+    )
+)
 @JvmName("createColorStateList")
-fun ColorStateList(vararg statesAndColors: Pair<Int, Int>): ColorStateList {
-    val states = mutableListOf<IntArray>()
-    val colors = mutableListOf<Int>()
+fun ColorStateList(vararg statesAndColors: Pair<Int, Int>) = colorStateListOf(*statesAndColors.map {
+    [state, color] -> (if (state == 0) intArrayOf() else intArrayOf(state)) to color
+}.toTypedArray())
 
-    statesAndColors.toMap().forEach { [state, color] ->
-        if (state == AttrState.NORMAL)
-            states.add(intArrayOf())
-        else states.add(intArrayOf(state))
-
-        colors.add(color)
-    }
-
-    return ColorStateList(states.toTypedArray(), colors.toIntArray())
-}
+// endregion

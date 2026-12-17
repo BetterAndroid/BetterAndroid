@@ -1,0 +1,173 @@
+/*
+ * Better Android - Create more useful tool extensions for Android.
+ * Copyright (C) 2019 HighCapable
+ * https://github.com/BetterAndroid/BetterAndroid
+ *
+ * Apache License Version 2.0
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     https://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ *
+ * This file is created by fankes on 2026/12/17.
+ */
+@file:Suppress("DEPRECATION")
+
+package com.highcapable.betterandroid.ui.extension.graphics
+
+import android.R
+import android.graphics.Color
+import androidx.test.ext.junit.runners.AndroidJUnit4
+import org.junit.Assert
+import org.junit.Test
+import org.junit.runner.RunWith
+
+/**
+ * Checks color formatting, alpha, state matching and compatibility delegates on Android.
+ */
+@RunWith(AndroidJUnit4::class)
+class ColorTest {
+
+    @Test
+    fun lightColorUsesLuminanceAndIgnoresAlpha() {
+        Assert.assertFalse(Color.BLACK.isLightColor)
+        Assert.assertTrue(Color.WHITE.isLightColor)
+        Assert.assertFalse(Color.RED.isLightColor)
+        Assert.assertTrue(Color.GREEN.isLightColor)
+        Assert.assertFalse(0xff7f7f7f.toInt().isLightColor)
+        Assert.assertFalse(0xff808080.toInt().isLightColor)
+        Assert.assertFalse(0xffbbbbbb.toInt().isLightColor)
+        Assert.assertTrue(0xffbcbcbc.toInt().isLightColor)
+        Assert.assertTrue(0x00ffffff.isLightColor)
+        Assert.assertFalse(0xff808080.toInt().isBrightColor)
+    }
+
+    @Test
+    fun hexIncludesAlphaByDefaultAndPreservesLeadingZeros() {
+        Assert.assertEquals("#FFABCDEF", 0xffabcdef.toInt().toHexColorString())
+        Assert.assertEquals("#00010203", 0x00010203.toHexColorString())
+        Assert.assertEquals("#010203", 0x7f010203.toHexColorString(includeAlpha = false))
+        Assert.assertEquals("#00000000", Color.TRANSPARENT.toHexColorString())
+        Assert.assertEquals("#000000", Color.TRANSPARENT.toHexColorString(includeAlpha = false))
+        Assert.assertEquals("#FFFFFFFF", Color.WHITE.toHexColorString())
+        Assert.assertEquals("#ABCDEF", 0x12abcdef.toHexColor())
+    }
+
+    @Test
+    fun normalizedAlphaRoundsAndRetainsRgb() {
+        val color = 0x12345678
+
+        Assert.assertEquals(0x80345678.toInt(), color.withAlphaColor(0.5f))
+        Assert.assertEquals(0x80345678.toInt(), color.toAlphaColor(0.5f))
+        Assert.assertEquals(0x00345678, color.withAlphaColor(-1f))
+        Assert.assertEquals(0xff345678.toInt(), color.withAlphaColor(2f))
+        Assert.assertEquals(0x00345678, color.withAlphaColor(0f))
+        Assert.assertEquals(0xff345678.toInt(), color.withAlphaColor(1f))
+    }
+
+    @Test
+    fun nonFiniteAlphaDoesNotIntroduceExceptions() {
+        val color = 0x12345678
+
+        Assert.assertEquals(0x00345678, color.withAlphaColor(Float.NaN))
+        Assert.assertEquals(0x00345678, color.withAlphaColor(Float.NEGATIVE_INFINITY))
+        Assert.assertEquals(0xff345678.toInt(), color.withAlphaColor(Float.POSITIVE_INFINITY))
+        Assert.assertEquals(0x00345678, color.toAlphaColor(Float.NaN))
+        Assert.assertEquals(0xff345678.toInt(), color.toAlphaColor(Float.POSITIVE_INFINITY))
+    }
+
+    @Test
+    fun integerAlphaClampsAndDiffersFromNormalizedAlpha() {
+        val color = 0x12345678
+
+        Assert.assertEquals(0x00345678, color.withAlphaColor(-1))
+        Assert.assertEquals(0xff345678.toInt(), color.withAlphaColor(256))
+        Assert.assertEquals(0x01345678, color.withAlphaColor(1))
+        Assert.assertEquals(0xff345678.toInt(), color.withAlphaColor(1f))
+        Assert.assertEquals(color.toAlphaColor(128), color.withAlphaColor(128))
+    }
+
+    @Test
+    fun singleColorStateListRetainsTransparentColors() {
+        Assert.assertEquals(0x00123456, 0x00123456.toColorStateList().defaultColor)
+        Assert.assertEquals(Color.TRANSPARENT, Color.TRANSPARENT.toColorStateList().defaultColor)
+        Assert.assertEquals(0x80123456.toInt(), 0x80123456.toInt().toNormalColorStateList().defaultColor)
+        Assert.assertNull(Color.TRANSPARENT.toNullableColorStateList())
+        Assert.assertNotNull(0x00123456.toNullableColorStateList())
+    }
+
+    @Test
+    fun combinedAndNegativeStatesMatchInOrder() {
+        val colors = colorStateListOf(
+            intArrayOf(R.attr.state_enabled, R.attr.state_pressed) to Color.RED,
+            intArrayOf(-R.attr.state_enabled) to Color.BLUE,
+            defaultColor = Color.GREEN
+        )
+
+        Assert.assertEquals(Color.RED, colors.getColorForState(intArrayOf(R.attr.state_enabled, R.attr.state_pressed), 0))
+        Assert.assertEquals(Color.BLUE, colors.getColorForState(intArrayOf(), 0))
+        Assert.assertEquals(Color.GREEN, colors.getColorForState(intArrayOf(R.attr.state_enabled), 0))
+        Assert.assertEquals(Color.GREEN, colors.defaultColor)
+    }
+
+    @Test
+    fun factoryDoesNotDeduplicateOrReorderSpecifications() {
+        val enabled = intArrayOf(R.attr.state_enabled)
+        val colors = colorStateListOf(enabled to Color.RED, enabled to Color.BLUE, defaultColor = Color.GREEN)
+        val defaultFirst = colorStateListOf(intArrayOf() to Color.YELLOW, enabled to Color.RED, defaultColor = Color.BLUE)
+
+        Assert.assertEquals(Color.RED, colors.getColorForState(enabled, 0))
+        Assert.assertEquals(Color.YELLOW, defaultFirst.getColorForState(enabled, 0))
+    }
+
+    @Test
+    fun factoryDoesNotInventDefaultEntry() {
+        val colors = colorStateListOf(intArrayOf(R.attr.state_pressed) to Color.RED)
+
+        Assert.assertEquals(Color.BLUE, colors.getColorForState(intArrayOf(), Color.BLUE))
+        Assert.assertEquals(Color.BLUE, colorStateListOf().getColorForState(intArrayOf(), Color.BLUE))
+        Assert.assertEquals(Color.GREEN, colorStateListOf(defaultColor = Color.GREEN).defaultColor)
+    }
+
+    @Test
+    fun deprecatedFactoryDelegatesOrderedStatesAndNormalState() {
+        val colors = ColorStateList(AttrState.PRESSED to Color.RED, AttrState.PRESSED to Color.BLUE, AttrState.NORMAL to Color.GREEN)
+
+        Assert.assertEquals(Color.RED, colors.getColorForState(intArrayOf(R.attr.state_pressed), 0))
+        Assert.assertEquals(Color.GREEN, colors.defaultColor)
+    }
+
+    @Test
+    fun officialBlendMigrationUsesEncodedChannelsAndParameterDirection() {
+        Assert.assertEquals(0xff7f007f.toInt(), lerp(Color.RED, Color.BLUE, 0.5f))
+        Assert.assertEquals(0xffbf003f.toInt(), lerp(Color.RED, Color.BLUE, 0.25f))
+        Assert.assertEquals(0x7f7f7f7f, lerp(Color.TRANSPARENT, Color.WHITE, 0.5f))
+        Assert.assertEquals(Color.RED, lerp(Color.RED, Color.BLUE, 0f))
+        Assert.assertEquals(Color.BLUE, lerp(Color.RED, Color.BLUE, 1f))
+    }
+
+    @Test
+    fun lerpClampsFraction() {
+        Assert.assertEquals(0xff7f007f.toInt(), lerp(start = Color.RED, stop = Color.BLUE, fraction = 0.5f))
+        Assert.assertEquals(Color.RED, lerp(Color.RED, Color.BLUE, -1f))
+        Assert.assertEquals(Color.BLUE, lerp(Color.RED, Color.BLUE, 2f))
+    }
+
+    @Test
+    fun deprecatedBlendDelegatesAndClampsRatio() {
+        Assert.assertEquals(0xff7f7f7f.toInt(), mixColorOf(Color.BLACK, Color.WHITE))
+        Assert.assertEquals(Color.BLACK, mixColorOf(Color.BLACK, Color.WHITE, 0f))
+        Assert.assertEquals(Color.WHITE, mixColorOf(Color.BLACK, Color.WHITE, 1f))
+        Assert.assertEquals(Color.BLACK, mixColorOf(Color.BLACK, Color.WHITE, -1f))
+        Assert.assertEquals(Color.WHITE, mixColorOf(Color.BLACK, Color.WHITE, 2f))
+        Assert.assertEquals(0x7f7f7f7f, mixColorOf(Color.TRANSPARENT, Color.WHITE))
+    }
+}

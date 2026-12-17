@@ -25,22 +25,23 @@ package com.highcapable.betterandroid.compose.extension.ui
 
 import androidx.compose.runtime.Stable
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.compositeOver
 import androidx.compose.ui.graphics.isSpecified
+import androidx.compose.ui.graphics.lerp
+import androidx.compose.ui.graphics.luminance
+import androidx.compose.ui.graphics.toArgb
 import java.awt.Color as AwtColor
 
 /**
- * Convert [Color] to [AwtColor].
+ * Convert [Color] to an sRGB [AwtColor].
+ *
+ * - Note: [Color.Unspecified] is represented as transparent black.
+ * @see Color.toArgb
  * @receiver the current color.
  * @return [AwtColor]
  */
 @Stable
-fun Color.toPlatformColor() =
-    if (isSpecified) AwtColor(
-        (red * 255).toInt(),
-        (green * 255).toInt(),
-        (blue * 255).toInt(),
-        (alpha * 255).toInt()
-    ) else DefaultPlatformColor
+fun Color.toAwtColor() = AwtColor(if (isSpecified) toArgb() else 0, true)
 
 /**
  * Convert [AwtColor] to [Color].
@@ -56,31 +57,89 @@ fun AwtColor.toComposeColor() = Color(
 )
 
 /**
- * Determine whether the current color is a bright tone.
+ * Determine whether the current color is a light tone in sRGB.
  * @receiver the current color.
  * @return [Boolean]
  */
 @Stable
-val AwtColor.isBrightColor get() = toComposeColor().isBrightColor
+val AwtColor.isLight get() = toComposeColor().isLight
 
 /**
- * Convert [AwtColor] to hex string.
+ * Convert [AwtColor] to an uppercase sRGB hex string.
  * @receiver the current color.
+ * @param includeAlpha whether to output `#AARRGGBB` instead of `#RRGGBB`, default is true.
  * @return [String]
  */
 @Stable
-fun AwtColor.toHexColor() = toComposeColor().toHexColor()
+fun AwtColor.toHexString(includeAlpha: Boolean = true) = toComposeColor().toHexString(includeAlpha)
+
+/**
+ * Composites [this] color on top of [background] using the Porter-Duff 'source over' mode.
+ * @see Color.compositeOver
+ * @receiver the foreground color.
+ * @param background the background color.
+ * @return [AwtColor]
+ */
+@Stable
+fun AwtColor.compositeOver(background: AwtColor) = toComposeColor().compositeOver(background.toComposeColor()).toAwtColor()
+
+/**
+ * Returns the relative luminance of this color.
+ * @see Color.luminance
+ * @receiver the current color.
+ * @return [Float]
+ */
+@Stable
+fun AwtColor.luminance() = toComposeColor().luminance()
+
+/**
+ * Linear interpolate between two colors.
+ * @see lerp
+ * @param start the starting color.
+ * @param stop the ending color.
+ * @param fraction the interpolation fraction.
+ * @return [AwtColor]
+ */
+@Stable
+fun lerp(start: AwtColor, stop: AwtColor, fraction: Float) = lerp(start.toComposeColor(), stop.toComposeColor(), fraction).toAwtColor()
+
+// region Deprecated properties and functions for backward compatibility
+
+/**
+ * Convert [Color] to [AwtColor].
+ *
+ * - Use [toAwtColor] instead.
+ */
+@Deprecated(message = "Use toAwtColor instead.", replaceWith = ReplaceWith("toAwtColor()"))
+@Stable
+fun Color.toPlatformColor() = toAwtColor()
+
+/**
+ * Determine whether the current color is a bright tone.
+ *
+ * - Use [isLight] instead.
+ */
+@Deprecated(message = "Use isLight instead.", replaceWith = ReplaceWith("isLight"))
+@Stable
+val AwtColor.isBrightColor get() = isLight
+
+/**
+ * Convert [AwtColor] to hex string.
+ *
+ * - Use [toHexString] instead.
+ */
+@Deprecated(message = "Use toHexString instead.", replaceWith = ReplaceWith("toHexString()"))
+@Stable
+fun AwtColor.toHexColor() = toHexString()
 
 /**
  * Mix two colors.
- * @param color1 the first color.
- * @param color2 the second color.
- * @param ratio the mixing ratio, default 0.5f.
- * @return [AwtColor] mixed color.
+ *
+ * - Use [lerp] instead.
+ * @see lerp
  */
+@Deprecated(message = "Use lerp instead.", replaceWith = ReplaceWith("lerp(color1, color2, ratio)"))
 @Stable
-fun mixColorOf(color1: AwtColor, color2: AwtColor, ratio: Float = 0.5f) =
-    mixColorOf(color1.toComposeColor(), color2.toComposeColor(), ratio).toPlatformColor()
+fun mixColorOf(color1: AwtColor, color2: AwtColor, ratio: Float = 0.5f) = lerp(color1, color2, ratio)
 
-/** Default platform color. */
-private val DefaultPlatformColor = AwtColor(0)
+// endregion

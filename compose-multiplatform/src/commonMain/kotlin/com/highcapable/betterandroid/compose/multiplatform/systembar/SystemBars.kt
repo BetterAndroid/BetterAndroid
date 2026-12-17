@@ -27,7 +27,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.Stable
 import androidx.compose.ui.graphics.Color
-import com.highcapable.betterandroid.compose.extension.ui.isBrightColor
+import com.highcapable.betterandroid.compose.extension.ui.isLight
 
 /**
  * Native system bars controller for each platform.
@@ -256,7 +256,7 @@ data class PlatformSystemBarStyle(val color: Color = Color.Unspecified, val dark
          * @return [PlatformSystemBarStyle]
          */
         @Stable
-        fun auto(detectContent: Color, color: Color = Color.Unspecified) = PlatformSystemBarStyle(color, detectContent.isBrightColor)
+        fun auto(detectContent: Color, color: Color = Color.Unspecified) = PlatformSystemBarStyle(color, detectContent.isLight)
     }
 }
 

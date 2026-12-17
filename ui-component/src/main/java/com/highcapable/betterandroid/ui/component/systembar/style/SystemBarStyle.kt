@@ -25,8 +25,7 @@ package com.highcapable.betterandroid.ui.component.systembar.style
 
 import android.graphics.Color
 import androidx.annotation.ColorInt
-import com.highcapable.betterandroid.ui.component.systembar.style.SystemBarStyle.Companion.Auto
-import com.highcapable.betterandroid.ui.extension.graphics.isBrightColor
+import com.highcapable.betterandroid.ui.extension.graphics.isLightColor
 
 /**
  * Defines the style of the system bars.
@@ -116,6 +115,6 @@ data class SystemBarStyle(@field:ColorInt val color: Int? = null, val darkConten
          */
         @JvmStatic
         @JvmOverloads
-        fun auto(@ColorInt detectContent: Int, @ColorInt color: Int? = null) = SystemBarStyle(color, detectContent.isBrightColor)
+        fun auto(@ColorInt detectContent: Int, @ColorInt color: Int? = null) = SystemBarStyle(color, detectContent.isLightColor)
     }
 }

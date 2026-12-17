@@ -49,6 +49,13 @@ kotlin {
         val iosX64Main = getByName("iosX64Main")
         val iosArm64Main = getByName("iosArm64Main")
         val iosSimulatorArm64Main = getByName("iosSimulatorArm64Main")
+
+        getByName("desktopTest") {
+            dependencies {
+                implementation(libs.junit)
+            }
+        }
+
         listOf(iosX64Main, iosArm64Main, iosSimulatorArm64Main).forEach {
             it.languageSettings {
                 optIn("kotlinx.cinterop.ExperimentalForeignApi")

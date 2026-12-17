@@ -23,7 +23,7 @@
 
 package com.highcapable.betterandroid.compose.multiplatform.platform.systembar.style
 
-import com.highcapable.betterandroid.compose.extension.ui.isBrightColor
+import com.highcapable.betterandroid.compose.extension.ui.isLight
 import platform.UIKit.UIColor
 
 /**
@@ -104,6 +104,6 @@ data class SystemBarStyle(val color: UIColor? = null, val darkContent: Boolean? 
          * @param color the background color, default is unspecified.
          * @return [SystemBarStyle]
          */
-        fun auto(detectContent: UIColor, color: UIColor? = null) = SystemBarStyle(color, detectContent.isBrightColor)
+        fun auto(detectContent: UIColor, color: UIColor? = null) = SystemBarStyle(color, detectContent.isLight)
     }
 }
