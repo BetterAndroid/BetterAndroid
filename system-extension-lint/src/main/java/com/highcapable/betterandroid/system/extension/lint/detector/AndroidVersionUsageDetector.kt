@@ -266,7 +266,7 @@ class AndroidVersionUsageDetector : Detector(), Detector.UastScanner {
 
         private fun convertVersionCodesInRange(rangeText: String): String {
             // Handle ranges like `33..36` or `Build.VERSION_CODES.TIRAMISU..Build.VERSION_CODES.BAKLAVA`.
-            val (bounds, separator) = when {
+            val [bounds, separator] = when {
                 rangeText.contains("..") -> rangeText.split("..") to ".."
                 rangeText.contains("until") -> rangeText.split("until") to " until "
                 else -> return rangeText

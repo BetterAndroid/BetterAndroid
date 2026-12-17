@@ -115,7 +115,7 @@ class ResourcesUsageDetector : Detector(), Detector.UastScanner {
 
             // Validate that it belongs to `ContextCompat` or `ResourcesCompat`.
             // This is the `ContextCompat/ResourcesCompat.get...(receiver, ...)` pattern.
-            val (replacement, imports) = when {
+            val [replacement, imports] = when {
                 context.evaluator.isMemberInClass(method, CONTEXT_COMPAT_CLASS) ->
                     createContextCompatReplacement(node, methodName)
                 context.evaluator.isMemberInClass(method, RESOURCES_COMPAT_CLASS) ->

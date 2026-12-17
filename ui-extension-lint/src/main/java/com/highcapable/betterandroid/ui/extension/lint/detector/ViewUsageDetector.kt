@@ -252,10 +252,9 @@ class ViewUsageDetector : Detector(), Detector.UastScanner {
 
         private fun UCallExpression.isViewGroupChildAtCall(): Boolean {
             val resolved = resolve() ?: return false
-            if (resolved.name != GET_CHILD_AT_METHOD || !context.evaluator.isMemberInClass(resolved, VIEW_GROUP_CLASS))
-                return false
-            return receiver?.getExpressionType().extendsClass(context, VIEW_GROUP_CLASS) ||
-                getContainingPsiClass()?.let { context.evaluator.extendsClass(it, VIEW_GROUP_CLASS, false) } == true
+            return resolved.name == GET_CHILD_AT_METHOD && context.evaluator.isMemberInClass(resolved, VIEW_GROUP_CLASS) &&
+                (receiver?.getExpressionType().extendsClass(context, VIEW_GROUP_CLASS) ||
+                    getContainingPsiClass()?.let { context.evaluator.extendsClass(it, VIEW_GROUP_CLASS, false) } == true)
         }
 
         private fun createParentReplacement(receiverPrefix: String, targetType: String, isNullableCast: Boolean): Pair<String, String> {
@@ -371,7 +370,7 @@ class ViewUsageDetector : Detector(), Detector.UastScanner {
         }
 
         private fun reportAndFix(node: UElement, replacement: Pair<String, String>) =
-            replacement.let { (text, fixName) -> reportAndFix(node, text, fixName) }
+            replacement.let { [text, fixName] -> reportAndFix(node, text, fixName) }
 
         private fun reportAndFix(node: UElement, replacement: String, fixName: String) =
             context.report(

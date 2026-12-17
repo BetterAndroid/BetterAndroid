@@ -117,7 +117,7 @@ class ContextUsageDetector : Detector(), Detector.UastScanner {
             val isNullableCast = node.operationKind.name == SAFE_AS_OPERATOR
             if (!isNullableCast && node.operationKind.name != AS_OPERATOR) return
 
-            val (replacement, imports) = createActivityReplacement(node, operandNode.asSourceString(), isNullableCast) ?: return
+            val [replacement, imports] = createActivityReplacement(node, operandNode.asSourceString(), isNullableCast) ?: return
             val fixName = if (isNullableCast) HOST_ACTIVITY_PROPERTY else REQUIRE_HOST_ACTIVITY_FUNCTION
 
             context.report(

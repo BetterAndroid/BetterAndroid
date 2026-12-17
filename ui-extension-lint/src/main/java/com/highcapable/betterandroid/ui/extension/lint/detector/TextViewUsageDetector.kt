@@ -160,7 +160,7 @@ class TextViewUsageDetector : Detector(), Detector.UastScanner {
             val toStringCall = qualified.selector as? UCallExpression ?: return
             if (toStringCall.methodName != TO_STRING_METHOD) return
             val target = qualified.receiver
-            val (memberName, receiverPrefix) = when (target) {
+            val [memberName, receiverPrefix] = when (target) {
                 is UQualifiedReferenceExpression -> {
                     val resolvedName = target.selector.resolveName() ?: return
                     resolvedName to target.receiverPrefix()

@@ -121,7 +121,7 @@ class ViewWalkUsageDetector : Detector(), Detector.UastScanner {
         }
 
         private fun reportViewWalk(node: UElement, receiverPrefix: String, selectorName: String) {
-            val (functionName, importTarget) = when (selectorName) {
+            val [functionName, importTarget] = when (selectorName) {
                 ANCESTORS_PROPERTY -> WALK_TO_ROOT_FUNCTION to WALK_TO_ROOT_FULL_NAME
                 DESCENDANTS_PROPERTY -> WALK_THROUGH_CHILDREN_FUNCTION to WALK_THROUGH_CHILDREN_FULL_NAME
                 else -> return
@@ -143,9 +143,7 @@ class ViewWalkUsageDetector : Detector(), Detector.UastScanner {
 
         private fun PsiMethod.isViewWalkProperty(name: String): Boolean {
             val resolvedClass = containingClass?.qualifiedName ?: return false
-            if (!resolvedClass.startsWith(ANDROIDX_CORE_VIEW_PACKAGE)) return false
-
-            return when (name) {
+            return resolvedClass.startsWith(ANDROIDX_CORE_VIEW_PACKAGE) && when (name) {
                 ANCESTORS_PROPERTY -> this.name == GET_ANCESTORS_METHOD || this.name == ANCESTORS_PROPERTY
                 DESCENDANTS_PROPERTY -> this.name == GET_DESCENDANTS_METHOD || this.name == DESCENDANTS_PROPERTY
                 else -> false

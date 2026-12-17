@@ -175,7 +175,7 @@ fun ColorStateList(vararg statesAndColors: Pair<Int, Int>): ColorStateList {
     val states = mutableListOf<IntArray>()
     val colors = mutableListOf<Int>()
 
-    statesAndColors.toMap().forEach { (state, color) ->
+    statesAndColors.toMap().forEach { [state, color] ->
         if (state == AttrState.NORMAL)
             states.add(intArrayOf())
         else states.add(intArrayOf(state))

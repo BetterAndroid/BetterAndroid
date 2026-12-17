@@ -286,7 +286,7 @@ class BaseAdapterBuilder<E> private constructor(private val adapterContext: Cont
                         getCurrentEntity(latestDataSet, position)?.let { currentEntity ->
                             val currentItemId = entityIdCallback?.invoke(currentEntity, position) ?: position.toLong()
 
-                            viewHolderOnClickCallbacks.forEach { (key, callback) ->
+                            viewHolderOnClickCallbacks.forEach { [key, callback] ->
                                 if (key == ITEM_NO_ID || key == currentItemId) {
                                     callback(view, currentEntity, position)
                                 }
@@ -302,7 +302,7 @@ class BaseAdapterBuilder<E> private constructor(private val adapterContext: Cont
                         getCurrentEntity(latestDataSet, position)?.let { currentEntity ->
                             val currentItemId = entityIdCallback?.invoke(currentEntity, position) ?: position.toLong()
 
-                            viewHolderOnLongClickCallbacks.forEach { (key, callback) ->
+                            viewHolderOnLongClickCallbacks.forEach { [key, callback] ->
                                 if (key == ITEM_NO_ID || key == currentItemId) {
                                     result = callback(view, currentEntity, position) || result
                                 }
@@ -356,7 +356,7 @@ class BaseAdapterBuilder<E> private constructor(private val adapterContext: Cont
             val currentEntity = getCurrentEntity(dataSet, position) ?: return
             val currentItemId = currentEntity.let { entityIdCallback?.invoke(it, position) } ?: position.toLong()
 
-            viewHolderOnClickCallbacks.forEach { (key, callback) ->
+            viewHolderOnClickCallbacks.forEach { [key, callback] ->
                 if (key == ITEM_NO_ID || key == currentItemId)
                     callback(view, currentEntity, position)
             }
@@ -374,7 +374,7 @@ class BaseAdapterBuilder<E> private constructor(private val adapterContext: Cont
             val currentItemId = currentEntity.let { entityIdCallback?.invoke(it, position) } ?: position.toLong()
             var result = false
 
-            viewHolderOnLongClickCallbacks.forEach { (key, callback) ->
+            viewHolderOnLongClickCallbacks.forEach { [key, callback] ->
                 if (key == ITEM_NO_ID || key == currentItemId)
                     result = callback(view, currentEntity, position) || result
             }

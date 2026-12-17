@@ -183,7 +183,7 @@ class BroadcastUsageDetector : Detector(), Detector.UastScanner {
             return when {
                 selectorCall.methodName == APPLY_METHOD -> {
                     val base = resolveIntentSpec(node.receiver) ?: return null
-                    val (packageName, bodyStatements) = parseApplyStatements(selectorCall.valueArguments.firstOrNull())
+                    val [packageName, bodyStatements] = parseApplyStatements(selectorCall.valueArguments.firstOrNull())
 
                     base.copy(
                         packageName = base.packageName ?: packageName,
@@ -234,7 +234,7 @@ class BroadcastUsageDetector : Detector(), Detector.UastScanner {
                 val content = expression.unwrapReturnedExpression()
                 val source = content.asSourceString().trim().removeSuffix(";")
                 source.takeIf { it.isNotBlank() }?.let { content to it }
-            }.forEach { (content, source) ->
+            }.forEach { [content, source] ->
                 val call = content.asCall()
                 if (packageName == null && call != null && isIntentSetPackageCall(call))
                     packageName = call.valueArguments.firstOrNull()?.asSourceString()?.trim()

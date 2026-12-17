@@ -164,7 +164,7 @@ class LifecycleOwnerUsageDetector : Detector(), Detector.UastScanner {
             if (!isNullableCast && node.operationKind.name != AS_OPERATOR) return
 
             // This is the `LifecycleOwner as/as? Activity/Context` pattern.
-            val (replacement, imports) = when {
+            val [replacement, imports] = when {
                 castType.extendsClass(context, ACTIVITY_CLASS) -> createActivityReplacement(node, operand, isNullableCast)
                 castType.extendsClass(context, CONTEXT_CLASS) -> createContextReplacement(operand, isNullableCast)
                 else -> null
@@ -240,11 +240,8 @@ class LifecycleOwnerUsageDetector : Detector(), Detector.UastScanner {
                 (typeElement as? KtNullableType)?.innerType ?: typeElement
             }?.text ?: return false
 
-            if (receiverText == VIEW_CLASS.substringAfterLast('.')) return true
-
-            return typeParameters
-                .firstOrNull { it.name == receiverText }
-                ?.extendsBound?.text == VIEW_CLASS.substringAfterLast('.')
+            return receiverText == VIEW_CLASS.substringAfterLast('.') ||
+                typeParameters.firstOrNull { it.name == receiverText }?.extendsBound?.text == VIEW_CLASS.substringAfterLast('.')
         }
 
         private fun UCallExpression.implicitLifecycleOwnerReplacement() =

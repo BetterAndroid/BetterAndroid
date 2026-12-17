@@ -158,7 +158,7 @@ class NotificationUsageDetector : Detector(), Detector.UastScanner {
             if (!receiver.getExpressionType().extendsClass(context, CONTEXT_CLASS)) return false
 
             val receiverText = receiver.asSourceString().trim()
-            val (replaceSuggestion, fix) = createNotificationManagerLintFix(receiverText)
+            val [replaceSuggestion, fix] = createNotificationManagerLintFix(receiverText)
             val message = "Can be replaced with `$replaceSuggestion`"
 
             val location = context.getLocation(node)
@@ -174,10 +174,9 @@ class NotificationUsageDetector : Detector(), Detector.UastScanner {
 
         private fun reportHandOverNotificationBuilder(node: UCallExpression): Boolean {
             val constructor = node.resolve() ?: return false
-            if (!constructor.isConstructor) return false
 
             // Validate that it belongs to `NotificationCompat.Builder` or `Notification.Builder`.
-            return when {
+            return constructor.isConstructor && when {
                 context.evaluator.isMemberInClass(constructor, NOTIFICATION_COMPAT_BUILDER_CLASS) -> {
                     reportHandOverNotificationComponent(
                         node = node,
@@ -200,10 +199,9 @@ class NotificationUsageDetector : Detector(), Detector.UastScanner {
 
         private fun reportHandOverNotificationChannelBuilder(node: UCallExpression): Boolean {
             val constructor = node.resolve() ?: return false
-            if (!constructor.isConstructor) return false
 
             // Validate that it belongs to `NotificationChannelCompat.Builder` or `NotificationChannel`.
-            return when {
+            return constructor.isConstructor && when {
                 context.evaluator.isMemberInClass(constructor, NOTIFICATION_CHANNEL_COMPAT_BUILDER_CLASS) -> {
                     reportHandOverNotificationComponent(
                         node = node,
@@ -226,10 +224,9 @@ class NotificationUsageDetector : Detector(), Detector.UastScanner {
 
         private fun reportHandOverNotificationChannelGroupBuilder(node: UCallExpression): Boolean {
             val constructor = node.resolve() ?: return false
-            if (!constructor.isConstructor) return false
 
             // Validate that it belongs to `NotificationChannelGroupCompat.Builder` or `NotificationChannelGroup`.
-            return when {
+            return constructor.isConstructor && when {
                 context.evaluator.isMemberInClass(constructor, NOTIFICATION_CHANNEL_GROUP_COMPAT_BUILDER_CLASS) -> {
                     reportHandOverNotificationComponent(
                         node = node,

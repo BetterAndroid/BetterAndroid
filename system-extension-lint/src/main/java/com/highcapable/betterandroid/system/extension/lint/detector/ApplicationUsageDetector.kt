@@ -266,7 +266,7 @@ class ApplicationUsageDetector : Detector(), Detector.UastScanner {
 
             // This is the `queryIntentActivities(...).size > 0` pattern.
             val queryCall = queryAccess.receiver.asCall() ?: return
-            val (_, packageName) = resolveQueryLaunchActivitiesInfo(queryCall) ?: return
+            val [_, packageName] = resolveQueryLaunchActivitiesInfo(queryCall) ?: return
             val replacement = "${queryCall.receiverPrefix()}$HAS_LAUNCH_ACTIVITY_FUNCTION($packageName)"
 
             reportAndFix(
@@ -282,7 +282,7 @@ class ApplicationUsageDetector : Detector(), Detector.UastScanner {
 
             // This is the `queryIntentActivities(...).isNotEmpty()` pattern.
             val queryCall = node.receiver.asCall() ?: return
-            val (_, packageName) = resolveQueryLaunchActivitiesInfo(queryCall) ?: return
+            val [_, packageName] = resolveQueryLaunchActivitiesInfo(queryCall) ?: return
             val replacement = "${queryCall.receiverPrefix()}$HAS_LAUNCH_ACTIVITY_FUNCTION($packageName)"
 
             reportAndFix(
@@ -333,7 +333,7 @@ class ApplicationUsageDetector : Detector(), Detector.UastScanner {
             val state = node.valueArguments[1].unwrapParenthesized().resolveName() ?: return
             val flags = node.valueArguments[2].asSourceString()
 
-            val (functionName, importTarget) = when (state) {
+            val [functionName, importTarget] = when (state) {
                 COMPONENT_ENABLED_STATE_ENABLED -> ENABLE_COMPONENT_FUNCTION to "${DeclaredSymbol.COMPONENT_PACKAGE}.$ENABLE_COMPONENT_FUNCTION"
                 COMPONENT_ENABLED_STATE_DISABLED -> DISABLE_COMPONENT_FUNCTION to "${DeclaredSymbol.COMPONENT_PACKAGE}.$DISABLE_COMPONENT_FUNCTION"
                 COMPONENT_ENABLED_STATE_DEFAULT -> RESET_COMPONENT_FUNCTION to "${DeclaredSymbol.COMPONENT_PACKAGE}.$RESET_COMPONENT_FUNCTION"
@@ -376,8 +376,8 @@ class ApplicationUsageDetector : Detector(), Detector.UastScanner {
             val elseBranch = node.elseExpression.unwrapBranchSource() ?: return
 
             // This is the `if (version >= P) longVersionCode else versionCode.toLong()` pattern.
-            val (thenReceiver, thenVersionCode) = resolveVersionCodeReceiver(thenBranch) ?: return
-            val (elseReceiver, elseVersionCode) = resolveVersionCodeReceiver(elseBranch) ?: return
+            val [thenReceiver, thenVersionCode] = resolveVersionCodeReceiver(thenBranch) ?: return
+            val [elseReceiver, elseVersionCode] = resolveVersionCodeReceiver(elseBranch) ?: return
             if (thenReceiver != elseReceiver) return
             if (thenVersionCode == elseVersionCode) return
 

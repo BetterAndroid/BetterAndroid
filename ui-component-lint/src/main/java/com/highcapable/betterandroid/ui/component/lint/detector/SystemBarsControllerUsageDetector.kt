@@ -261,7 +261,7 @@ class SystemBarsControllerUsageDetector : Detector(), Detector.UastScanner {
             val systemBarsType = resolveSystemBarsType(node.valueArguments.firstOrNull()) ?: return false
             val systemBarsName = node.resolveSystemBarsControllerName() ?: return false
             val methodName = node.methodName ?: return false
-            val (replaceSuggestion, fix) = createWindowInsetsControllerVisibilityLintFix(
+            val [replaceSuggestion, fix] = createWindowInsetsControllerVisibilityLintFix(
                 systemBarsName = systemBarsName,
                 methodName = methodName,
                 systemBarsType = systemBarsType

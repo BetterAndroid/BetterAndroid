@@ -138,7 +138,7 @@ class ViewOutlineProviderUsageDetector : Detector(), Detector.UastScanner {
             val method = objectLiteral.declaration.findMethod(GET_OUTLINE_METHOD) ?: return null
             val parameterNames = method.uastParameters.map { it.name }
             if (parameterNames.size != 2) return null
-            val (viewParameter, outlineParameter) = parameterNames
+            val [viewParameter, outlineParameter] = parameterNames
             val bodyExpressions = (method.uastBody as? UBlockExpression)?.expressions.orEmpty()
             val body = bodyExpressions.joinToString("\n") { it.asSourceString().trimEnd() }
 

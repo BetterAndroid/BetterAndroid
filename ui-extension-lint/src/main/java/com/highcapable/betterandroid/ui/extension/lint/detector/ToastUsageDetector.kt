@@ -122,7 +122,7 @@ class ToastUsageDetector : Detector(), Detector.UastScanner {
             val messageText = messageArg.asSourceString()
             val durationText = durationArg?.asSourceString()
 
-            val (replaceSuggestion, fix) = createLintFix(contextText, messageText, durationText)
+            val [replaceSuggestion, fix] = createLintFix(contextText, messageText, durationText)
             val message = "Can be replaced with `$replaceSuggestion`"
 
             val location = context.getLocation(node)

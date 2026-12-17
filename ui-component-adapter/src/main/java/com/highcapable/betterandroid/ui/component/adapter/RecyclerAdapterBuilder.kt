@@ -30,7 +30,6 @@ import androidx.annotation.LayoutRes
 import androidx.recyclerview.widget.RecyclerView
 import androidx.viewbinding.ViewBinding
 import androidx.viewpager2.widget.ViewPager2
-import com.highcapable.betterandroid.ui.component.adapter.RecyclerAdapterBuilder.Companion.DEFAULT_VIEW_TYPE
 import com.highcapable.betterandroid.ui.component.adapter.base.IAdapterBuilder
 import com.highcapable.betterandroid.ui.component.adapter.entity.AdapterPosition
 import com.highcapable.betterandroid.ui.component.adapter.factory.bindAdapter
@@ -606,7 +605,7 @@ class RecyclerAdapterBuilder<E> private constructor(private val adapterContext: 
                 getCurrentEntity(latestDataSet, value)?.let { entity ->
                     val currentItemId = entityIdCallback?.invoke(entity, value) ?: value.toLong()
 
-                    viewHolderOnClickCallbacks.forEach { (key, callback) ->
+                    viewHolderOnClickCallbacks.forEach { [key, callback] ->
                         val isMatch = when (key) {
                             is Long -> key == ITEM_NO_ID || key == currentItemId
                             is Int -> key == DEFAULT_VIEW_TYPE || key == holder.viewType
@@ -626,7 +625,7 @@ class RecyclerAdapterBuilder<E> private constructor(private val adapterContext: 
                 getCurrentEntity(latestDataSet, value)?.let { entity ->
                     val currentItemId = entityIdCallback?.invoke(entity, value) ?: value.toLong()
 
-                    viewHolderOnLongClickCallbacks.forEach { (key, callback) ->
+                    viewHolderOnLongClickCallbacks.forEach { [key, callback] ->
                         val isMatch = when (key) {
                             is Long -> key == ITEM_NO_ID || key == currentItemId
                             is Int -> key == DEFAULT_VIEW_TYPE || key == holder.viewType

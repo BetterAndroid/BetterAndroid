@@ -33,7 +33,6 @@ import androidx.fragment.app.Fragment
 import androidx.lifecycle.LifecycleOwner
 import androidx.lifecycle.Observer
 import androidx.viewbinding.ViewBinding
-import com.highcapable.betterandroid.ui.extension.binding.ViewBindingBuilder.Companion.fromGeneric
 import com.highcapable.betterandroid.ui.extension.component.addObserver
 import com.highcapable.betterandroid.ui.extension.view.layoutInflater
 import com.highcapable.kavaref.KavaRef.Companion.resolve
