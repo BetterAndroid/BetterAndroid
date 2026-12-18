@@ -1599,7 +1599,7 @@ val isDarkMode = context.resources.configuration.isUiInNightMode
 
 [Color → toColorStateList](kdoc://ui-extension/ui-extension/com.highcapable.betterandroid.ui.extension.graphics/to-color-state-list)
 
-[Color → lerp](kdoc://ui-extension/ui-extension/com.highcapable.betterandroid.ui.extension.graphics/lerp)
+[Color → blendArgb](kdoc://ui-extension/ui-extension/com.highcapable.betterandroid.ui.extension.graphics/blend-argb)
 
 [Color → colorStateListOf](kdoc://ui-extension/ui-extension/com.highcapable.betterandroid.ui.extension.graphics/color-state-list-of)
 
@@ -1659,7 +1659,7 @@ val alphaColor = color.withAlphaColor(0.5f)
 val alphaColor = color.withAlphaColor(127)
 ```
 
-BetterAndroid provides Jetpack Compose style `lerp`, allowing native Android development to linearly interpolate between two colors in a similar way.
+Blend two colors.
 
 > The following example
 
@@ -1667,10 +1667,10 @@ BetterAndroid provides Jetpack Compose style `lerp`, allowing native Android dev
 // Assume we have the following colors.
 val color1 = Color.WHITE
 val color2 = Color.BLACK
-// You can linearly interpolate between them very easily using the following method.
-val interpolatedColor = lerp(color1, color2, 0.5f)
-// You can also set the interpolation fraction.
-val interpolatedColor = lerp(color1, color2, 0.2f)
+// You can blend them very easily using the following method.
+val blendedColor = blendArgb(color1, color2)
+// You can also set the blending ratio, the default is 0.5f.
+val blendedColor = blendArgb(color1, color2, 0.2f)
 ```
 
 BetterAndroid also provides some extended functions for `ColorStateList`.

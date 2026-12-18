@@ -113,6 +113,8 @@ You can view the KDoc [click here](kdoc://compose-extension).
 
 [Color → takeOrNull](kdoc://compose-extension/compose-extension/com.highcapable.betterandroid.compose.extension.ui/take-or-null)
 
+[Color → blendArgb](kdoc://compose-extension/compose-extension/com.highcapable.betterandroid.compose.extension.ui/blend-argb)
+
 > desktopMain
 
 [Color → toAwtColor](kdoc://compose-extension/compose-extension/com.highcapable.betterandroid.compose.extension.ui/to-awt-color)
@@ -129,6 +131,8 @@ You can view the KDoc [click here](kdoc://compose-extension).
 
 [Color → lerp](kdoc://compose-extension/compose-extension/com.highcapable.betterandroid.compose.extension.ui/lerp)
 
+[Color → blendArgb](kdoc://compose-extension/compose-extension/com.highcapable.betterandroid.compose.extension.ui/blend-argb)
+
 > iosMain
 
 [Color → toUIColor](kdoc://compose-extension/compose-extension/com.highcapable.betterandroid.compose.extension.ui/to-u-i-color)
@@ -144,6 +148,8 @@ You can view the KDoc [click here](kdoc://compose-extension).
 [Color → luminance](kdoc://compose-extension/compose-extension/com.highcapable.betterandroid.compose.extension.ui/luminance)
 
 [Color → lerp](kdoc://compose-extension/compose-extension/com.highcapable.betterandroid.compose.extension.ui/lerp)
+
+[Color → blendArgb](kdoc://compose-extension/compose-extension/com.highcapable.betterandroid.compose.extension.ui/blend-argb)
 
 Extensions for `Color`.
 
@@ -204,6 +210,20 @@ val color = Color.Unspecified
 val myColor = color.takeOrNull() ?: Color.White
 ```
 
+Blend two colors.
+
+> The following example
+
+```kotlin
+// Assume we have the following colors.
+val color1 = Color.White
+val color2 = Color.Black
+// You can blend them very easily using the following method.
+val blendedColor = blendArgb(color1, color2)
+// You can also set the blending ratio, the default is 0.5f.
+val blendedColor = blendArgb(color1, color2, 0.2f)
+```
+
 On non-Android platforms, you can convert the corresponding `Color` object to the platform's color object in the following way.
 
 > The following example
@@ -245,7 +265,7 @@ You can use a form like `Color(0xFFFFFFFF)` to convert a `Long` type color into 
 
 :::
 
-Likewise, you can use `isLight`, `toHexString`, `compositeOver`, `luminance` and `lerp` directly on platform color objects.
+Likewise, you can use `isLight`, `toHexString`, `compositeOver`, `luminance`, `lerp` and `blendArgb` directly on platform color objects.
 
 > The following example
 
@@ -259,6 +279,8 @@ val compositeColor = color1.compositeOver(color2)
 val luminance = color1.luminance()
 // Linearly interpolate between two colors.
 val interpolatedColor = lerp(color1, color2, 0.5f)
+// Blend two colors.
+val blendedColor = blendArgb(color1, color2)
 ```
 
 ```kotlin
@@ -271,6 +293,8 @@ val compositeColor = color1.compositeOver(color2)
 val luminance = color1.luminance()
 // Linearly interpolate between two colors.
 val interpolatedColor = lerp(color1, color2, 0.5f)
+// Blend two colors.
+val blendedColor = blendArgb(color1, color2)
 ```
 
 ::: tip

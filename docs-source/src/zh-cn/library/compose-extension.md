@@ -113,6 +113,8 @@ kotlin {
 
 [Color → takeOrNull](kdoc://compose-extension/compose-extension/com.highcapable.betterandroid.compose.extension.ui/take-or-null)
 
+[Color → blendArgb](kdoc://compose-extension/compose-extension/com.highcapable.betterandroid.compose.extension.ui/blend-argb)
+
 > desktopMain
 
 [Color → toAwtColor](kdoc://compose-extension/compose-extension/com.highcapable.betterandroid.compose.extension.ui/to-awt-color)
@@ -129,6 +131,8 @@ kotlin {
 
 [Color → lerp](kdoc://compose-extension/compose-extension/com.highcapable.betterandroid.compose.extension.ui/lerp)
 
+[Color → blendArgb](kdoc://compose-extension/compose-extension/com.highcapable.betterandroid.compose.extension.ui/blend-argb)
+
 > iosMain
 
 [Color → toUIColor](kdoc://compose-extension/compose-extension/com.highcapable.betterandroid.compose.extension.ui/to-u-i-color)
@@ -144,6 +148,8 @@ kotlin {
 [Color → luminance](kdoc://compose-extension/compose-extension/com.highcapable.betterandroid.compose.extension.ui/luminance)
 
 [Color → lerp](kdoc://compose-extension/compose-extension/com.highcapable.betterandroid.compose.extension.ui/lerp)
+
+[Color → blendArgb](kdoc://compose-extension/compose-extension/com.highcapable.betterandroid.compose.extension.ui/blend-argb)
 
 适用于 `Color` 的扩展。
 
@@ -204,6 +210,20 @@ val color = Color.Unspecified
 val myColor = color.takeOrNull() ?: Color.White
 ```
 
+融合两个颜色。
+
+> 示例如下
+
+```kotlin
+// 假设我们有以下颜色
+val color1 = Color.White
+val color2 = Color.Black
+// 你可以使用以下方法非常简单地将它们进行融合
+val blendedColor = blendArgb(color1, color2)
+// 你还可以设置融合的比率，默认为 0.5f
+val blendedColor = blendArgb(color1, color2, 0.2f)
+```
+
 在非 Android 平台中，你可以通过以下方式将对应的 `Color` 对象转换为平台的颜色对象。
 
 > 示例如下
@@ -245,7 +265,7 @@ val composeColor = uiColor.toComposeColor()
 
 :::
 
-同样地，你可以直接对平台的颜色对象使用 `isLight`、`toHexString`、`compositeOver`、`luminance` 和 `lerp`。
+同样地，你可以直接对平台的颜色对象使用 `isLight`、`toHexString`、`compositeOver`、`luminance`、`lerp` 和 `blendArgb`。
 
 > 示例如下
 
@@ -259,6 +279,8 @@ val compositeColor = color1.compositeOver(color2)
 val luminance = color1.luminance()
 // 在两个颜色之间进行线性插值
 val interpolatedColor = lerp(color1, color2, 0.5f)
+// 融合两个颜色
+val blendedColor = blendArgb(color1, color2)
 ```
 
 ```kotlin
@@ -271,6 +293,8 @@ val compositeColor = color1.compositeOver(color2)
 val luminance = color1.luminance()
 // 在两个颜色之间进行线性插值
 val interpolatedColor = lerp(color1, color2, 0.5f)
+// 融合两个颜色
+val blendedColor = blendArgb(color1, color2)
 ```
 
 ::: tip

@@ -1538,7 +1538,7 @@ val isDarkMode = context.resources.configuration.isUiInNightMode
 
 [Color → toColorStateList](kdoc://ui-extension/ui-extension/com.highcapable.betterandroid.ui.extension.graphics/to-color-state-list)
 
-[Color → lerp](kdoc://ui-extension/ui-extension/com.highcapable.betterandroid.ui.extension.graphics/lerp)
+[Color → blendArgb](kdoc://ui-extension/ui-extension/com.highcapable.betterandroid.ui.extension.graphics/blend-argb)
 
 [Color → colorStateListOf](kdoc://ui-extension/ui-extension/com.highcapable.betterandroid.ui.extension.graphics/color-state-list-of)
 
@@ -1595,7 +1595,7 @@ val alphaColor = color.withAlphaColor(0.5f)
 val alphaColor = color.withAlphaColor(127)
 ```
 
-BetterAndroid 提供了 Jetpack Compose 风格的 `lerp`，让原生 Android 开发也能以相近的方式在两个颜色之间进行线性插值。
+融合两个颜色。
 
 > 示例如下
 
@@ -1603,10 +1603,10 @@ BetterAndroid 提供了 Jetpack Compose 风格的 `lerp`，让原生 Android 开
 // 假设我们有以下颜色
 val color1 = Color.WHITE
 val color2 = Color.BLACK
-// 你可以使用以下方法非常简单地在它们之间进行线性插值
-val interpolatedColor = lerp(color1, color2, 0.5f)
-// 你还可以设置插值的比例
-val interpolatedColor = lerp(color1, color2, 0.2f)
+// 你可以使用以下方法非常简单地将它们进行融合
+val blendedColor = blendArgb(color1, color2)
+// 你还可以设置融合的比率，默认为 0.5f
+val blendedColor = blendArgb(color1, color2, 0.2f)
 ```
 
 BetterAndroid 也同样为 `ColorStateList` 提供了一些扩展功能。
