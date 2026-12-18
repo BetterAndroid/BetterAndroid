@@ -108,18 +108,69 @@ class ColorTest {
     }
 
     @Test
-    fun deprecatedBlendUsesOklabAndClampsFraction() {
-        Assert.assertEquals("#FF8C53A2", mixColorOf(Color.Red, Color.Blue).toHexString())
-        Assert.assertEquals(Color.Red, mixColorOf(Color.Red, Color.Blue, 0f))
-        Assert.assertEquals(Color.Blue, mixColorOf(Color.Red, Color.Blue, 1f))
-        Assert.assertEquals("#FFFF0000", mixColorOf(Color.Red, Color.Blue, -1f).toHexString())
-        Assert.assertEquals("#FF0000FF", mixColorOf(Color.Red, Color.Blue, 2f).toHexString())
-        Assert.assertEquals("#80FF0000", mixColorOf(Color.Red.copy(alpha = 0f), Color.Red).toHexString())
-        Assert.assertEquals(0xff8c53a2.toInt(), mixColorOf(Color.Red.toAwtColor(), Color.Blue.toAwtColor()).rgb)
+    fun blendArgbUsesEncodedChannelsAndTruncates() {
+        Assert.assertEquals(Color(0xff7f007f), blendArgb(Color.Red, Color.Blue))
+        Assert.assertEquals(Color(0xffbf003f), blendArgb(color1 = Color.Red, color2 = Color.Blue, ratio = 0.25f))
+        Assert.assertEquals(Color(0x7f7f7f7f), blendArgb(Color.Transparent, Color.White))
+        Assert.assertEquals(Color(0x7f7f007f), blendArgb(Color(0x00ff0000), Color.Blue))
+        Assert.assertEquals(Color.Black, blendArgb(Color.Black, Color(0xff010101)))
+        Assert.assertEquals(Color.Red, blendArgb(Color.Red, Color.Blue, 0f))
+        Assert.assertEquals(Color.Blue, blendArgb(Color.Red, Color.Blue, 1f))
     }
 
     @Test
-    fun platformBlendMigrationPreservesAlpha() {
+    fun blendArgbClampsRatioWithoutCustomNonFiniteFallback() {
+        Assert.assertEquals(Color.Red, blendArgb(Color.Red, Color.Blue, -1f))
+        Assert.assertEquals(Color.Blue, blendArgb(Color.Red, Color.Blue, 2f))
+        Assert.assertEquals(Color.Red, blendArgb(Color.Red, Color.Blue, Float.NEGATIVE_INFINITY))
+        Assert.assertEquals(Color.Blue, blendArgb(Color.Red, Color.Blue, Float.POSITIVE_INFINITY))
+        Assert.assertEquals(Color.Transparent, blendArgb(Color.Red, Color.Blue, Float.NaN))
+    }
+
+    @Test
+    fun blendArgbQuantizesInputsAndReturnsSrgb() {
+        val linear = Color(0.5f, 0.25f, 0.75f, 0.5f, ColorSpaces.LinearSrgb)
+        val result = blendArgb(linear, Color.Black)
+
+        Assert.assertEquals(Color(0x80bc89e1), blendArgb(linear, Color.Black, 0f))
+        Assert.assertEquals(Color(0x80bc89e1), blendArgb(Color.Black, linear, 1f))
+        Assert.assertEquals(Color(0xbf5e4470), result)
+        Assert.assertEquals(ColorSpaces.Srgb, result.colorSpace)
+    }
+
+    @Test
+    fun blendArgbUsesOfficialConversionForUnspecified() {
+        Assert.assertEquals(Color(0x7f7f0000), blendArgb(Color.Unspecified, Color.Red))
+        Assert.assertEquals(Color.Transparent, blendArgb(Color.Unspecified, Color.Unspecified))
+    }
+
+    @Test
+    fun awtBlendArgbPreservesDirectionAlphaAndTruncation() {
+        val red = Color.Red.toAwtColor()
+        val blue = Color.Blue.toAwtColor()
+
+        Assert.assertEquals(0xff7f007f.toInt(), blendArgb(red, blue).rgb)
+        Assert.assertEquals(0xffbf003f.toInt(), blendArgb(color1 = red, color2 = blue, ratio = 0.25f).rgb)
+        Assert.assertEquals(red, blendArgb(red, blue, -1f))
+        Assert.assertEquals(blue, blendArgb(red, blue, 2f))
+        Assert.assertEquals(0x7f7f007f, blendArgb(Color(0x00ff0000).toAwtColor(), blue).rgb)
+        Assert.assertEquals(0xff000000.toInt(), blendArgb(Color.Black.toAwtColor(), Color(0xff010101).toAwtColor()).rgb)
+    }
+
+    @Test
+    fun deprecatedBlendDelegatesToArgbAndClampsRatio() {
+        Assert.assertEquals(Color(0xff7f007f), mixColorOf(Color.Red, Color.Blue))
+        Assert.assertEquals(Color.Red, mixColorOf(Color.Red, Color.Blue, 0f))
+        Assert.assertEquals(Color.Blue, mixColorOf(Color.Red, Color.Blue, 1f))
+        Assert.assertEquals(Color.Red, mixColorOf(Color.Red, Color.Blue, -1f))
+        Assert.assertEquals(Color.Blue, mixColorOf(Color.Red, Color.Blue, 2f))
+        Assert.assertEquals(Color(0x7fff0000), mixColorOf(Color(0x00ff0000), Color.Red))
+        Assert.assertEquals(0xff7f007f.toInt(), mixColorOf(Color.Red.toAwtColor(), Color.Blue.toAwtColor()).rgb)
+        Assert.assertEquals(0x7f7f007f, mixColorOf(Color(0x00ff0000).toAwtColor(), Color.Blue.toAwtColor()).rgb)
+    }
+
+    @Test
+    fun awtLerpKeepsOklabInterpolationAndAlpha() {
         val red = Color.Red.toAwtColor()
         val blue = Color.Blue.toAwtColor()
 

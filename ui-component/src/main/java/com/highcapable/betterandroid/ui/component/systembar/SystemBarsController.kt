@@ -45,8 +45,8 @@ import com.highcapable.betterandroid.ui.component.systembar.style.SystemBarStyle
 import com.highcapable.betterandroid.ui.component.systembar.type.SystemBarBehavior
 import com.highcapable.betterandroid.ui.component.systembar.type.SystemBars
 import com.highcapable.betterandroid.ui.extension.component.base.isUiInNightMode
+import com.highcapable.betterandroid.ui.extension.graphics.blendArgb
 import com.highcapable.betterandroid.ui.extension.graphics.isLightColor
-import com.highcapable.betterandroid.ui.extension.graphics.lerp
 import com.highcapable.betterandroid.ui.extension.insets.InsetsWrapper
 import com.highcapable.betterandroid.ui.extension.insets.WindowInsetsWrapper
 import com.highcapable.betterandroid.ui.extension.insets.factory.handleOnWindowInsetsChanged
@@ -414,7 +414,7 @@ class SystemBarsController private constructor(private val window: Window) {
                 // will automatically adapt to their own set of inverse color schemes.
                 window.statusBarColor =
                     if (AndroidVersion.isLessThan(AndroidVersion.M) && !systemBarsCompat.isLegacySystem && lightAppearance)
-                        lerp(backgroundColor, Color.BLACK, 0.5f)
+                        blendArgb(backgroundColor, Color.BLACK)
                     else backgroundColor
 
                 if (systemBarsCompat.isLegacySystem) systemBarsCompat.setStatusBarDarkMode(darkContent)
@@ -427,7 +427,7 @@ class SystemBarsController private constructor(private val window: Window) {
                 // because the system does not support inverting colors.
                 window.navigationBarColor =
                     if (AndroidVersion.isLessThan(AndroidVersion.O) && lightAppearance)
-                        lerp(backgroundColor, Color.BLACK, 0.5f)
+                        blendArgb(backgroundColor, Color.BLACK)
                     else backgroundColor
 
                 rootInsetsController?.isAppearanceLightNavigationBars = darkContent

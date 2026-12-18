@@ -146,19 +146,22 @@ class ColorTest {
     }
 
     @Test
-    fun officialBlendMigrationUsesEncodedChannelsAndParameterDirection() {
-        Assert.assertEquals(0xff7f007f.toInt(), lerp(Color.RED, Color.BLUE, 0.5f))
-        Assert.assertEquals(0xffbf003f.toInt(), lerp(Color.RED, Color.BLUE, 0.25f))
-        Assert.assertEquals(0x7f7f7f7f, lerp(Color.TRANSPARENT, Color.WHITE, 0.5f))
-        Assert.assertEquals(Color.RED, lerp(Color.RED, Color.BLUE, 0f))
-        Assert.assertEquals(Color.BLUE, lerp(Color.RED, Color.BLUE, 1f))
+    fun blendArgbUsesEncodedChannelsAndParameterDirection() {
+        Assert.assertEquals(0xff7f007f.toInt(), blendArgb(Color.RED, Color.BLUE))
+        Assert.assertEquals(0xff7f007f.toInt(), blendArgb(Color.RED, Color.BLUE, 0.5f))
+        Assert.assertEquals(0xffbf003f.toInt(), blendArgb(Color.RED, Color.BLUE, 0.25f))
+        Assert.assertEquals(0x7f7f7f7f, blendArgb(Color.TRANSPARENT, Color.WHITE, 0.5f))
+        Assert.assertEquals(0x7f7f007f, blendArgb(0x00ff0000, Color.BLUE, 0.5f))
+        Assert.assertEquals(0xff000000.toInt(), blendArgb(Color.BLACK, 0xff010101.toInt(), 0.5f))
+        Assert.assertEquals(Color.RED, blendArgb(Color.RED, Color.BLUE, 0f))
+        Assert.assertEquals(Color.BLUE, blendArgb(Color.RED, Color.BLUE, 1f))
     }
 
     @Test
-    fun lerpClampsFraction() {
-        Assert.assertEquals(0xff7f007f.toInt(), lerp(start = Color.RED, stop = Color.BLUE, fraction = 0.5f))
-        Assert.assertEquals(Color.RED, lerp(Color.RED, Color.BLUE, -1f))
-        Assert.assertEquals(Color.BLUE, lerp(Color.RED, Color.BLUE, 2f))
+    fun blendArgbClampsRatio() {
+        Assert.assertEquals(0xff7f007f.toInt(), blendArgb(color1 = Color.RED, color2 = Color.BLUE, ratio = 0.5f))
+        Assert.assertEquals(Color.RED, blendArgb(Color.RED, Color.BLUE, -1f))
+        Assert.assertEquals(Color.BLUE, blendArgb(Color.RED, Color.BLUE, 2f))
     }
 
     @Test

@@ -103,6 +103,24 @@ fun AwtColor.luminance() = toComposeColor().luminance()
 @Stable
 fun lerp(start: AwtColor, stop: AwtColor, fraction: Float) = lerp(start.toComposeColor(), stop.toComposeColor(), fraction).toAwtColor()
 
+/**
+ * Blend between two ARGB colors using the given ratio.
+ *
+ * A blend ratio of 0.0f will result in [color1], 0.5f will give an even blend,
+ * 1.0f will result in [color2].
+ *
+ * - Note: Colors are converted to 8-bit sRGB ARGB before blending. The result is in sRGB.
+ *   The ratio is clamped to 0.0f–1.0f.
+ * @see blendArgb
+ * @param color1 the first ARGB color.
+ * @param color2 the second ARGB color.
+ * @param ratio the blend ratio of [color1] to [color2], default is 0.5f.
+ * @return [AwtColor] blended color.
+ */
+@Stable
+fun blendArgb(color1: AwtColor, color2: AwtColor, ratio: Float = 0.5f) =
+    blendArgb(color1.toComposeColor(), color2.toComposeColor(), ratio).toAwtColor()
+
 // region Deprecated properties and functions for backward compatibility
 
 /**
@@ -135,11 +153,10 @@ fun AwtColor.toHexColor() = toHexString()
 /**
  * Mix two colors.
  *
- * - Use [lerp] instead.
- * @see lerp
+ * - Use [blendArgb] instead.
  */
-@Deprecated(message = "Use lerp instead.", replaceWith = ReplaceWith("lerp(color1, color2, ratio)"))
+@Deprecated(message = "Use blendArgb instead.", replaceWith = ReplaceWith("blendArgb(color1, color2, ratio)"))
 @Stable
-fun mixColorOf(color1: AwtColor, color2: AwtColor, ratio: Float = 0.5f) = lerp(color1, color2, ratio)
+fun mixColorOf(color1: AwtColor, color2: AwtColor, ratio: Float = 0.5f) = blendArgb(color1, color2, ratio)
 
 // endregion

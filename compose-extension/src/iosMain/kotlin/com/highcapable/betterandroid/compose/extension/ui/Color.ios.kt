@@ -129,6 +129,24 @@ fun UIColor.luminance() = toComposeColor().luminance()
 @Stable
 fun lerp(start: UIColor, stop: UIColor, fraction: Float) = lerp(start.toComposeColor(), stop.toComposeColor(), fraction).toUIColor()
 
+/**
+ * Blend between two ARGB colors using the given ratio.
+ *
+ * A blend ratio of 0.0f will result in [color1], 0.5f will give an even blend,
+ * 1.0f will result in [color2].
+ *
+ * - Note: Colors are converted to 8-bit sRGB ARGB before blending. The result is in sRGB.
+ *   The ratio is clamped to 0.0f–1.0f.
+ * @see blendArgb
+ * @param color1 the first ARGB color.
+ * @param color2 the second ARGB color.
+ * @param ratio the blend ratio of [color1] to [color2], default is 0.5f.
+ * @return [UIColor] blended color.
+ */
+@Stable
+fun blendArgb(color1: UIColor, color2: UIColor, ratio: Float = 0.5f) =
+    blendArgb(color1.toComposeColor(), color2.toComposeColor(), ratio).toUIColor()
+
 /** Default platform color. */
 private val DefaultPlatformColor = UIColor(red = 0.0, green = 0.0, blue = 0.0, alpha = 0.0)
 
@@ -164,11 +182,10 @@ fun UIColor.toHexColor() = toHexString()
 /**
  * Mix two colors.
  *
- * - Use [lerp] instead.
- * @see lerp
+ * - Use [blendArgb] instead.
  */
-@Deprecated(message = "Use lerp instead.", replaceWith = ReplaceWith("lerp(color1, color2, ratio)"))
+@Deprecated(message = "Use blendArgb instead.", replaceWith = ReplaceWith("blendArgb(color1, color2, ratio)"))
 @Stable
-fun mixColorOf(color1: UIColor, color2: UIColor, ratio: Float = 0.5f) = lerp(color1, color2, ratio)
+fun mixColorOf(color1: UIColor, color2: UIColor, ratio: Float = 0.5f) = blendArgb(color1, color2, ratio)
 
 // endregion

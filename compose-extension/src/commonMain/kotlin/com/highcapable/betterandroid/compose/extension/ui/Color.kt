@@ -28,9 +28,9 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.colorspace.ColorSpaces
 import androidx.compose.ui.graphics.isSpecified
 import androidx.compose.ui.graphics.isUnspecified
-import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.graphics.toArgb
+import androidx.compose.ui.util.lerp
 
 /**
  * Determine whether the current color is a light tone after conversion to sRGB.
@@ -75,6 +75,35 @@ fun Color.toHexString(includeAlpha: Boolean = true): String {
 @Stable
 fun Color.takeOrNull() = if (isSpecified) this else null
 
+/**
+ * Blend between two ARGB colors using the given ratio.
+ *
+ * A blend ratio of 0.0f will result in [color1], 0.5f will give an even blend,
+ * 1.0f will result in [color2].
+ *
+ * - Note: Colors are converted to 8-bit sRGB ARGB before blending. The result is in sRGB.
+ *   The ratio is clamped to 0.0f–1.0f.
+ * @see Color.toArgb
+ * @param color1 the first ARGB color.
+ * @param color2 the second ARGB color.
+ * @param ratio the blend ratio of [color1] to [color2], default is 0.5f.
+ * @return [Color] blended color.
+ */
+@Stable
+fun blendArgb(color1: Color, color2: Color, ratio: Float = 0.5f): Color {
+    val argb1 = color1.toArgb()
+    val argb2 = color2.toArgb()
+    val fraction = ratio.coerceIn(0f, 1f)
+
+    fun channel(shift: Int) = lerp(
+        ((argb1 ushr shift) and 0xff).toFloat(),
+        ((argb2 ushr shift) and 0xff).toFloat(),
+        fraction
+    ).toInt()
+
+    return Color(red = channel(16), green = channel(8), blue = channel(0), alpha = channel(24))
+}
+
 // region Deprecated properties and functions for backward compatibility
 
 /**
@@ -98,18 +127,11 @@ fun Color.toHexColor() = toHexString()
 /**
  * Mix two colors.
  *
- * - Use [lerp] instead.
- * @see lerp
+ * - Use [blendArgb] instead.
  */
-@Deprecated(
-    message = "Use lerp instead.",
-    replaceWith = ReplaceWith(
-        expression = "lerp(color1, color2, ratio)",
-        imports = ["androidx.compose.ui.graphics.lerp"]
-    )
-)
+@Deprecated(message = "Use blendArgb instead.", replaceWith = ReplaceWith("blendArgb(color1, color2, ratio)"))
 @Stable
-fun mixColorOf(color1: Color, color2: Color, ratio: Float = 0.5f) = lerp(color1, color2, ratio)
+fun mixColorOf(color1: Color, color2: Color, ratio: Float = 0.5f) = blendArgb(color1, color2, ratio)
 
 /**
  * [Color] extension, if [Color] is not specified, return null.

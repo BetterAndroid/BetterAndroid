@@ -94,16 +94,21 @@ fun @receiver:ColorInt Int.withAlphaColor(alpha: Int) = ColorUtils.setAlphaCompo
 fun @receiver:ColorInt Int.toColorStateList() = ColorStateList.valueOf(this)
 
 /**
- * Linear interpolate between two colors.
+ * Blend between two ARGB colors using the given ratio.
+ *
+ * A blend ratio of 0.0f will result in [color1], 0.5f will give an even blend,
+ * 1.0f will result in [color2].
+ *
+ * - Note: The ratio is clamped to 0.0f–1.0f.
  * @see ColorUtils.blendARGB
- * @param start the starting color.
- * @param stop the ending color.
- * @param fraction the interpolation fraction, clamped to 0.0f–1.0f.
- * @return [Int] interpolated color.
+ * @param color1 the first ARGB color.
+ * @param color2 the second ARGB color.
+ * @param ratio the blend ratio of [color1] to [color2], default is 0.5f.
+ * @return [Int] blended color.
  */
 @ColorInt
-fun lerp(@ColorInt start: Int, @ColorInt stop: Int, fraction: Float) =
-    ColorUtils.blendARGB(start, stop, fraction.coerceIn(0f, 1f))
+@JvmOverloads
+fun blendArgb(@ColorInt color1: Int, @ColorInt color2: Int, ratio: Float = 0.5f) = ColorUtils.blendARGB(color1, color2, ratio.coerceIn(0f, 1f))
 
 /**
  * Create a [ColorStateList] from ordered state specifications.
@@ -188,11 +193,11 @@ fun @receiver:ColorInt Int.toNullableColorStateList() = takeIf { it != Color.TRA
 /**
  * Mix two colors.
  *
- * - Use [lerp] instead.
+ * - Use [blendArgb] instead.
  */
-@Deprecated(message = "Use lerp instead.", replaceWith = ReplaceWith("lerp(color1, color2, ratio)"))
+@Deprecated(message = "Use blendArgb instead.", replaceWith = ReplaceWith("blendArgb(color1, color2, ratio)"))
 @JvmOverloads
-fun mixColorOf(@ColorInt color1: Int, @ColorInt color2: Int, ratio: Float = 0.5f): Int = lerp(color1, color2, ratio)
+fun mixColorOf(@ColorInt color1: Int, @ColorInt color2: Int, ratio: Float = 0.5f): Int = blendArgb(color1, color2, ratio)
 
 /**
  * Event state attribute ID list definition.
