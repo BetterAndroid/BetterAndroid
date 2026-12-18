@@ -28,16 +28,31 @@ import android.content.res.ColorStateList
 import android.graphics.Color
 import androidx.annotation.ColorInt
 import androidx.core.graphics.ColorUtils
+import com.highcapable.betterandroid.system.extension.utils.AndroidVersion
 import kotlin.math.roundToInt
 import android.R as Android_R
 
 /**
  * Determine whether the current color is a light tone.
- * @see ColorUtils.calculateLuminance
+ * @see Int.luminanceCompat
  * @receiver the current color.
  * @return [Boolean]
  */
-val @receiver:ColorInt Int.isLightColor get() = ColorUtils.calculateLuminance(this) > 0.5
+val @receiver:ColorInt Int.isLightColor get() = luminanceCompat > 0.5f
+
+/**
+ * Return the relative luminance of the current color (compat).
+ *
+ * - Note: The alpha component is ignored.
+ * @see Color.luminance
+ * @see ColorUtils.calculateLuminance
+ * @receiver the current color.
+ * @return [Float] relative luminance from 0 to 1.
+ */
+val @receiver:ColorInt Int.luminanceCompat
+    get() = if (AndroidVersion.isAtLeast(AndroidVersion.N))
+        Color.luminance(this)
+    else ColorUtils.calculateLuminance(this).toFloat()
 
 /**
  * Convert integer color to an uppercase hex string.
@@ -86,6 +101,58 @@ fun @receiver:ColorInt Int.withAlphaColor(alpha: Float) =
 fun @receiver:ColorInt Int.withAlphaColor(alpha: Int) = ColorUtils.setAlphaComponent(this, alpha.coerceIn(0, 255))
 
 /**
+ * Composite the current color over [background].
+ * @see ColorUtils.compositeColors
+ * @receiver the foreground color.
+ * @param background the background color.
+ * @return [Int] composited color.
+ */
+@ColorInt
+fun @receiver:ColorInt Int.compositeColorOver(@ColorInt background: Int) = ColorUtils.compositeColors(this, background)
+
+/**
+ * Return the contrast ratio between the current color and [background].
+ * @see ColorUtils.calculateContrast
+ * @receiver the foreground color.
+ * @param background the opaque background color.
+ * @return [Double] contrast ratio.
+ * @throws IllegalArgumentException if [background] is not opaque.
+ */
+fun @receiver:ColorInt Int.calculateColorContrast(@ColorInt background: Int) = ColorUtils.calculateContrast(this, background)
+
+/**
+ * Convert the current color to HSL components.
+ *
+ * - Note: The alpha component is ignored.
+ * @see ColorUtils.colorToHSL
+ * @receiver the current color.
+ * @return [FloatArray] containing hue (0–360), saturation (0–1) and lightness (0–1), in order.
+ */
+fun @receiver:ColorInt Int.toHslColor() = FloatArray(3).also { ColorUtils.colorToHSL(this, it) }
+
+/**
+ * Convert the current color to HSV components.
+ *
+ * - Note: The alpha component is ignored.
+ * @see Color.colorToHSV
+ * @receiver the current color.
+ * @return [FloatArray] containing hue (0–360), saturation (0–1) and value (0–1), in order.
+ */
+fun @receiver:ColorInt Int.toHsvColor() = FloatArray(3).also { Color.colorToHSV(this, it) }
+
+/**
+ * Calculate the minimum alpha needed to reach [minContrastRatio] against [background].
+ * @see ColorUtils.calculateMinimumAlpha
+ * @receiver the foreground color.
+ * @param background the opaque background color.
+ * @param minContrastRatio the minimum contrast ratio.
+ * @return [Int] alpha from 0 to 255, or -1 if the contrast ratio cannot be reached.
+ * @throws IllegalArgumentException if [background] is not opaque.
+ */
+fun @receiver:ColorInt Int.minimumColorAlpha(@ColorInt background: Int, minContrastRatio: Float) =
+    ColorUtils.calculateMinimumAlpha(this, background, minContrastRatio)
+
+/**
  * Convert integer color to a [ColorStateList] with a single default color.
  * @see ColorStateList.valueOf
  * @receiver the current color.
@@ -109,6 +176,74 @@ fun @receiver:ColorInt Int.toColorStateList() = ColorStateList.valueOf(this)
 @ColorInt
 @JvmOverloads
 fun blendArgb(@ColorInt color1: Int, @ColorInt color2: Int, ratio: Float = 0.5f) = ColorUtils.blendARGB(color1, color2, ratio.coerceIn(0f, 1f))
+
+/**
+ * Create an opaque color from normalized RGB components (compat).
+ *
+ * - Note: The result is undefined if components are outside 0–1.
+ * @see Color.rgb
+ * @param red the red component (0–1).
+ * @param green the green component (0–1).
+ * @param blue the blue component (0–1).
+ * @return [Int] color.
+ */
+@ColorInt
+fun rgbCompat(red: Float, green: Float, blue: Float) =
+    if (AndroidVersion.isAtLeast(AndroidVersion.O))
+        Color.rgb(red, green, blue)
+    else Color.rgb((red * 255f + 0.5f).toInt(), (green * 255f + 0.5f).toInt(), (blue * 255f + 0.5f).toInt())
+
+/**
+ * Create a color from normalized ARGB components (compat).
+ *
+ * - Note: The result is undefined if components are outside 0–1.
+ * @see Color.argb
+ * @param alpha the alpha component (0–1).
+ * @param red the red component (0–1).
+ * @param green the green component (0–1).
+ * @param blue the blue component (0–1).
+ * @return [Int] color.
+ */
+@ColorInt
+fun argbCompat(alpha: Float, red: Float, green: Float, blue: Float) =
+    if (!AndroidVersion.isAtLeast(AndroidVersion.O))
+        Color.argb(
+            (alpha * 255f + 0.5f).toInt(),
+            (red * 255f + 0.5f).toInt(),
+            (green * 255f + 0.5f).toInt(),
+            (blue * 255f + 0.5f).toInt()
+        )
+    else Color.argb(alpha, red, green, blue)
+
+/**
+ * Create a color from HSL components.
+ * @see Int.withAlphaColor
+ * @see ColorUtils.HSLToColor
+ * @param hue the hue (0–360).
+ * @param saturation the saturation (0–1).
+ * @param lightness the lightness (0–1).
+ * @param alpha the transparency (0–1), default is 1f.
+ * @return [Int] color.
+ */
+@ColorInt
+@JvmOverloads
+fun hslColor(hue: Float, saturation: Float, lightness: Float, alpha: Float = 1f) =
+    ColorUtils.HSLToColor(floatArrayOf(hue, saturation, lightness)).withAlphaColor(alpha)
+
+/**
+ * Create a color from HSV components.
+ * @see Int.withAlphaColor
+ * @see Color.HSVToColor
+ * @param hue the hue (0–360).
+ * @param saturation the saturation (0–1).
+ * @param value the value (0–1).
+ * @param alpha the transparency (0–1), default is 1f.
+ * @return [Int] color.
+ */
+@ColorInt
+@JvmOverloads
+fun hsvColor(hue: Float, saturation: Float, value: Float, alpha: Float = 1f) =
+    Color.HSVToColor(floatArrayOf(hue, saturation, value)).withAlphaColor(alpha)
 
 /**
  * Create a [ColorStateList] from ordered state specifications.

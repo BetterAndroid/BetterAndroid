@@ -73,6 +73,202 @@ class ColorTest {
     }
 
     @Test
+    fun contrastUsesLuminanceAndCompositesTransparentForeground() {
+        Assert.assertEquals(21f, Color.Black.calculateContrast(Color.White), 0.00001f)
+        Assert.assertEquals(21f, Color.White.calculateContrast(Color.Black), 0.00001f)
+        Assert.assertEquals(1f, Color.Red.calculateContrast(Color.Red), 0.00001f)
+        Assert.assertEquals(1f, Color.Transparent.calculateContrast(Color.White), 0.00001f)
+        Assert.assertEquals(4.004107f, Color(0x80000000).calculateContrast(Color.White), 0.00001f)
+        Assert.assertEquals(1f, Color(0x00ff0000).calculateContrast(Color.Blue), 0.00001f)
+    }
+
+    @Test
+    fun contrastUsesRgbColorSpaceWithoutArgbConversion() {
+        val background = Color(0f, 0f, 0f, 1f, ColorSpaces.LinearSrgb)
+        val gray = Color(0.25f, 0.25f, 0.25f, 1f, ColorSpaces.LinearSrgb)
+        val translucentWhite = Color(1f, 1f, 1f, 0.5f, ColorSpaces.LinearSrgb)
+
+        Assert.assertEquals(6f, gray.calculateContrast(background), 0.00001f)
+        Assert.assertEquals(11.009775f, translucentWhite.calculateContrast(background), 0.00001f)
+    }
+
+    @Test
+    fun contrastRejectsTranslucentBackgroundAndNonRgbLuminance() {
+        Assert.assertThrows(IllegalArgumentException::class.java) {
+            Color.Black.calculateContrast(Color.Transparent)
+        }
+        Assert.assertThrows(IllegalArgumentException::class.java) {
+            Color.Black.calculateContrast(Color(0x80ffffff))
+        }
+        Assert.assertThrows(IllegalArgumentException::class.java) {
+            Color(0.5f, 0.5f, 0.5f, 1f, ColorSpaces.CieXyz).calculateContrast(Color.White)
+        }
+        Assert.assertThrows(IllegalArgumentException::class.java) {
+            Color.Black.calculateContrast(Color(0.5f, 0.5f, 0.5f, 1f, ColorSpaces.CieXyz))
+        }
+    }
+
+    @Test
+    fun awtContrastDelegatesForegroundAlphaAndBackgroundRequirement() {
+        val white = Color.White.toAwtColor()
+        val black = Color.Black.toAwtColor()
+        val translucentBlack = Color(0x80000000).toAwtColor()
+
+        Assert.assertEquals(21f, black.calculateContrast(white), 0.00001f)
+        Assert.assertEquals(1f, white.calculateContrast(white), 0.00001f)
+        Assert.assertEquals(4.004107f, translucentBlack.calculateContrast(white), 0.00001f)
+        Assert.assertThrows(IllegalArgumentException::class.java) {
+            white.calculateContrast(translucentBlack)
+        }
+    }
+
+    @Test
+    fun minimumAlphaReturnsFirstPassingSrgbValueAndReplacesAlpha() {
+        val alpha = Color.Black.minimumAlpha(Color.White, minContrastRatio = 4.5f)
+
+        Assert.assertEquals(137f / 255f, alpha, 0f)
+        Assert.assertEquals(alpha, Color.Transparent.minimumAlpha(Color.White, 4.5f), 0f)
+        Assert.assertTrue(Color.Black.copy(alpha = alpha).calculateContrast(Color.White) >= 4.5f)
+        Assert.assertTrue(Color.Black.copy(alpha = 136f / 255f).calculateContrast(Color.White) < 4.5f)
+        Assert.assertEquals(117f / 255f, Color.White.minimumAlpha(Color.Black, 4.5f), 0f)
+    }
+
+    @Test
+    fun minimumAlphaHandlesZeroFullOpacityAndUnreachableTargets() {
+        Assert.assertEquals(0f, Color.Black.minimumAlpha(Color.White, 1f), 0f)
+        Assert.assertEquals(0f, Color.White.minimumAlpha(Color.White, 1f), 0f)
+        Assert.assertEquals(1f, Color.Black.minimumAlpha(Color.White, 20.99f), 0f)
+        Assert.assertEquals(-1f, Color.White.minimumAlpha(Color.White, 4.5f), 0f)
+        Assert.assertEquals(-1f, Color.Black.minimumAlpha(Color.White, Float.POSITIVE_INFINITY), 0f)
+        Assert.assertEquals(-1f, Color.Black.minimumAlpha(Color.White, Float.NaN), 0f)
+    }
+
+    @Test
+    fun minimumAlphaFindsPassingTranslucentColorWhenOpaqueColorFails() {
+        val alpha = Color.Red.minimumAlpha(Color.Green, 3.5f)
+
+        Assert.assertEquals(148f / 255f, alpha, 0f)
+        Assert.assertTrue(Color.Red.calculateContrast(Color.Green) < 3.5f)
+        Assert.assertTrue(Color.Red.copy(alpha = alpha).calculateContrast(Color.Green) >= 3.5f)
+        Assert.assertTrue(Color.Red.copy(alpha = 147f / 255f).calculateContrast(Color.Green) < 3.5f)
+    }
+
+    @Test
+    fun minimumAlphaUsesNonSrgbRepresentableValues() {
+        val white = Color(1f, 1f, 1f, 1f, ColorSpaces.LinearSrgb)
+        val black = Color(0f, 0f, 0f, 1f, ColorSpaces.LinearSrgb)
+        val alpha = white.minimumAlpha(black, 4.5f)
+
+        Assert.assertEquals(180f / 1023f, alpha, 0f)
+        Assert.assertEquals(alpha, white.copy(alpha = 0f).minimumAlpha(black, 4.5f), 0f)
+        Assert.assertTrue(white.copy(alpha = alpha).calculateContrast(black) >= 4.5f)
+        Assert.assertTrue(white.copy(alpha = 179f / 1023f).calculateContrast(black) < 4.5f)
+    }
+
+    @Test
+    fun minimumAlphaRejectsInvalidBackgroundAndLuminanceModels() {
+        Assert.assertThrows(IllegalArgumentException::class.java) {
+            Color.Black.minimumAlpha(Color.Transparent, 4.5f)
+        }
+        Assert.assertThrows(IllegalArgumentException::class.java) {
+            Color.Black.minimumAlpha(Color(0x80ffffff), 4.5f)
+        }
+        Assert.assertThrows(IllegalArgumentException::class.java) {
+            Color(0.5f, 0.5f, 0.5f, 1f, ColorSpaces.CieXyz).minimumAlpha(Color.White, 4.5f)
+        }
+        Assert.assertThrows(IllegalArgumentException::class.java) {
+            Color.Black.minimumAlpha(Color(0.5f, 0.5f, 0.5f, 1f, ColorSpaces.CieXyz), 4.5f)
+        }
+    }
+
+    @Test
+    fun awtMinimumAlphaDelegatesAndPreservesUnreachableResult() {
+        val black = Color.Black.toAwtColor()
+        val white = Color.White.toAwtColor()
+
+        Assert.assertEquals(137f / 255f, black.minimumAlpha(white, 4.5f), 0f)
+        Assert.assertEquals(137f / 255f, Color.Transparent.toAwtColor().minimumAlpha(white, 4.5f), 0f)
+        Assert.assertEquals(-1f, white.minimumAlpha(white, 4.5f), 0f)
+        Assert.assertThrows(IllegalArgumentException::class.java) {
+            black.minimumAlpha(Color.Transparent.toAwtColor(), 4.5f)
+        }
+    }
+
+    @Test
+    fun hslExtractionPreservesComponentOrderAndIgnoresAlpha() {
+        Assert.assertArrayEquals(floatArrayOf(0f, 1f, 0.5f), Color.Red.toHsl(), 0.00001f)
+        Assert.assertArrayEquals(floatArrayOf(120f, 1f, 0.5f), Color.Green.toHsl(), 0.00001f)
+        Assert.assertArrayEquals(floatArrayOf(240f, 1f, 0.5f), Color.Blue.toHsl(), 0.00001f)
+        Assert.assertArrayEquals(floatArrayOf(300f, 1f, 0.5f), Color.Magenta.toHsl(), 0.00001f)
+        Assert.assertArrayEquals(floatArrayOf(60f, 1f, 0.5f), Color.Yellow.toHsl(), 0.00001f)
+        Assert.assertArrayEquals(floatArrayOf(180f, 1f, 0.5f), Color.Cyan.toHsl(), 0.00001f)
+        Assert.assertArrayEquals(floatArrayOf(0f, 0f, 0f), Color.Black.toHsl(), 0.00001f)
+        Assert.assertArrayEquals(floatArrayOf(0f, 0f, 1f), Color.White.toHsl(), 0.00001f)
+        Assert.assertArrayEquals(floatArrayOf(0f, 0f, 128f / 255f), Color(0xff808080).toHsl(), 0.00001f)
+        Assert.assertArrayEquals(floatArrayOf(0f, 1f, 0.5f), Color(0x00ff0000).toHsl(), 0.00001f)
+    }
+
+    @Test
+    fun hsvExtractionPreservesComponentOrderAndIgnoresAlpha() {
+        Assert.assertArrayEquals(floatArrayOf(0f, 1f, 1f), Color.Red.toHsv(), 0.00001f)
+        Assert.assertArrayEquals(floatArrayOf(120f, 1f, 1f), Color.Green.toHsv(), 0.00001f)
+        Assert.assertArrayEquals(floatArrayOf(240f, 1f, 1f), Color.Blue.toHsv(), 0.00001f)
+        Assert.assertArrayEquals(floatArrayOf(300f, 1f, 1f), Color.Magenta.toHsv(), 0.00001f)
+        Assert.assertArrayEquals(floatArrayOf(60f, 1f, 1f), Color.Yellow.toHsv(), 0.00001f)
+        Assert.assertArrayEquals(floatArrayOf(180f, 1f, 1f), Color.Cyan.toHsv(), 0.00001f)
+        Assert.assertArrayEquals(floatArrayOf(0f, 0f, 0f), Color.Black.toHsv(), 0.00001f)
+        Assert.assertArrayEquals(floatArrayOf(0f, 0f, 1f), Color.White.toHsv(), 0.00001f)
+        Assert.assertArrayEquals(floatArrayOf(0f, 0f, 128f / 255f), Color(0xff808080).toHsv(), 0.00001f)
+        Assert.assertArrayEquals(floatArrayOf(0f, 1f, 1f), Color(0x00ff0000).toHsv(), 0.00001f)
+    }
+
+    @Test
+    fun extractionUsesCurrentRgbSpaceAndSupportsOfficialReconstruction() {
+        for (space in listOf(ColorSpaces.DisplayP3, ColorSpaces.LinearSrgb, ColorSpaces.ExtendedSrgb)) {
+            val color = Color(0.25f, 0.5f, 0.75f, 0.5f, space)
+            val hsl = color.toHsl()
+            val hsv = color.toHsv()
+            val fromHsl = Color.hsl(hsl[0], hsl[1], hsl[2], color.alpha, space)
+            val fromHsv = Color.hsv(hsv[0], hsv[1], hsv[2], color.alpha, space)
+
+            Assert.assertArrayEquals(floatArrayOf(210f, 0.5f, 0.5f), hsl, 0.00001f)
+            Assert.assertArrayEquals(floatArrayOf(210f, 2f / 3f, 0.75f), hsv, 0.00001f)
+            Assert.assertEquals(color, fromHsl)
+            Assert.assertEquals(color, fromHsv)
+        }
+    }
+
+    @Test
+    fun extractionRejectsUnspecifiedNonRgbAndOutOfRangeComponents() {
+        val colors = listOf(
+            Color.Unspecified,
+            Color(0.25f, 0.5f, 0.75f, 1f, ColorSpaces.CieXyz),
+            Color(-0.25f, 0.5f, 0.75f, 1f, ColorSpaces.ExtendedSrgb),
+            Color(0.25f, -0.5f, 0.75f, 1f, ColorSpaces.ExtendedSrgb),
+            Color(0.25f, 0.5f, -0.75f, 1f, ColorSpaces.ExtendedSrgb),
+            Color(1.25f, 0.5f, 0.75f, 1f, ColorSpaces.ExtendedSrgb),
+            Color(0.25f, 1.5f, 0.75f, 1f, ColorSpaces.ExtendedSrgb),
+            Color(0.25f, 0.5f, 1.75f, 1f, ColorSpaces.ExtendedSrgb)
+        )
+
+        for (color in colors) {
+            Assert.assertThrows(IllegalArgumentException::class.java) { color.toHsl() }
+            Assert.assertThrows(IllegalArgumentException::class.java) { color.toHsv() }
+        }
+    }
+
+    @Test
+    fun awtExtractionDelegatesColorComponentsAndIgnoresAlpha() {
+        val red = Color(0x00ff0000).toAwtColor()
+        val blue = Color.Blue.toAwtColor()
+
+        Assert.assertArrayEquals(floatArrayOf(0f, 1f, 0.5f), red.toHsl(), 0.00001f)
+        Assert.assertArrayEquals(floatArrayOf(0f, 1f, 1f), red.toHsv(), 0.00001f)
+        Assert.assertArrayEquals(floatArrayOf(240f, 1f, 0.5f), blue.toHsl(), 0.00001f)
+        Assert.assertArrayEquals(floatArrayOf(240f, 1f, 1f), blue.toHsv(), 0.00001f)
+    }
+
+    @Test
     fun nullableColorDistinguishesUnspecifiedFromTransparent() {
         val transparent = Color(0x00010203)
 

@@ -93,6 +93,48 @@ fun AwtColor.compositeOver(background: AwtColor) = toComposeColor().compositeOve
 fun AwtColor.luminance() = toComposeColor().luminance()
 
 /**
+ * Return the contrast ratio between the current color and [background].
+ * @see Color.calculateContrast
+ * @receiver the foreground color.
+ * @param background the opaque background color.
+ * @return [Float] contrast ratio.
+ * @throws IllegalArgumentException if [background] is not opaque.
+ */
+@Stable
+fun AwtColor.calculateContrast(background: AwtColor) = toComposeColor().calculateContrast(background.toComposeColor())
+
+/**
+ * Return the minimum alpha needed to reach [minContrastRatio] against [background].
+ * @see Color.minimumAlpha
+ * @receiver the foreground color.
+ * @param background the opaque background color.
+ * @param minContrastRatio the minimum contrast ratio.
+ * @return [Float] alpha from 0 to 1, or -1f if the contrast ratio cannot be reached.
+ * @throws IllegalArgumentException if [background] is not opaque.
+ */
+@Stable
+fun AwtColor.minimumAlpha(background: AwtColor, minContrastRatio: Float) =
+    toComposeColor().minimumAlpha(background.toComposeColor(), minContrastRatio)
+
+/**
+ * Extract HSL components from the current color.
+ * @see Color.toHsl
+ * @receiver the current color.
+ * @return [FloatArray] containing hue, saturation and lightness, in order.
+ */
+@Stable
+fun AwtColor.toHsl() = toComposeColor().toHsl()
+
+/**
+ * Extract HSV components from the current color.
+ * @see Color.toHsv
+ * @receiver the current color.
+ * @return [FloatArray] containing hue, saturation and value, in order.
+ */
+@Stable
+fun AwtColor.toHsv() = toComposeColor().toHsv()
+
+/**
  * Linear interpolate between two colors.
  * @see lerp
  * @param start the starting color.

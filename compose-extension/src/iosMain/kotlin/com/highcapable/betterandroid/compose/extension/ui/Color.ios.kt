@@ -119,6 +119,50 @@ fun UIColor.compositeOver(background: UIColor) = toComposeColor().compositeOver(
 fun UIColor.luminance() = toComposeColor().luminance()
 
 /**
+ * Return the contrast ratio between the current color and [background].
+ * @see Color.calculateContrast
+ * @receiver the foreground color.
+ * @param background the opaque background color.
+ * @return [Float] contrast ratio.
+ * @throws IllegalArgumentException if [background] is not opaque after conversion.
+ */
+@Stable
+fun UIColor.calculateContrast(background: UIColor) = toComposeColor().calculateContrast(background.toComposeColor())
+
+/**
+ * Return the minimum alpha needed to reach [minContrastRatio] against [background].
+ * @see Color.minimumAlpha
+ * @receiver the foreground color.
+ * @param background the opaque background color.
+ * @param minContrastRatio the minimum contrast ratio.
+ * @return [Float] alpha from 0 to 1, or -1f if the contrast ratio cannot be reached.
+ * @throws IllegalArgumentException if [background] is not opaque after conversion.
+ */
+@Stable
+fun UIColor.minimumAlpha(background: UIColor, minContrastRatio: Float) =
+    toComposeColor().minimumAlpha(background.toComposeColor(), minContrastRatio)
+
+/**
+ * Extract HSL components from the current color.
+ * @see Color.toHsl
+ * @receiver the current color.
+ * @return [FloatArray] containing hue, saturation and lightness, in order.
+ * @throws IllegalArgumentException if [UIColor.getRed] returns false.
+ */
+@Stable
+fun UIColor.toHsl() = toComposeColor().toHsl()
+
+/**
+ * Extract HSV components from the current color.
+ * @see Color.toHsv
+ * @receiver the current color.
+ * @return [FloatArray] containing hue, saturation and value, in order.
+ * @throws IllegalArgumentException if [UIColor.getRed] returns false.
+ */
+@Stable
+fun UIColor.toHsv() = toComposeColor().toHsv()
+
+/**
  * Linear interpolate between two colors.
  * @see lerp
  * @param start the starting color.

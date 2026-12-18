@@ -31,7 +31,7 @@ import org.junit.Test
 import org.junit.runner.RunWith
 
 /**
- * Checks color formatting, alpha, state matching and compatibility delegates on Android.
+ * Checks color operations and compatibility delegates on Android.
  */
 @RunWith(AndroidJUnit4::class)
 class ColorTest {
@@ -48,6 +48,29 @@ class ColorTest {
         Assert.assertTrue(0xffbcbcbc.toInt().isLightColor)
         Assert.assertTrue(0x00ffffff.isLightColor)
         Assert.assertFalse(0xff808080.toInt().isBrightColor)
+    }
+
+    @Test
+    fun luminanceCompatReturnsRelativeLuminanceAndIgnoresAlpha() {
+        Assert.assertEquals(0f, Color.BLACK.luminanceCompat, 0.000001f)
+        Assert.assertEquals(1f, Color.WHITE.luminanceCompat, 0.000001f)
+        Assert.assertEquals(0.2126f, Color.RED.luminanceCompat, 0.000001f)
+        Assert.assertEquals(0.7152f, Color.GREEN.luminanceCompat, 0.000001f)
+        Assert.assertEquals(0.0722f, Color.BLUE.luminanceCompat, 0.000001f)
+        Assert.assertEquals(0.2158605f, 0xff808080.toInt().luminanceCompat, 0.000001f)
+        Assert.assertEquals(1f, 0x00ffffff.luminanceCompat, 0.000001f)
+    }
+
+    @Test
+    fun normalizedRgbFactoriesPreserveOrderAlphaAndRounding() {
+        Assert.assertEquals(Color.BLACK, rgbCompat(0f, 0f, 0f))
+        Assert.assertEquals(Color.WHITE, rgbCompat(1f, 1f, 1f))
+        Assert.assertEquals(0xff8040bf.toInt(), rgbCompat(red = 0.5f, green = 0.25f, blue = 0.75f))
+        Assert.assertEquals(0x808040bf.toInt(), argbCompat(alpha = 0.5f, red = 0.5f, green = 0.25f, blue = 0.75f))
+        Assert.assertEquals(0x00ff0000, argbCompat(0f, 1f, 0f, 0f))
+        Assert.assertEquals(Color.BLUE, argbCompat(1f, 0f, 0f, 1f))
+        Assert.assertEquals(0xff010101.toInt(), rgbCompat(0.5f / 255f, 0.5f / 255f, 0.5f / 255f))
+        Assert.assertEquals(0xff000000.toInt(), rgbCompat(0.49f / 255f, 0.49f / 255f, 0.49f / 255f))
     }
 
     @Test
@@ -93,6 +116,87 @@ class ColorTest {
         Assert.assertEquals(0x01345678, color.withAlphaColor(1))
         Assert.assertEquals(0xff345678.toInt(), color.withAlphaColor(1f))
         Assert.assertEquals(color.toAlphaColor(128), color.withAlphaColor(128))
+    }
+
+    @Test
+    fun compositeColorOverPreservesDirectionAndAlpha() {
+        val translucentRed = 0x80ff0000.toInt()
+        val translucentBlue = 0x800000ff.toInt()
+
+        Assert.assertEquals(Color.RED, Color.RED.compositeColorOver(Color.BLUE))
+        Assert.assertEquals(Color.BLUE, Color.TRANSPARENT.compositeColorOver(Color.BLUE))
+        Assert.assertEquals(0xff80007f.toInt(), translucentRed.compositeColorOver(Color.BLUE))
+        Assert.assertEquals(Color.BLUE, Color.BLUE.compositeColorOver(translucentRed))
+        Assert.assertEquals(translucentRed, translucentRed.compositeColorOver(Color.TRANSPARENT))
+        Assert.assertEquals(0xc0aa0054.toInt(), translucentRed.compositeColorOver(translucentBlue))
+        Assert.assertEquals(Color.TRANSPARENT, 0x00ff0000.compositeColorOver(0x000000ff))
+    }
+
+    @Test
+    fun contrastUsesForegroundAlphaAndOpaqueBackground() {
+        Assert.assertEquals(21.0, Color.BLACK.calculateColorContrast(Color.WHITE), 0.000001)
+        Assert.assertEquals(1.0, Color.RED.calculateColorContrast(Color.RED), 0.000001)
+        Assert.assertEquals(1.0, Color.TRANSPARENT.calculateColorContrast(Color.WHITE), 0.000001)
+        Assert.assertEquals(4.00410696, 0x80000000.toInt().calculateColorContrast(Color.WHITE), 0.000001)
+        Assert.assertThrows(IllegalArgumentException::class.java) {
+            Color.BLACK.calculateColorContrast(Color.TRANSPARENT)
+        }
+    }
+
+    @Test
+    fun hslExtractionReturnsOrderedComponentsAndIgnoresAlpha() {
+        Assert.assertArrayEquals(floatArrayOf(0f, 1f, 0.5f), Color.RED.toHslColor(), 0.0001f)
+        Assert.assertArrayEquals(floatArrayOf(120f, 1f, 0.5f), 0x0000ff00.toHslColor(), 0.0001f)
+        Assert.assertArrayEquals(floatArrayOf(240f, 1f, 0.5f), Color.BLUE.toHslColor(), 0.0001f)
+        Assert.assertArrayEquals(floatArrayOf(0f, 0f, 0f), Color.BLACK.toHslColor(), 0.0001f)
+        Assert.assertArrayEquals(floatArrayOf(0f, 0f, 1f), Color.WHITE.toHslColor(), 0.0001f)
+        Assert.assertArrayEquals(floatArrayOf(0f, 0f, 0.5019608f), 0xff808080.toInt().toHslColor(), 0.0001f)
+    }
+
+    @Test
+    fun hsvExtractionReturnsOrderedComponentsAndIgnoresAlpha() {
+        Assert.assertArrayEquals(floatArrayOf(0f, 1f, 1f), Color.RED.toHsvColor(), 0.0001f)
+        Assert.assertArrayEquals(floatArrayOf(120f, 1f, 1f), 0x0000ff00.toHsvColor(), 0.0001f)
+        Assert.assertArrayEquals(floatArrayOf(240f, 1f, 1f), Color.BLUE.toHsvColor(), 0.0001f)
+        Assert.assertArrayEquals(floatArrayOf(0f, 0f, 0f), Color.BLACK.toHsvColor(), 0.0001f)
+        Assert.assertArrayEquals(floatArrayOf(0f, 0f, 1f), Color.WHITE.toHsvColor(), 0.0001f)
+        Assert.assertArrayEquals(floatArrayOf(0f, 0f, 0.5019608f), 0xff808080.toInt().toHsvColor(), 0.0001f)
+    }
+
+    @Test
+    fun hslFactoryUsesComponentsAndNormalizedAlpha() {
+        Assert.assertEquals(Color.RED, hslColor(0f, 1f, 0.5f))
+        Assert.assertEquals(Color.RED, hslColor(360f, 1f, 0.5f))
+        Assert.assertEquals(Color.GREEN, hslColor(hue = 120f, saturation = 1f, lightness = 0.5f))
+        Assert.assertEquals(0x800000ff.toInt(), hslColor(240f, 1f, 0.5f, alpha = 0.5f))
+        Assert.assertEquals(Color.BLACK, hslColor(0f, 0f, 0f))
+        Assert.assertEquals(Color.WHITE, hslColor(0f, 0f, 1f))
+        Assert.assertEquals(0xff808080.toInt(), hslColor(0f, 0f, 0.5f))
+        Assert.assertEquals(0x00ff0000, hslColor(0f, 1f, 0.5f, alpha = -1f))
+        Assert.assertEquals(Color.RED, hslColor(0f, 1f, 0.5f, alpha = 2f))
+    }
+
+    @Test
+    fun hsvFactoryUsesComponentsAndNormalizedAlpha() {
+        Assert.assertEquals(Color.RED, hsvColor(0f, 1f, 1f))
+        Assert.assertEquals(Color.RED, hsvColor(360f, 1f, 1f))
+        Assert.assertEquals(Color.GREEN, hsvColor(hue = 120f, saturation = 1f, value = 1f))
+        Assert.assertEquals(0x800000ff.toInt(), hsvColor(240f, 1f, 1f, alpha = 0.5f))
+        Assert.assertEquals(Color.BLACK, hsvColor(0f, 0f, 0f))
+        Assert.assertEquals(Color.WHITE, hsvColor(0f, 0f, 1f))
+        Assert.assertEquals(0xff808080.toInt(), hsvColor(0f, 0f, 0.5f))
+        Assert.assertEquals(0x00ff0000, hsvColor(0f, 1f, 1f, alpha = -1f))
+        Assert.assertEquals(Color.RED, hsvColor(0f, 1f, 1f, alpha = 2f))
+    }
+
+    @Test
+    fun minimumAlphaReplacesForegroundAlphaAndPreservesUnreachableResult() {
+        Assert.assertEquals(137, Color.BLACK.minimumColorAlpha(Color.WHITE, 4.5f))
+        Assert.assertEquals(137, Color.TRANSPARENT.minimumColorAlpha(Color.WHITE, 4.5f))
+        Assert.assertEquals(-1, Color.WHITE.minimumColorAlpha(Color.WHITE, 4.5f))
+        Assert.assertThrows(IllegalArgumentException::class.java) {
+            Color.BLACK.minimumColorAlpha(Color.TRANSPARENT, 4.5f)
+        }
     }
 
     @Test

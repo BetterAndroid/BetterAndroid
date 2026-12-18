@@ -25,12 +25,17 @@ package com.highcapable.betterandroid.compose.extension.ui
 
 import androidx.compose.runtime.Stable
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.colorspace.ColorModel
 import androidx.compose.ui.graphics.colorspace.ColorSpaces
+import androidx.compose.ui.graphics.compositeOver
 import androidx.compose.ui.graphics.isSpecified
 import androidx.compose.ui.graphics.isUnspecified
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.util.lerp
+import kotlin.math.abs
+import kotlin.math.max
+import kotlin.math.min
 
 /**
  * Determine whether the current color is a light tone after conversion to sRGB.
@@ -68,6 +73,112 @@ fun Color.toHexString(includeAlpha: Boolean = true): String {
 }
 
 /**
+ * Return the contrast ratio between the current color and [background].
+ * @see Color.compositeOver
+ * @see Color.luminance
+ * @receiver the foreground color.
+ * @param background the opaque background color.
+ * @return [Float] contrast ratio.
+ * @throws IllegalArgumentException if [background] is not opaque or the colors used for luminance are not RGB.
+ */
+@Stable
+fun Color.calculateContrast(background: Color): Float {
+    require(background.alpha == 1f) {
+        "background must be opaque."
+    }
+
+    val foreground = if (alpha < 1f) compositeOver(background) else this
+    val foregroundLuminance = foreground.luminance() + 0.05f
+    val backgroundLuminance = background.luminance() + 0.05f
+
+    return max(foregroundLuminance, backgroundLuminance) / min(foregroundLuminance, backgroundLuminance)
+}
+
+/**
+ * Return the minimum alpha needed to reach [minContrastRatio] against [background].
+ *
+ * - Note: The returned alpha replaces the current alpha.
+ * @see Color.calculateContrast
+ * @receiver the foreground color.
+ * @param background the opaque background color.
+ * @param minContrastRatio the minimum contrast ratio.
+ * @return [Float] representable alpha from 0 to 1, or -1f if the contrast ratio cannot be reached.
+ * @throws IllegalArgumentException if [background] is not opaque or the colors used for luminance are not RGB.
+ */
+@Stable
+fun Color.minimumAlpha(background: Color, minContrastRatio: Float): Float {
+    val opaqueContrast = copy(alpha = 1f).calculateContrast(background)
+    val steps = if (colorSpace.isSrgb) 255 else 1023
+
+    repeat(steps) { step ->
+        val alpha = step.toFloat() / steps
+        if (copy(alpha = alpha).calculateContrast(background) >= minContrastRatio) return alpha
+    }
+
+    return if (opaqueContrast >= minContrastRatio) 1f else -1f
+}
+
+/**
+ * Extract HSL components from the current RGB color space.
+ *
+ * - Note: Alpha is ignored.
+ * @see Color.hsl
+ * @receiver the current color.
+ * @return [FloatArray] containing hue (0–360), saturation (0–1) and lightness (0–1), in order.
+ * @throws IllegalArgumentException if the color is unspecified, not RGB or has components outside 0–1.
+ */
+@Stable
+fun Color.toHsl(): FloatArray {
+    requireNormalizedRgb()
+
+    val max = max(red, max(green, blue))
+    val min = min(red, min(green, blue))
+    val delta = max - min
+    val lightness = (max + min) / 2f
+    if (max == min) return floatArrayOf(0f, 0f, lightness)
+
+    var hue = when (max) {
+        red -> ((green - blue) / delta) % 6f
+        green -> (blue - red) / delta + 2f
+        else -> (red - green) / delta + 4f
+    }
+    hue = (hue * 60f) % 360f
+    if (hue < 0f) hue += 360f
+    val saturation = delta / (1f - abs(2f * lightness - 1f))
+
+    return floatArrayOf(hue.coerceIn(0f, 360f), saturation.coerceIn(0f, 1f), lightness.coerceIn(0f, 1f))
+}
+
+/**
+ * Extract HSV components from the current RGB color space.
+ *
+ * - Note: Alpha is ignored.
+ * @see Color.hsv
+ * @receiver the current color.
+ * @return [FloatArray] containing hue (0–360), saturation (0–1) and value (0–1), in order.
+ * @throws IllegalArgumentException if the color is unspecified, not RGB or has components outside 0–1.
+ */
+@Stable
+fun Color.toHsv(): FloatArray {
+    requireNormalizedRgb()
+
+    val max = max(red, max(green, blue))
+    val min = min(red, min(green, blue))
+    val delta = max - min
+    if (delta == 0f) return floatArrayOf(0f, 0f, max)
+
+    var hue = when (max) {
+        red -> (green - blue) / delta
+        green -> (blue - red) / delta + 2f
+        else -> (red - green) / delta + 4f
+    }
+    hue *= 60f
+    if (hue < 0f) hue += 360f
+
+    return floatArrayOf(hue, delta / max, max)
+}
+
+/**
  * [Color] extension, if [Color] is not specified, return null.
  * @receiver the current color.
  * @return [Color] or null.
@@ -102,6 +213,15 @@ fun blendArgb(color1: Color, color2: Color, ratio: Float = 0.5f): Color {
     ).toInt()
 
     return Color(red = channel(16), green = channel(8), blue = channel(0), alpha = channel(24))
+}
+
+private fun Color.requireNormalizedRgb() {
+    require(
+        isSpecified && colorSpace.model == ColorModel.Rgb &&
+            red in 0f..1f &&
+            green in 0f..1f &&
+            blue in 0f..1f
+    ) { "The color must be specified and RGB with components in range 0–1." }
 }
 
 // region Deprecated properties and functions for backward compatibility
