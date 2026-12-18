@@ -111,6 +111,14 @@ You can view the KDoc [click here](kdoc://compose-extension).
 
 [Color → toHexString](kdoc://compose-extension/compose-extension/com.highcapable.betterandroid.compose.extension.ui/to-hex-string)
 
+[Color → calculateContrast](kdoc://compose-extension/compose-extension/com.highcapable.betterandroid.compose.extension.ui/calculate-contrast)
+
+[Color → minimumAlpha](kdoc://compose-extension/compose-extension/com.highcapable.betterandroid.compose.extension.ui/minimum-alpha)
+
+[Color → toHsl](kdoc://compose-extension/compose-extension/com.highcapable.betterandroid.compose.extension.ui/to-hsl)
+
+[Color → toHsv](kdoc://compose-extension/compose-extension/com.highcapable.betterandroid.compose.extension.ui/to-hsv)
+
 [Color → takeOrNull](kdoc://compose-extension/compose-extension/com.highcapable.betterandroid.compose.extension.ui/take-or-null)
 
 [Color → blendArgb](kdoc://compose-extension/compose-extension/com.highcapable.betterandroid.compose.extension.ui/blend-argb)
@@ -129,6 +137,14 @@ You can view the KDoc [click here](kdoc://compose-extension).
 
 [Color → luminance](kdoc://compose-extension/compose-extension/com.highcapable.betterandroid.compose.extension.ui/luminance)
 
+[Color → calculateContrast](kdoc://compose-extension/compose-extension/com.highcapable.betterandroid.compose.extension.ui/calculate-contrast)
+
+[Color → minimumAlpha](kdoc://compose-extension/compose-extension/com.highcapable.betterandroid.compose.extension.ui/minimum-alpha)
+
+[Color → toHsl](kdoc://compose-extension/compose-extension/com.highcapable.betterandroid.compose.extension.ui/to-hsl)
+
+[Color → toHsv](kdoc://compose-extension/compose-extension/com.highcapable.betterandroid.compose.extension.ui/to-hsv)
+
 [Color → lerp](kdoc://compose-extension/compose-extension/com.highcapable.betterandroid.compose.extension.ui/lerp)
 
 [Color → blendArgb](kdoc://compose-extension/compose-extension/com.highcapable.betterandroid.compose.extension.ui/blend-argb)
@@ -146,6 +162,14 @@ You can view the KDoc [click here](kdoc://compose-extension).
 [Color → compositeOver](kdoc://compose-extension/compose-extension/com.highcapable.betterandroid.compose.extension.ui/composite-over)
 
 [Color → luminance](kdoc://compose-extension/compose-extension/com.highcapable.betterandroid.compose.extension.ui/luminance)
+
+[Color → calculateContrast](kdoc://compose-extension/compose-extension/com.highcapable.betterandroid.compose.extension.ui/calculate-contrast)
+
+[Color → minimumAlpha](kdoc://compose-extension/compose-extension/com.highcapable.betterandroid.compose.extension.ui/minimum-alpha)
+
+[Color → toHsl](kdoc://compose-extension/compose-extension/com.highcapable.betterandroid.compose.extension.ui/to-hsl)
+
+[Color → toHsv](kdoc://compose-extension/compose-extension/com.highcapable.betterandroid.compose.extension.ui/to-hsv)
 
 [Color → lerp](kdoc://compose-extension/compose-extension/com.highcapable.betterandroid.compose.extension.ui/lerp)
 
@@ -196,6 +220,47 @@ val rgbString = color.toHexString(includeAlpha = false)
 The color is converted to sRGB. `Color.Unspecified` produces `"#00000000"` by default, or `"#000000"` when transparency is omitted.
 
 :::
+
+Calculate the contrast ratio between two colors.
+
+> The following example
+
+```kotlin
+// Assume we have the following foreground and background colors.
+val color = Color.Black
+val backgroundColor = Color.White
+// Get the contrast ratio between the foreground and background colors.
+val contrast = color.calculateContrast(backgroundColor)
+```
+
+Calculate the minimum alpha needed to reach a specified contrast ratio.
+
+> The following example
+
+```kotlin
+// Assume we have the following foreground and background colors.
+val color = Color.Black
+val backgroundColor = Color.White
+// Get the minimum alpha needed for a contrast ratio of at least 4.5f.
+val alpha = color.minimumAlpha(backgroundColor, minContrastRatio = 4.5f)
+// Apply the alpha if the specified contrast ratio can be reached.
+if (alpha >= 0f) {
+    val adjustedColor = color.copy(alpha = alpha)
+}
+```
+
+Extract the HSL or HSV components of a color.
+
+> The following example
+
+```kotlin
+// Assume we have the following color.
+val color = Color.Red
+// Get the hue (0–360), saturation (0–1) and lightness (0–1), stored in the array in that order.
+val hsl = color.toHsl()
+// Get the hue (0–360), saturation (0–1) and value (0–1), stored in the array in that order.
+val hsv = color.toHsv()
+```
 
 Determine whether `Color` is unspecified.
 
@@ -265,7 +330,7 @@ You can use a form like `Color(0xFFFFFFFF)` to convert a `Long` type color into 
 
 :::
 
-Likewise, you can use `isLight`, `toHexString`, `compositeOver`, `luminance`, `lerp` and `blendArgb` directly on platform color objects.
+Likewise, you can use `isLight`, `toHexString`, `compositeOver`, `luminance`, `calculateContrast`, `minimumAlpha`, `toHsl`, `toHsv`, `lerp` and `blendArgb` directly on platform color objects.
 
 > The following example
 
@@ -277,6 +342,13 @@ val color2 = Color.BLACK
 val compositeColor = color1.compositeOver(color2)
 // Get the relative luminance of the color.
 val luminance = color1.luminance()
+// Get the contrast ratio between the foreground and background colors.
+val contrast = color1.calculateContrast(color2)
+// Get the minimum alpha needed to reach the specified contrast ratio.
+val alpha = color1.minimumAlpha(color2, minContrastRatio = 4.5f)
+// Extract the HSL or HSV components of the color.
+val hsl = color1.toHsl()
+val hsv = color1.toHsv()
 // Linearly interpolate between two colors.
 val interpolatedColor = lerp(color1, color2, 0.5f)
 // Blend two colors.
@@ -291,6 +363,13 @@ val color2 = UIColor.blackColor
 val compositeColor = color1.compositeOver(color2)
 // Get the relative luminance of the color.
 val luminance = color1.luminance()
+// Get the contrast ratio between the foreground and background colors.
+val contrast = color1.calculateContrast(color2)
+// Get the minimum alpha needed to reach the specified contrast ratio.
+val alpha = color1.minimumAlpha(color2, minContrastRatio = 4.5f)
+// Extract the HSL or HSV components of the color.
+val hsl = color1.toHsl()
+val hsv = color1.toHsv()
 // Linearly interpolate between two colors.
 val interpolatedColor = lerp(color1, color2, 0.5f)
 // Blend two colors.
@@ -299,7 +378,17 @@ val blendedColor = blendArgb(color1, color2)
 
 ::: tip
 
+Alpha is ignored when `toHsl` and `toHsv` extract components.
+
 If `UIColor.getRed` returns `false`, `toComposeColor` returns `Color.Unspecified`, `isLight` returns `false`, and `toHexString` produces the hex string of transparent black.
+
+:::
+
+::: warning
+
+`calculateContrast` and `minimumAlpha` work with RGB colors and require an opaque background. `minimumAlpha` returns `0–1`, or `-1f` if the specified contrast ratio cannot be reached.
+
+`toHsl` and `toHsv` work with specified RGB colors whose RGB components are within `0–1`.
 
 :::
 

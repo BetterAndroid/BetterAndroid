@@ -1593,13 +1593,33 @@ val isDarkMode = context.resources.configuration.isUiInNightMode
 
 [Color → isLightColor](kdoc://ui-extension/ui-extension/com.highcapable.betterandroid.ui.extension.graphics/is-light-color)
 
+[Color → luminanceCompat](kdoc://ui-extension/ui-extension/com.highcapable.betterandroid.ui.extension.graphics/luminance-compat)
+
 [Color → toHexColorString](kdoc://ui-extension/ui-extension/com.highcapable.betterandroid.ui.extension.graphics/to-hex-color-string)
 
 [Color → withAlphaColor](kdoc://ui-extension/ui-extension/com.highcapable.betterandroid.ui.extension.graphics/with-alpha-color)
 
+[Color → compositeColorOver](kdoc://ui-extension/ui-extension/com.highcapable.betterandroid.ui.extension.graphics/composite-color-over)
+
+[Color → calculateColorContrast](kdoc://ui-extension/ui-extension/com.highcapable.betterandroid.ui.extension.graphics/calculate-color-contrast)
+
+[Color → toHslColor](kdoc://ui-extension/ui-extension/com.highcapable.betterandroid.ui.extension.graphics/to-hsl-color)
+
+[Color → toHsvColor](kdoc://ui-extension/ui-extension/com.highcapable.betterandroid.ui.extension.graphics/to-hsv-color)
+
+[Color → minimumColorAlpha](kdoc://ui-extension/ui-extension/com.highcapable.betterandroid.ui.extension.graphics/minimum-color-alpha)
+
 [Color → toColorStateList](kdoc://ui-extension/ui-extension/com.highcapable.betterandroid.ui.extension.graphics/to-color-state-list)
 
 [Color → blendArgb](kdoc://ui-extension/ui-extension/com.highcapable.betterandroid.ui.extension.graphics/blend-argb)
+
+[Color → rgbCompat](kdoc://ui-extension/ui-extension/com.highcapable.betterandroid.ui.extension.graphics/rgb-compat)
+
+[Color → argbCompat](kdoc://ui-extension/ui-extension/com.highcapable.betterandroid.ui.extension.graphics/argb-compat)
+
+[Color → hslColor](kdoc://ui-extension/ui-extension/com.highcapable.betterandroid.ui.extension.graphics/hsl-color)
+
+[Color → hsvColor](kdoc://ui-extension/ui-extension/com.highcapable.betterandroid.ui.extension.graphics/hsv-color)
 
 [Color → colorStateListOf](kdoc://ui-extension/ui-extension/com.highcapable.betterandroid.ui.extension.graphics/color-state-list-of)
 
@@ -1659,6 +1679,64 @@ val alphaColor = color.withAlphaColor(0.5f)
 val alphaColor = color.withAlphaColor(127)
 ```
 
+Composite the current color over the background color.
+
+> The following example
+
+```kotlin
+// Assume we have the following colors.
+val foreground = Color.WHITE
+val background = Color.BLACK
+// Composite the foreground color over the background color.
+val composited = foreground.compositeColorOver(background)
+```
+
+Calculate the contrast ratio between the current color and the background color.
+
+> The following example
+
+```kotlin
+// Assume we have the following colors.
+val foreground = Color.WHITE
+val background = Color.BLACK
+// Calculate the contrast ratio between the foreground and the background color.
+val contrast = foreground.calculateColorContrast(background)
+```
+
+Convert the current color to HSL components.
+
+> The following example
+
+```kotlin
+// Assume we have the following colors.
+val color = Color.WHITE
+// Get the hue (0–360), saturation (0–1) and lightness (0–1).
+val hsl = color.toHslColor()
+```
+
+Convert the current color to HSV components.
+
+> The following example
+
+```kotlin
+// Assume we have the following colors.
+val color = Color.WHITE
+// Get the hue (0–360), saturation (0–1) and value (0–1).
+val hsv = color.toHsvColor()
+```
+
+Calculate the minimum alpha required to reach the specified contrast ratio.
+
+> The following example
+
+```kotlin
+// Assume we have the following colors.
+val foreground = Color.WHITE
+val background = Color.BLACK
+// Calculate the minimum alpha required to reach a contrast ratio of 4.5:1.
+val minAlpha = foreground.minimumColorAlpha(background, 4.5f)
+```
+
 Blend two colors.
 
 > The following example
@@ -1673,6 +1751,28 @@ val blendedColor = blendArgb(color1, color2)
 val blendedColor = blendArgb(color1, color2, 0.2f)
 ```
 
+Create a color from HSL components.
+
+> The following example
+
+```kotlin
+// Create a color with HSL components.
+val color = hslColor(0f, 1f, 0.5f)
+// You can also specify the transparency, which defaults to 1f.
+val color = hslColor(0f, 1f, 0.5f, 0.5f)
+```
+
+Create a color from HSV components.
+
+> The following example
+
+```kotlin
+// Create a color with HSV components.
+val color = hsvColor(0f, 1f, 1f)
+// You can also specify the transparency, which defaults to 1f.
+val color = hsvColor(0f, 1f, 1f, 0.5f)
+```
+
 BetterAndroid also provides some extended functions for `ColorStateList`.
 
 You can quickly convert existing colors to a `ColorStateList` with default color using the following method.
@@ -1684,8 +1784,6 @@ You can quickly convert existing colors to a `ColorStateList` with default color
 val color = Color.WHITE
 // Convert it to a ColorStateList with default colors using the following method.
 val colorStateList = color.toColorStateList()
-// You can also convert to a ColorStateList that returns null when the color is Color.TRANSPARENT.
-val colorStateList = color.takeIf { it != Color.TRANSPARENT }?.toColorStateList()
 ```
 
 You can also manually create a `ColorStateList` via platform state attributes.
@@ -1699,6 +1797,18 @@ val colorStateList = colorStateListOf(
     defaultColor = Color.TRANSPARENT
 )
 ```
+
+::: tip
+
+Alpha is ignored when `toHslColor` and `toHsvColor` extract components.
+
+:::
+
+::: warning
+
+The background color for `calculateColorContrast` and `minimumColorAlpha` must be opaque. `minimumColorAlpha` returns `0–255`, or `-1` if the specified contrast ratio cannot be reached.
+
+:::
 
 ### Bitmap Extension
 

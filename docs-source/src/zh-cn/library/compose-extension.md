@@ -111,6 +111,14 @@ kotlin {
 
 [Color → toHexString](kdoc://compose-extension/compose-extension/com.highcapable.betterandroid.compose.extension.ui/to-hex-string)
 
+[Color → calculateContrast](kdoc://compose-extension/compose-extension/com.highcapable.betterandroid.compose.extension.ui/calculate-contrast)
+
+[Color → minimumAlpha](kdoc://compose-extension/compose-extension/com.highcapable.betterandroid.compose.extension.ui/minimum-alpha)
+
+[Color → toHsl](kdoc://compose-extension/compose-extension/com.highcapable.betterandroid.compose.extension.ui/to-hsl)
+
+[Color → toHsv](kdoc://compose-extension/compose-extension/com.highcapable.betterandroid.compose.extension.ui/to-hsv)
+
 [Color → takeOrNull](kdoc://compose-extension/compose-extension/com.highcapable.betterandroid.compose.extension.ui/take-or-null)
 
 [Color → blendArgb](kdoc://compose-extension/compose-extension/com.highcapable.betterandroid.compose.extension.ui/blend-argb)
@@ -129,6 +137,14 @@ kotlin {
 
 [Color → luminance](kdoc://compose-extension/compose-extension/com.highcapable.betterandroid.compose.extension.ui/luminance)
 
+[Color → calculateContrast](kdoc://compose-extension/compose-extension/com.highcapable.betterandroid.compose.extension.ui/calculate-contrast)
+
+[Color → minimumAlpha](kdoc://compose-extension/compose-extension/com.highcapable.betterandroid.compose.extension.ui/minimum-alpha)
+
+[Color → toHsl](kdoc://compose-extension/compose-extension/com.highcapable.betterandroid.compose.extension.ui/to-hsl)
+
+[Color → toHsv](kdoc://compose-extension/compose-extension/com.highcapable.betterandroid.compose.extension.ui/to-hsv)
+
 [Color → lerp](kdoc://compose-extension/compose-extension/com.highcapable.betterandroid.compose.extension.ui/lerp)
 
 [Color → blendArgb](kdoc://compose-extension/compose-extension/com.highcapable.betterandroid.compose.extension.ui/blend-argb)
@@ -146,6 +162,14 @@ kotlin {
 [Color → compositeOver](kdoc://compose-extension/compose-extension/com.highcapable.betterandroid.compose.extension.ui/composite-over)
 
 [Color → luminance](kdoc://compose-extension/compose-extension/com.highcapable.betterandroid.compose.extension.ui/luminance)
+
+[Color → calculateContrast](kdoc://compose-extension/compose-extension/com.highcapable.betterandroid.compose.extension.ui/calculate-contrast)
+
+[Color → minimumAlpha](kdoc://compose-extension/compose-extension/com.highcapable.betterandroid.compose.extension.ui/minimum-alpha)
+
+[Color → toHsl](kdoc://compose-extension/compose-extension/com.highcapable.betterandroid.compose.extension.ui/to-hsl)
+
+[Color → toHsv](kdoc://compose-extension/compose-extension/com.highcapable.betterandroid.compose.extension.ui/to-hsv)
 
 [Color → lerp](kdoc://compose-extension/compose-extension/com.highcapable.betterandroid.compose.extension.ui/lerp)
 
@@ -196,6 +220,47 @@ val rgbString = color.toHexString(includeAlpha = false)
 颜色会转换为 sRGB，`Color.Unspecified` 默认输出为 `"#00000000"`，省略透明度时输出为 `"#000000"`。
 
 :::
+
+计算两个颜色的对比度。
+
+> 示例如下
+
+```kotlin
+// 假设我们有以下前景颜色和背景颜色
+val color = Color.Black
+val backgroundColor = Color.White
+// 得到前景颜色与背景颜色的对比度
+val contrast = color.calculateContrast(backgroundColor)
+```
+
+计算达到指定对比度所需的最低透明度。
+
+> 示例如下
+
+```kotlin
+// 假设我们有以下前景颜色和背景颜色
+val color = Color.Black
+val backgroundColor = Color.White
+// 得到对比度不低于 4.5f 时所需的最低透明度
+val alpha = color.minimumAlpha(backgroundColor, minContrastRatio = 4.5f)
+// 可以达到指定对比度时，将其设置为颜色的透明度
+if (alpha >= 0f) {
+    val adjustedColor = color.copy(alpha = alpha)
+}
+```
+
+提取颜色的 HSL 或 HSV 分量。
+
+> 示例如下
+
+```kotlin
+// 假设我们有以下颜色
+val color = Color.Red
+// 得到色相 (0–360)、饱和度 (0–1) 和亮度 (0–1)，依次存放在数组中
+val hsl = color.toHsl()
+// 得到色相 (0–360)、饱和度 (0–1) 和明度 (0–1)，依次存放在数组中
+val hsv = color.toHsv()
+```
 
 判断 `Color` 是否未定义。
 
@@ -265,7 +330,7 @@ val composeColor = uiColor.toComposeColor()
 
 :::
 
-同样地，你可以直接对平台的颜色对象使用 `isLight`、`toHexString`、`compositeOver`、`luminance`、`lerp` 和 `blendArgb`。
+同样地，你可以直接对平台的颜色对象使用 `isLight`、`toHexString`、`compositeOver`、`luminance`、`calculateContrast`、`minimumAlpha`、`toHsl`、`toHsv`、`lerp` 和 `blendArgb`。
 
 > 示例如下
 
@@ -277,6 +342,13 @@ val color2 = Color.BLACK
 val compositeColor = color1.compositeOver(color2)
 // 得到颜色的相对亮度
 val luminance = color1.luminance()
+// 得到前景颜色与背景颜色的对比度
+val contrast = color1.calculateContrast(color2)
+// 得到达到指定对比度所需的最低透明度
+val alpha = color1.minimumAlpha(color2, minContrastRatio = 4.5f)
+// 提取颜色的 HSL 或 HSV 分量
+val hsl = color1.toHsl()
+val hsv = color1.toHsv()
 // 在两个颜色之间进行线性插值
 val interpolatedColor = lerp(color1, color2, 0.5f)
 // 融合两个颜色
@@ -291,6 +363,13 @@ val color2 = UIColor.blackColor
 val compositeColor = color1.compositeOver(color2)
 // 得到颜色的相对亮度
 val luminance = color1.luminance()
+// 得到前景颜色与背景颜色的对比度
+val contrast = color1.calculateContrast(color2)
+// 得到达到指定对比度所需的最低透明度
+val alpha = color1.minimumAlpha(color2, minContrastRatio = 4.5f)
+// 提取颜色的 HSL 或 HSV 分量
+val hsl = color1.toHsl()
+val hsv = color1.toHsv()
 // 在两个颜色之间进行线性插值
 val interpolatedColor = lerp(color1, color2, 0.5f)
 // 融合两个颜色
@@ -299,7 +378,17 @@ val blendedColor = blendArgb(color1, color2)
 
 ::: tip
 
+`toHsl` 和 `toHsv` 提取分量时忽略透明度。
+
 当 `UIColor.getRed` 返回 `false` 时，`toComposeColor` 返回 `Color.Unspecified`，`isLight` 返回 `false`，`toHexString` 输出透明黑的 HEX 字符串。
+
+:::
+
+::: warning
+
+`calculateContrast` 和 `minimumAlpha` 适用于 RGB 颜色，背景颜色必须不透明。`minimumAlpha` 返回 `0–1`，无法达到指定对比度时返回 `-1f`。
+
+`toHsl` 和 `toHsv` 适用于已定义且 RGB 分量均在 `0–1` 范围内的 RGB 颜色。
 
 :::
 
