@@ -25,10 +25,7 @@ package com.highcapable.betterandroid.compose.extension.ui
 
 import androidx.compose.runtime.Stable
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.compositeOver
 import androidx.compose.ui.graphics.isSpecified
-import androidx.compose.ui.graphics.lerp
-import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.graphics.toArgb
 import java.awt.Color as AwtColor
 
@@ -56,113 +53,6 @@ fun AwtColor.toComposeColor() = Color(
     alpha = alpha / 255f
 )
 
-/**
- * Determine whether the current color is a light tone in sRGB.
- * @receiver the current color.
- * @return [Boolean]
- */
-@Stable
-val AwtColor.isLight get() = toComposeColor().isLight
-
-/**
- * Convert [AwtColor] to an uppercase sRGB hex string.
- * @receiver the current color.
- * @param includeAlpha whether to output `#AARRGGBB` instead of `#RRGGBB`, default is true.
- * @return [String]
- */
-@Stable
-fun AwtColor.toHexString(includeAlpha: Boolean = true) = toComposeColor().toHexString(includeAlpha)
-
-/**
- * Composites [this] color on top of [background] using the Porter-Duff 'source over' mode.
- * @see Color.compositeOver
- * @receiver the foreground color.
- * @param background the background color.
- * @return [AwtColor]
- */
-@Stable
-fun AwtColor.compositeOver(background: AwtColor) = toComposeColor().compositeOver(background.toComposeColor()).toAwtColor()
-
-/**
- * Returns the relative luminance of this color.
- * @see Color.luminance
- * @receiver the current color.
- * @return [Float]
- */
-@Stable
-fun AwtColor.luminance() = toComposeColor().luminance()
-
-/**
- * Return the contrast ratio between the current color and [background].
- * @see Color.calculateContrast
- * @receiver the foreground color.
- * @param background the opaque background color.
- * @return [Float] contrast ratio.
- * @throws IllegalArgumentException if [background] is not opaque.
- */
-@Stable
-fun AwtColor.calculateContrast(background: AwtColor) = toComposeColor().calculateContrast(background.toComposeColor())
-
-/**
- * Return the minimum alpha needed to reach [minContrastRatio] against [background].
- * @see Color.minimumAlpha
- * @receiver the foreground color.
- * @param background the opaque background color.
- * @param minContrastRatio the minimum contrast ratio.
- * @return [Float] alpha from 0 to 1, or -1f if the contrast ratio cannot be reached.
- * @throws IllegalArgumentException if [background] is not opaque.
- */
-@Stable
-fun AwtColor.minimumAlpha(background: AwtColor, minContrastRatio: Float) =
-    toComposeColor().minimumAlpha(background.toComposeColor(), minContrastRatio)
-
-/**
- * Extract HSL components from the current color.
- * @see Color.toHsl
- * @receiver the current color.
- * @return [FloatArray] containing hue, saturation and lightness, in order.
- */
-@Stable
-fun AwtColor.toHsl() = toComposeColor().toHsl()
-
-/**
- * Extract HSV components from the current color.
- * @see Color.toHsv
- * @receiver the current color.
- * @return [FloatArray] containing hue, saturation and value, in order.
- */
-@Stable
-fun AwtColor.toHsv() = toComposeColor().toHsv()
-
-/**
- * Linear interpolate between two colors.
- * @see lerp
- * @param start the starting color.
- * @param stop the ending color.
- * @param fraction the interpolation fraction.
- * @return [AwtColor]
- */
-@Stable
-fun lerp(start: AwtColor, stop: AwtColor, fraction: Float) = lerp(start.toComposeColor(), stop.toComposeColor(), fraction).toAwtColor()
-
-/**
- * Blend between two ARGB colors using the given ratio.
- *
- * A blend ratio of 0.0f will result in [color1], 0.5f will give an even blend,
- * 1.0f will result in [color2].
- *
- * - Note: Colors are converted to 8-bit sRGB ARGB before blending. The result is in sRGB.
- *   The ratio is clamped to 0.0f–1.0f.
- * @see blendArgb
- * @param color1 the first ARGB color.
- * @param color2 the second ARGB color.
- * @param ratio the blend ratio of [color1] to [color2], default is 0.5f.
- * @return [AwtColor] blended color.
- */
-@Stable
-fun blendArgb(color1: AwtColor, color2: AwtColor, ratio: Float = 0.5f) =
-    blendArgb(color1.toComposeColor(), color2.toComposeColor(), ratio).toAwtColor()
-
 // region Deprecated properties and functions for backward compatibility
 
 /**
@@ -177,28 +67,32 @@ fun Color.toPlatformColor() = toAwtColor()
 /**
  * Determine whether the current color is a bright tone.
  *
- * - Use [isLight] instead.
+ * - Use [Color.isLight] instead.
  */
-@Deprecated(message = "Use isLight instead.", replaceWith = ReplaceWith("isLight"))
+@Deprecated(message = "Use isLight instead.", replaceWith = ReplaceWith("toComposeColor().isLight"))
 @Stable
-val AwtColor.isBrightColor get() = isLight
+val AwtColor.isBrightColor get() = toComposeColor().isLight
 
 /**
  * Convert [AwtColor] to hex string.
  *
- * - Use [toHexString] instead.
+ * - Use [Color.toHexString] instead.
  */
-@Deprecated(message = "Use toHexString instead.", replaceWith = ReplaceWith("toHexString()"))
+@Deprecated(message = "Use toHexString instead.", replaceWith = ReplaceWith("toComposeColor().toHexString()"))
 @Stable
-fun AwtColor.toHexColor() = toHexString()
+fun AwtColor.toHexColor() = toComposeColor().toHexString()
 
 /**
  * Mix two colors.
  *
  * - Use [blendArgb] instead.
  */
-@Deprecated(message = "Use blendArgb instead.", replaceWith = ReplaceWith("blendArgb(color1, color2, ratio)"))
+@Deprecated(
+    message = "Use blendArgb instead.",
+    replaceWith = ReplaceWith("blendArgb(color1.toComposeColor(), color2.toComposeColor(), ratio).toAwtColor()")
+)
 @Stable
-fun mixColorOf(color1: AwtColor, color2: AwtColor, ratio: Float = 0.5f) = blendArgb(color1, color2, ratio)
+fun mixColorOf(color1: AwtColor, color2: AwtColor, ratio: Float = 0.5f) =
+    blendArgb(color1.toComposeColor(), color2.toComposeColor(), ratio).toAwtColor()
 
 // endregion

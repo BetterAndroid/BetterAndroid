@@ -109,20 +109,6 @@ class ColorTest {
     }
 
     @Test
-    fun awtContrastDelegatesForegroundAlphaAndBackgroundRequirement() {
-        val white = Color.White.toAwtColor()
-        val black = Color.Black.toAwtColor()
-        val translucentBlack = Color(0x80000000).toAwtColor()
-
-        Assert.assertEquals(21f, black.calculateContrast(white), 0.00001f)
-        Assert.assertEquals(1f, white.calculateContrast(white), 0.00001f)
-        Assert.assertEquals(4.004107f, translucentBlack.calculateContrast(white), 0.00001f)
-        Assert.assertThrows(IllegalArgumentException::class.java) {
-            white.calculateContrast(translucentBlack)
-        }
-    }
-
-    @Test
     fun minimumAlphaReturnsFirstPassingSrgbValueAndReplacesAlpha() {
         val alpha = Color.Black.minimumAlpha(Color.White, minContrastRatio = 4.5f)
 
@@ -178,19 +164,6 @@ class ColorTest {
         }
         Assert.assertThrows(IllegalArgumentException::class.java) {
             Color.Black.minimumAlpha(Color(0.5f, 0.5f, 0.5f, 1f, ColorSpaces.CieXyz), 4.5f)
-        }
-    }
-
-    @Test
-    fun awtMinimumAlphaDelegatesAndPreservesUnreachableResult() {
-        val black = Color.Black.toAwtColor()
-        val white = Color.White.toAwtColor()
-
-        Assert.assertEquals(137f / 255f, black.minimumAlpha(white, 4.5f), 0f)
-        Assert.assertEquals(137f / 255f, Color.Transparent.toAwtColor().minimumAlpha(white, 4.5f), 0f)
-        Assert.assertEquals(-1f, white.minimumAlpha(white, 4.5f), 0f)
-        Assert.assertThrows(IllegalArgumentException::class.java) {
-            black.minimumAlpha(Color.Transparent.toAwtColor(), 4.5f)
         }
     }
 
@@ -258,17 +231,6 @@ class ColorTest {
     }
 
     @Test
-    fun awtExtractionDelegatesColorComponentsAndIgnoresAlpha() {
-        val red = Color(0x00ff0000).toAwtColor()
-        val blue = Color.Blue.toAwtColor()
-
-        Assert.assertArrayEquals(floatArrayOf(0f, 1f, 0.5f), red.toHsl(), 0.00001f)
-        Assert.assertArrayEquals(floatArrayOf(0f, 1f, 1f), red.toHsv(), 0.00001f)
-        Assert.assertArrayEquals(floatArrayOf(240f, 1f, 0.5f), blue.toHsl(), 0.00001f)
-        Assert.assertArrayEquals(floatArrayOf(240f, 1f, 1f), blue.toHsv(), 0.00001f)
-    }
-
-    @Test
     fun nullableColorDistinguishesUnspecifiedFromTransparent() {
         val transparent = Color(0x00010203)
 
@@ -289,18 +251,16 @@ class ColorTest {
     }
 
     @Test
-    fun awtExtensionsPreserveRgba() {
+    fun awtConversionAndDeprecatedOperationsPreserveRgba() {
         val color = Color(0x80017ffa).toAwtColor()
 
         Assert.assertEquals(Color(0x80017ffa), color.toComposeColor())
         Assert.assertEquals(color, color.toComposeColor().toAwtColor())
-        Assert.assertEquals("#80017FFA", color.toHexString())
-        Assert.assertEquals("#017FFA", color.toHexString(includeAlpha = false))
         Assert.assertEquals("#80017FFA", color.toHexColor())
-        Assert.assertFalse(Color.Black.toAwtColor().isLight)
-        Assert.assertTrue(Color.White.toAwtColor().isLight)
-        Assert.assertFalse(Color(0xff808080).toAwtColor().isLight)
-        Assert.assertTrue(Color(0xffbcbcbc).toAwtColor().isLight)
+        Assert.assertFalse(Color.Black.toAwtColor().isBrightColor)
+        Assert.assertTrue(Color.White.toAwtColor().isBrightColor)
+        Assert.assertFalse(Color(0xff808080).toAwtColor().isBrightColor)
+        Assert.assertTrue(Color(0xffbcbcbc).toAwtColor().isBrightColor)
     }
 
     @Test
@@ -341,16 +301,16 @@ class ColorTest {
     }
 
     @Test
-    fun awtBlendArgbPreservesDirectionAlphaAndTruncation() {
+    fun deprecatedAwtBlendPreservesDirectionAlphaAndTruncation() {
         val red = Color.Red.toAwtColor()
         val blue = Color.Blue.toAwtColor()
 
-        Assert.assertEquals(0xff7f007f.toInt(), blendArgb(red, blue).rgb)
-        Assert.assertEquals(0xffbf003f.toInt(), blendArgb(color1 = red, color2 = blue, ratio = 0.25f).rgb)
-        Assert.assertEquals(red, blendArgb(red, blue, -1f))
-        Assert.assertEquals(blue, blendArgb(red, blue, 2f))
-        Assert.assertEquals(0x7f7f007f, blendArgb(Color(0x00ff0000).toAwtColor(), blue).rgb)
-        Assert.assertEquals(0xff000000.toInt(), blendArgb(Color.Black.toAwtColor(), Color(0xff010101).toAwtColor()).rgb)
+        Assert.assertEquals(0xff7f007f.toInt(), mixColorOf(red, blue).rgb)
+        Assert.assertEquals(0xffbf003f.toInt(), mixColorOf(color1 = red, color2 = blue, ratio = 0.25f).rgb)
+        Assert.assertEquals(red, mixColorOf(red, blue, -1f))
+        Assert.assertEquals(blue, mixColorOf(red, blue, 2f))
+        Assert.assertEquals(0x7f7f007f, mixColorOf(Color(0x00ff0000).toAwtColor(), blue).rgb)
+        Assert.assertEquals(0xff000000.toInt(), mixColorOf(Color.Black.toAwtColor(), Color(0xff010101).toAwtColor()).rgb)
     }
 
     @Test
@@ -366,45 +326,8 @@ class ColorTest {
     }
 
     @Test
-    fun awtLerpKeepsOklabInterpolationAndAlpha() {
-        val red = Color.Red.toAwtColor()
-        val blue = Color.Blue.toAwtColor()
-
-        Assert.assertEquals("#FF8C53A2", lerp(start = red, stop = blue, fraction = 0.5f).toHexString())
-        Assert.assertEquals("#FFFF0000", lerp(red, blue, -1f).toHexString())
-        Assert.assertEquals("#FF0000FF", lerp(red, blue, 2f).toHexString())
-        Assert.assertEquals("#80FF0000", lerp(Color.Red.copy(alpha = 0f).toAwtColor(), red, 0.5f).toHexString())
-    }
-
-    @Test
-    fun awtLuminanceIgnoresAlpha() {
-        Assert.assertEquals(0f, Color.Black.toAwtColor().luminance(), 0f)
-        Assert.assertEquals(1f, Color.White.toAwtColor().luminance(), 0f)
-        Assert.assertEquals(0.2126f, Color.Red.toAwtColor().luminance(), 0.00001f)
-        Assert.assertEquals(0.2158605f, Color(0xff808080).toAwtColor().luminance(), 0.00001f)
-        Assert.assertEquals(1f, Color(0x00ffffff).toAwtColor().luminance(), 0f)
-    }
-
-    @Test
-    fun awtCompositeOverPreservesDirectionAndAlpha() {
-        val red = Color.Red.toAwtColor()
-        val blue = Color.Blue.toAwtColor()
-        val halfRed = Color(0x80ff0000).toAwtColor()
-        val halfBlue = Color(0x800000ff).toAwtColor()
-        val transparent = Color.Transparent.toAwtColor()
-
-        Assert.assertEquals("#FFFF0000", red.compositeOver(background = blue).toHexString())
-        Assert.assertEquals("#FF80007F", halfRed.compositeOver(blue).toHexString())
-        Assert.assertEquals("#C0AA0055", halfRed.compositeOver(halfBlue).toHexString())
-        Assert.assertEquals("#FF0000FF", transparent.compositeOver(blue).toHexString())
-        Assert.assertEquals("#80FF0000", halfRed.compositeOver(transparent).toHexString())
-        Assert.assertEquals("#00000000", transparent.compositeOver(transparent).toHexString())
-    }
-
-    @Test
-    fun officialBlendMigrationUsesPerceptualInterpolationAndClampsFraction() {
+    fun blendArgbDiffersFromOfficialOklabInterpolation() {
+        Assert.assertEquals("#FF7F007F", blendArgb(Color.Red, Color.Blue).toHexString())
         Assert.assertEquals("#FF8C53A2", lerp(Color.Red, Color.Blue, 0.5f).toHexString())
-        Assert.assertEquals("#FFFF0000", lerp(Color.Red, Color.Blue, -1f).toHexString())
-        Assert.assertEquals("#FF0000FF", lerp(Color.Red, Color.Blue, 2f).toHexString())
     }
 }
