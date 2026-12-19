@@ -19,4 +19,5 @@ dependencies {
 
     testImplementation(libs.android.lint)
     testImplementation(libs.android.lint.tests)
+    testImplementation(libs.junit)
 }

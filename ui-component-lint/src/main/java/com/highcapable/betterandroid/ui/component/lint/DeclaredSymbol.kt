@@ -24,7 +24,6 @@ package com.highcapable.betterandroid.ui.component.lint
 import com.highcapable.betterandroid.generated.BetterAndroidProperties
 
 object DeclaredSymbol {
-
     const val BASE_PACKAGE = BetterAndroidProperties.PROJECT_UI_COMPONENT_NAMESPACE
     const val PROXY_PACKAGE = "$BASE_PACKAGE.proxy"
     const val NOTIFICATION_PACKAGE = "$BASE_PACKAGE.notification"

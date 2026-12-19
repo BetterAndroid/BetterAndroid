@@ -24,7 +24,6 @@ package com.highcapable.betterandroid.ui.component.adapter.lint
 import com.highcapable.betterandroid.generated.BetterAndroidProperties
 
 object DeclaredSymbol {
-
     const val BASE_PACKAGE = BetterAndroidProperties.PROJECT_UI_COMPONENT_ADAPTER_NAMESPACE
     const val RECYCLER_FACTORY_PACKAGE = "$BASE_PACKAGE.recycler.factory"
 }
