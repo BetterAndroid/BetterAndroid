@@ -129,51 +129,11 @@ You can view the KDoc [click here](kdoc://compose-extension).
 
 [Color → toComposeColor](kdoc://compose-extension/compose-extension/com.highcapable.betterandroid.compose.extension.ui/to-compose-color)
 
-[Color → isLight](kdoc://compose-extension/compose-extension/com.highcapable.betterandroid.compose.extension.ui/is-light)
-
-[Color → toHexString](kdoc://compose-extension/compose-extension/com.highcapable.betterandroid.compose.extension.ui/to-hex-string)
-
-[Color → compositeOver](kdoc://compose-extension/compose-extension/com.highcapable.betterandroid.compose.extension.ui/composite-over)
-
-[Color → luminance](kdoc://compose-extension/compose-extension/com.highcapable.betterandroid.compose.extension.ui/luminance)
-
-[Color → calculateContrast](kdoc://compose-extension/compose-extension/com.highcapable.betterandroid.compose.extension.ui/calculate-contrast)
-
-[Color → minimumAlpha](kdoc://compose-extension/compose-extension/com.highcapable.betterandroid.compose.extension.ui/minimum-alpha)
-
-[Color → toHsl](kdoc://compose-extension/compose-extension/com.highcapable.betterandroid.compose.extension.ui/to-hsl)
-
-[Color → toHsv](kdoc://compose-extension/compose-extension/com.highcapable.betterandroid.compose.extension.ui/to-hsv)
-
-[Color → lerp](kdoc://compose-extension/compose-extension/com.highcapable.betterandroid.compose.extension.ui/lerp)
-
-[Color → blendArgb](kdoc://compose-extension/compose-extension/com.highcapable.betterandroid.compose.extension.ui/blend-argb)
-
 > iosMain
 
 [Color → toUIColor](kdoc://compose-extension/compose-extension/com.highcapable.betterandroid.compose.extension.ui/to-u-i-color)
 
 [Color → toComposeColor](kdoc://compose-extension/compose-extension/com.highcapable.betterandroid.compose.extension.ui/to-compose-color)
-
-[Color → isLight](kdoc://compose-extension/compose-extension/com.highcapable.betterandroid.compose.extension.ui/is-light)
-
-[Color → toHexString](kdoc://compose-extension/compose-extension/com.highcapable.betterandroid.compose.extension.ui/to-hex-string)
-
-[Color → compositeOver](kdoc://compose-extension/compose-extension/com.highcapable.betterandroid.compose.extension.ui/composite-over)
-
-[Color → luminance](kdoc://compose-extension/compose-extension/com.highcapable.betterandroid.compose.extension.ui/luminance)
-
-[Color → calculateContrast](kdoc://compose-extension/compose-extension/com.highcapable.betterandroid.compose.extension.ui/calculate-contrast)
-
-[Color → minimumAlpha](kdoc://compose-extension/compose-extension/com.highcapable.betterandroid.compose.extension.ui/minimum-alpha)
-
-[Color → toHsl](kdoc://compose-extension/compose-extension/com.highcapable.betterandroid.compose.extension.ui/to-hsl)
-
-[Color → toHsv](kdoc://compose-extension/compose-extension/com.highcapable.betterandroid.compose.extension.ui/to-hsv)
-
-[Color → lerp](kdoc://compose-extension/compose-extension/com.highcapable.betterandroid.compose.extension.ui/lerp)
-
-[Color → blendArgb](kdoc://compose-extension/compose-extension/com.highcapable.betterandroid.compose.extension.ui/blend-argb)
 
 Extensions for `Color`.
 
@@ -326,61 +286,11 @@ val composeColor = uiColor.toComposeColor()
 
 ::: tip
 
-You can use a form like `Color(0xFFFFFFFF)` to convert a `Long` type color into a `Color` object.
-
-:::
-
-Likewise, you can use `isLight`, `toHexString`, `compositeOver`, `luminance`, `calculateContrast`, `minimumAlpha`, `toHsl`, `toHsv`, `lerp` and `blendArgb` directly on platform color objects.
-
-> The following example
-
-```kotlin
-// Assume these are color objects in AWT.
-val color1 = Color.WHITE
-val color2 = Color.BLACK
-// Composite the color over the background color.
-val compositeColor = color1.compositeOver(color2)
-// Get the relative luminance of the color.
-val luminance = color1.luminance()
-// Get the contrast ratio between the foreground and background colors.
-val contrast = color1.calculateContrast(color2)
-// Get the minimum alpha needed to reach the specified contrast ratio.
-val alpha = color1.minimumAlpha(color2, minContrastRatio = 4.5f)
-// Extract the HSL or HSV components of the color.
-val hsl = color1.toHsl()
-val hsv = color1.toHsv()
-// Linearly interpolate between two colors.
-val interpolatedColor = lerp(color1, color2, 0.5f)
-// Blend two colors.
-val blendedColor = blendArgb(color1, color2)
-```
-
-```kotlin
-// Assume these are color objects in iOS.
-val color1 = UIColor.whiteColor
-val color2 = UIColor.blackColor
-// Composite the color over the background color.
-val compositeColor = color1.compositeOver(color2)
-// Get the relative luminance of the color.
-val luminance = color1.luminance()
-// Get the contrast ratio between the foreground and background colors.
-val contrast = color1.calculateContrast(color2)
-// Get the minimum alpha needed to reach the specified contrast ratio.
-val alpha = color1.minimumAlpha(color2, minContrastRatio = 4.5f)
-// Extract the HSL or HSV components of the color.
-val hsl = color1.toHsl()
-val hsv = color1.toHsv()
-// Linearly interpolate between two colors.
-val interpolatedColor = lerp(color1, color2, 0.5f)
-// Blend two colors.
-val blendedColor = blendArgb(color1, color2)
-```
-
-::: tip
-
 Alpha is ignored when `toHsl` and `toHsv` extract components.
 
-If `UIColor.getRed` returns `false`, `toComposeColor` returns `Color.Unspecified`, `isLight` returns `false`, and `toHexString` produces the hex string of transparent black.
+You can use a form like `Color(0xFFFFFFFF)` to convert a `Long` type color into a `Color` object.
+
+If `UIColor.getRed` returns `false`, `toComposeColor` returns `Color.Unspecified`.
 
 :::
 
