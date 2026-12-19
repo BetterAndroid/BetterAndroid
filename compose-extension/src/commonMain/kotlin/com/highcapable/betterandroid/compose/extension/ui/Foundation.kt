@@ -243,6 +243,8 @@ fun hapticFeedback(
     }
 }
 
+// region Deprecated functions for backward compatibility
+
 /**
  * - This function is deprecated, use [hapticFeedback] instead.
  */
@@ -256,3 +258,5 @@ fun HapticFeedback(
     type: HapticFeedbackType = HapticFeedbackType.LongPress,
     handler: () -> Unit
 ): () -> Unit = hapticFeedback(type, handler)
+
+// endregion

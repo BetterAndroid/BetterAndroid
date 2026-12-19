@@ -30,7 +30,6 @@ import androidx.viewpager2.adapter.FragmentStateAdapter
 import androidx.viewpager2.widget.ViewPager2
 import com.highcapable.betterandroid.ui.component.adapter.base.IAdapterBuilder
 import com.highcapable.betterandroid.ui.component.adapter.factory.bindFragments
-import com.highcapable.betterandroid.ui.component.adapter.fragment.FragmentStateAdapterBuilder.Companion.from
 import com.highcapable.betterandroid.ui.extension.component.activity
 import com.highcapable.betterandroid.ui.extension.component.fragmentManager
 
@@ -60,6 +59,8 @@ class FragmentStateAdapterBuilder private constructor(private val lcOwner: Lifec
         @JvmStatic
         fun from(fragment: Fragment) = FragmentStateAdapterBuilder(fragment)
 
+        // region Deprecated functions for backward compatibility
+
         /**
          * Creates a new [FragmentStateAdapter] from [instance].
          *
@@ -70,6 +71,8 @@ class FragmentStateAdapterBuilder private constructor(private val lcOwner: Lifec
         fun from(instance: Any) = FragmentStateAdapterBuilder(
             lcOwner = instance as? LifecycleOwner ?: error("FragmentStateAdapter requires a FragmentActivity or Fragment instance.")
         )
+
+        // endregion
     }
 
     /** The current each [Fragment] function callbacks. */

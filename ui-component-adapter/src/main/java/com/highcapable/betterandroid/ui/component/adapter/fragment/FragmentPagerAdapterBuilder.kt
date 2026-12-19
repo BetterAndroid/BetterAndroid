@@ -30,7 +30,6 @@ import androidx.lifecycle.LifecycleOwner
 import androidx.viewpager.widget.ViewPager
 import com.highcapable.betterandroid.ui.component.adapter.base.IAdapterBuilder
 import com.highcapable.betterandroid.ui.component.adapter.factory.bindFragments
-import com.highcapable.betterandroid.ui.component.adapter.fragment.FragmentPagerAdapterBuilder.Companion.from
 import com.highcapable.betterandroid.ui.component.adapter.mediator.PagerMediator
 import com.highcapable.betterandroid.ui.extension.component.activity
 import com.highcapable.betterandroid.ui.extension.component.fragmentManager
@@ -64,6 +63,8 @@ class FragmentPagerAdapterBuilder private constructor(private val lcOwner: Lifec
         @JvmStatic
         fun from(fragment: Fragment, behavior: Int) = FragmentPagerAdapterBuilder(fragment, behavior)
 
+        // region Deprecated functions for backward compatibility
+
         /**
          * Creates a new [FragmentPagerAdapter] from [instance].
          *
@@ -75,6 +76,8 @@ class FragmentPagerAdapterBuilder private constructor(private val lcOwner: Lifec
             lcOwner = instance as? LifecycleOwner ?: error("FragmentPagerAdapter requires a FragmentActivity or Fragment instance."),
             behavior = behavior
         )
+
+        // endregion
     }
 
     /** The current each [Fragment] function callbacks. */

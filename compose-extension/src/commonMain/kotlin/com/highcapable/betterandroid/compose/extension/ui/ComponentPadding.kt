@@ -34,7 +34,6 @@ import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
-import com.highcapable.betterandroid.compose.extension.ui.ComponentPadding.Companion.Zero
 
 /**
  * Creates a padding of all dp along all 4 edges.
@@ -143,6 +142,8 @@ interface ComponentPadding : PaddingValues {
         @Stable
         val Zero = ComponentPadding(0.dp)
 
+        // region Deprecated properties for backward compatibility
+
         /**
          * - This property is deprecated, use [Zero] instead.
          */
@@ -152,6 +153,8 @@ interface ComponentPadding : PaddingValues {
         )
         @Stable
         val None = Zero
+
+        // endregion
     }
 }
 
@@ -193,14 +196,11 @@ private class ComponentPaddingImpl(
 
     override fun copy(start: Dp, top: Dp, end: Dp, bottom: Dp) = ComponentPadding(start, top, end, bottom)
 
-    override fun equals(other: Any?): Boolean {
-        if (other !is ComponentPadding) return false
-
-        return start == other.start &&
+    override fun equals(other: Any?) =
+        other is ComponentPadding && start == other.start &&
             top == other.top &&
             end == other.end &&
             bottom == other.bottom
-    }
 
     override fun hashCode() =
         ((start.hashCode() * 31 + top.hashCode()) * 31 + end.hashCode()) *

@@ -19,7 +19,7 @@
  *
  * This file is created by fankes on 2023/10/31.
  */
-@file:Suppress("unused")
+@file:Suppress("unused", "UsePropertyAccessSyntax")
 @file:JvmName("ClipboardUtils")
 
 package com.highcapable.betterandroid.system.extension.component
@@ -96,6 +96,23 @@ class ClipDataBuilder {
     fun addUri(uri: Uri, mimeTypes: List<String> = emptyList()) = addUri(uri, *mimeTypes.toTypedArray())
 
     /**
+     * Builds the clip data result.
+     * @param label the clip data visible label, default is null.
+     * @return [ClipData]
+     */
+    fun build(label: CharSequence? = null): ClipData {
+        require(dataItems.isNotEmpty()) {
+            "ClipData must have at least one item."
+        }
+
+        return ClipData(label, mimeTypes.toTypedArray(), dataItems.first()).apply {
+            for (index in 1 until dataItems.size) addItem(dataItems[index])
+        }
+    }
+
+    // region Deprecated functions for backward compatibility
+
+    /**
      * Adds a uri item to clip data.
      *
      * - This function is deprecated, use [addUri] with [Uri.resolveMimeTypes] instead.
@@ -118,20 +135,7 @@ class ClipDataBuilder {
     @Deprecated(message = "Use addPlainText instead.", ReplaceWith("addPlainText(text)"))
     fun addText(text: CharSequence) = addPlainText(text)
 
-    /**
-     * Builds the clip data result.
-     * @param label the clip data visible label, default is null.
-     * @return [ClipData]
-     */
-    fun build(label: CharSequence? = null): ClipData {
-        require(dataItems.isNotEmpty()) {
-            "ClipData must have at least one item."
-        }
-
-        return ClipData(label, mimeTypes.toTypedArray(), dataItems.first()).apply {
-            for (index in 1 until dataItems.size) addItem(dataItems[index])
-        }
-    }
+    // endregion
 }
 
 /**
@@ -274,6 +278,8 @@ fun ClipboardManager.copy(uri: Uri, mimeTypes: List<String> = emptyList(), label
  */
 val Context.clipboardManager get() = getSystemService<ClipboardManager>() ?: error("ClipboardManager is unavailable.")
 
+// region Deprecated functions for backward compatibility
+
 /**
  * Copies uri to clipboard.
  *
@@ -288,3 +294,5 @@ val Context.clipboardManager get() = getSystemService<ClipboardManager>() ?: err
 )
 fun ClipboardManager.copy(uri: Uri, label: CharSequence? = null, resolver: ContentResolver?) =
     copy(uri, resolver?.let { uri.resolveMimeTypes(it) } ?: listOf(ClipDescription.MIMETYPE_TEXT_URILIST), label)
+
+// endregion

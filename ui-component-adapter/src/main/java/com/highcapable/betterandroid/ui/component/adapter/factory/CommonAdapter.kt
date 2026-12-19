@@ -390,11 +390,14 @@ inline fun FragmentStateAdapter(activity: FragmentActivity, builder: FragmentSta
 inline fun FragmentStateAdapter(fragment: Fragment, builder: FragmentStateAdapterBuilder.() -> Unit) =
     FragmentStateAdapterBuilder.from(fragment).apply(builder).build()
 
+// region Deprecated functions for backward compatibility
+
 /**
  * Creates a [FragmentPagerAdapter].
  *
  * - This function is deprecated, use [FragmentPagerAdapter] instead.
  */
+@Suppress("DeprecatedCallableAddReplaceWith")
 @Deprecated(message = "Use the overloads that accept FragmentActivity or Fragment directly.")
 inline fun FragmentPagerAdapter(
     instance: Any,
@@ -407,6 +410,9 @@ inline fun FragmentPagerAdapter(
  *
  * - This function is deprecated, use [FragmentStateAdapter] instead.
  */
+@Suppress("DeprecatedCallableAddReplaceWith")
 @Deprecated(message = "Use the overloads that accept FragmentActivity or Fragment directly.")
 inline fun FragmentStateAdapter(instance: Any, builder: FragmentStateAdapterBuilder.() -> Unit) =
     FragmentStateAdapterBuilder.from(instance).apply(builder).build()
+
+// endregion
