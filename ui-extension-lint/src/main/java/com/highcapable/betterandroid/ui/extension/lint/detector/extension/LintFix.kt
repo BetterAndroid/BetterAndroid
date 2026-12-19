@@ -22,16 +22,23 @@
 package com.highcapable.betterandroid.ui.extension.lint.detector.extension
 
 import com.android.tools.lint.detector.api.LintFix
+import com.android.tools.lint.detector.api.Location
 
-internal fun buildReplaceFix(name: String, replacement: String, vararg imports: String) =
-    LintFix.create()
-        .name(name)
-        .replace()
-        .all()
-        .with(replacement)
-        .reformat(true)
-        .shortenNames()
-        .imports(*imports)
-        .build()
+internal fun buildReplaceFix(
+    name: String,
+    replacement: String,
+    vararg imports: String,
+    range: Location? = null,
+    shortenNames: Boolean = true
+) = LintFix.create()
+    .name(name)
+    .replace()
+    .all()
+    .with(replacement)
+    .reformat(true)
+    .shortenNames(shortenNames)
+    .imports(*imports)
+    .apply { if (range != null) range(range) }
+    .build()
 
 internal fun buildAlternativesFix(vararg fixes: LintFix?) = LintFix.create().alternatives(*fixes)

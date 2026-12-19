@@ -30,6 +30,7 @@ import com.highcapable.betterandroid.generated.BetterAndroidProperties
 import com.highcapable.betterandroid.ui.extension.lint.detector.ActivityUsageDetector
 import com.highcapable.betterandroid.ui.extension.lint.detector.BackPressedUsageDetector
 import com.highcapable.betterandroid.ui.extension.lint.detector.BitmapUsageDetector
+import com.highcapable.betterandroid.ui.extension.lint.detector.ColorUsageDetector
 import com.highcapable.betterandroid.ui.extension.lint.detector.ContextUsageDetector
 import com.highcapable.betterandroid.ui.extension.lint.detector.CoroutinesUsageDetector
 import com.highcapable.betterandroid.ui.extension.lint.detector.DrawableUsageDetector
@@ -59,6 +60,7 @@ class UiExtensionIssueRegistry : IssueRegistry() {
         LifecycleOwnerUsageDetector.ISSUE,
         BackPressedUsageDetector.ISSUE,
         ResourcesUsageDetector.ISSUE,
+        ColorUsageDetector.ISSUE,
         DrawableUsageDetector.ISSUE,
         BitmapUsageDetector.ISSUE,
         CoroutinesUsageDetector.ISSUE,
