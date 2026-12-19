@@ -52,14 +52,14 @@ class RecyclerCosmetic<RVLM : RecyclerView.LayoutManager, RVID : RecyclerView.It
         private const val DEFAULT_SPACING_DP = 10
 
         /**
-         * Get the [DEFAULT_SPACING_DP].
+         * Gets the [DEFAULT_SPACING_DP].
          * @receiver the current context.
          * @return [Int]
          */
         private fun Context.defaultSpacingPx() = DEFAULT_SPACING_DP.toPx(this)
 
         /**
-         * Create a custom cosmetic.
+         * Creates a custom cosmetic.
          * @param layoutManager the layout manager.
          * @param itemDecoration the item decoration.
          * @return [RecyclerCosmetic]<[RVLM], [RVID]>
@@ -71,7 +71,7 @@ class RecyclerCosmetic<RVLM : RecyclerView.LayoutManager, RVID : RecyclerView.It
         ) = RecyclerCosmetic(layoutManager, itemDecoration)
 
         /**
-         * Create a grid vertical cosmetic.
+         * Creates a grid vertical cosmetic.
          * @param context the current context.
          * @param spanCount the column count, default is 3.
          * @param columnSpacing the column spacing (px), default is [defaultSpacingPx].
@@ -93,7 +93,7 @@ class RecyclerCosmetic<RVLM : RecyclerView.LayoutManager, RVID : RecyclerView.It
         )
 
         /**
-         * Create a grid vertical cosmetic.
+         * Creates a grid vertical cosmetic.
          * @param context the current context.
          * @param spanCount the column count, default is 3.
          * @param firstLeft the first left spacing (px).
@@ -128,7 +128,7 @@ class RecyclerCosmetic<RVLM : RecyclerView.LayoutManager, RVID : RecyclerView.It
         )
 
         /**
-         * Create a linear vertical cosmetic.
+         * Creates a linear vertical cosmetic.
          * @param context the current context.
          * @param rowSpacing the row spacing (px), default is [defaultSpacingPx].
          * @param isReverseLayout reverse the layout, default false.
@@ -146,7 +146,7 @@ class RecyclerCosmetic<RVLM : RecyclerView.LayoutManager, RVID : RecyclerView.It
         )
 
         /**
-         * Create a linear vertical cosmetic.
+         * Creates a linear vertical cosmetic.
          * @param context the current context.
          * @param left the left spacing (px).
          * @param firstTop the first top spacing (px).
@@ -175,7 +175,7 @@ class RecyclerCosmetic<RVLM : RecyclerView.LayoutManager, RVID : RecyclerView.It
         )
 
         /**
-         * Create a linear horizontal cosmetic.
+         * Creates a linear horizontal cosmetic.
          * @param context the current context.
          * @param columnSpacing the column spacing (px), default is [defaultSpacingPx].
          * @param isReverseLayout reverse the layout, default false.
@@ -193,7 +193,7 @@ class RecyclerCosmetic<RVLM : RecyclerView.LayoutManager, RVID : RecyclerView.It
         )
 
         /**
-         * Create a linear horizontal cosmetic.
+         * Creates a linear horizontal cosmetic.
          * @param context the current context.
          * @param firstLeft the first left spacing (px).
          * @param left the left spacing (px).

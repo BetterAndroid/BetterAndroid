@@ -29,7 +29,7 @@ import com.highcapable.betterandroid.compose.multiplatform.platform.systembar.Sy
 import com.highcapable.betterandroid.compose.multiplatform.platform.uiviewcontroller.AppComponentUIViewController
 
 /**
- * Create a new [AppComponentUIViewController] for composables.
+ * Creates a new [AppComponentUIViewController] for composables.
  *
  * - Note: Don't use an **UIViewControllerRepresentable** to create an **UIViewController** for Swift UI,
  *   that will cause the [SystemBarsController] related functions to become invalid,

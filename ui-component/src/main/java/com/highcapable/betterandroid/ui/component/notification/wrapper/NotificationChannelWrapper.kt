@@ -34,7 +34,7 @@ import com.highcapable.betterandroid.ui.component.notification.type.Notification
 class NotificationChannelWrapper internal constructor(internal var builder: NotificationChannelBuilder) : INotificationWrapper {
 
     /**
-     * Convert [NotificationImportance] to [NotificationManagerCompat] types.
+     * Converts [NotificationImportance] to [NotificationManagerCompat] types.
      * @receiver the [NotificationImportance] type.
      * @return [Int]
      */

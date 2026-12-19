@@ -43,7 +43,7 @@ class FragmentStateAdapterBuilder private constructor(private val lcOwner: Lifec
     companion object {
 
         /**
-         * Create a new [FragmentStateAdapter] from [activity].
+         * Creates a new [FragmentStateAdapter] from [activity].
          * @see ViewPager2.bindFragments
          * @param activity the current activity.
          * @return [FragmentStateAdapter]
@@ -52,7 +52,7 @@ class FragmentStateAdapterBuilder private constructor(private val lcOwner: Lifec
         fun from(activity: FragmentActivity) = FragmentStateAdapterBuilder(activity)
 
         /**
-         * Create a new [FragmentStateAdapter] from [fragment].
+         * Creates a new [FragmentStateAdapter] from [fragment].
          * @see ViewPager2.bindFragments
          * @param fragment the current fragment.
          * @return [FragmentStateAdapter]
@@ -61,7 +61,7 @@ class FragmentStateAdapterBuilder private constructor(private val lcOwner: Lifec
         fun from(fragment: Fragment) = FragmentStateAdapterBuilder(fragment)
 
         /**
-         * Create a new [FragmentStateAdapter] from [instance].
+         * Creates a new [FragmentStateAdapter] from [instance].
          *
          * - This function is deprecated, use [from] instead.
          */
@@ -86,7 +86,7 @@ class FragmentStateAdapterBuilder private constructor(private val lcOwner: Lifec
     fun pageCount(pageCount: Int) = apply { this.pageCount = pageCount }
 
     /**
-     * Add and create each [Fragment].
+     * Adds and creates each [Fragment].
      * @param bindFragments callback and return each [Fragment].
      * @return [FragmentStateAdapterBuilder]
      */

@@ -50,9 +50,9 @@ import kotlin.math.max
 import kotlin.math.sqrt
 
 /**
- * Decode a file into a bitmap.
+ * Decodes a file into a bitmap.
  *
- * If you cannot be decoded into a bitmap, will throw an exception.
+ * Throws an exception if decoding fails.
  * @see File.decodeToBitmapOrNull
  * @see BitmapFactory.decodeFile
  * @receiver [File]
@@ -65,9 +65,9 @@ fun File.decodeToBitmap(opts: BitmapFactory.Options? = null) =
     decodeToBitmapOrNull(opts) ?: error("Unable to decode file $absolutePath of a bitmap.")
 
 /**
- * Decode a file descriptor into a bitmap.
+ * Decodes a file descriptor into a bitmap.
  *
- * If you cannot be decoded into a bitmap, will throw an exception.
+ * Throws an exception if decoding fails.
  * @see FileDescriptor.decodeToBitmapOrNull
  * @see BitmapFactory.decodeFileDescriptor
  * @receiver [FileDescriptor]
@@ -81,9 +81,9 @@ fun FileDescriptor.decodeToBitmap(outPadding: Rect? = null, opts: BitmapFactory.
     decodeToBitmapOrNull(outPadding, opts) ?: error("Unable to decode file descriptor $this of a bitmap.")
 
 /**
- * Decode a stream into a bitmap.
+ * Decodes a stream into a bitmap.
  *
- * If you cannot be decoded into a bitmap, will throw an exception.
+ * Throws an exception if decoding fails.
  * @see InputStream.decodeToBitmapOrNull
  * @see BitmapFactory.decodeStream
  * @receiver [InputStream]
@@ -97,9 +97,9 @@ fun InputStream.decodeToBitmap(outPadding: Rect? = null, opts: BitmapFactory.Opt
     decodeToBitmapOrNull(outPadding, opts) ?: error("Unable to decode stream $this of a bitmap.")
 
 /**
- * Decode a byte array into a bitmap.
+ * Decodes a byte array into a bitmap.
  *
- * If you cannot be decoded into a bitmap, will throw an exception.
+ * Throws an exception if decoding fails.
  * @see ByteArray.decodeToBitmapOrNull
  * @see BitmapFactory.decodeByteArray
  * @receiver [ByteArray]
@@ -113,9 +113,9 @@ fun ByteArray.decodeToBitmap(offset: Int = 0, size: Int = this.size) =
     decodeToBitmapOrNull(offset, size) ?: error("Unable to decode byte array $this of a bitmap.")
 
 /**
- * Create a bitmap from resources.
+ * Creates a bitmap from resources.
  *
- * If you cannot be decoded into a bitmap, will throw an exception.
+ * Throws an exception if decoding fails.
  * @see Resources.createBitmapOrNull
  * @see BitmapFactory.decodeResource
  * @receiver [Resources]
@@ -129,9 +129,9 @@ fun Resources.createBitmap(@DrawableRes resId: Int, opts: BitmapFactory.Options?
     createBitmapOrNull(resId, opts) ?: error("Unable to create a bitmap from resource ID ${resId.toHexResourceId()}.")
 
 /**
- * Decode a file into a bitmap.
+ * Decodes a file into a bitmap.
  *
- * If you cannot be decoded into a bitmap, the function returns null.
+ * Returns null if decoding fails.
  * @see BitmapFactory.decodeFile
  * @receiver [File]
  * @param opts the [BitmapFactory.Options], default is null.
@@ -142,9 +142,9 @@ fun File.decodeToBitmapOrNull(opts: BitmapFactory.Options? = null) =
     runCatching { BitmapFactory.decodeFile(absolutePath, opts) }.getOrNull()
 
 /**
- * Decode a file descriptor into a bitmap.
+ * Decodes a file descriptor into a bitmap.
  *
- * If you cannot be decoded into a bitmap, the function returns null.
+ * Returns null if decoding fails.
  * @see BitmapFactory.decodeFileDescriptor
  * @receiver [FileDescriptor]
  * @param outPadding set the padding of this bitmap, default is null, see [BitmapFactory.decodeFileDescriptor].
@@ -156,9 +156,9 @@ fun FileDescriptor.decodeToBitmapOrNull(outPadding: Rect? = null, opts: BitmapFa
     runCatching { BitmapFactory.decodeFileDescriptor(this, outPadding, opts) }.getOrNull()
 
 /**
- * Decode a stream into a bitmap.
+ * Decodes a stream into a bitmap.
  *
- * If you cannot be decoded into a bitmap, the function returns null.
+ * Returns null if decoding fails.
  * @see BitmapFactory.decodeStream
  * @receiver [InputStream]
  * @param outPadding set the padding of this bitmap, default is null.
@@ -170,9 +170,9 @@ fun InputStream.decodeToBitmapOrNull(outPadding: Rect? = null, opts: BitmapFacto
     runCatching { BitmapFactory.decodeStream(this, outPadding, opts) }.getOrNull()
 
 /**
- * Decode a byte array into a bitmap.
+ * Decodes a byte array into a bitmap.
  *
- * If you cannot be decoded into a bitmap, the function returns null.
+ * Returns null if decoding fails.
  * @see BitmapFactory.decodeByteArray
  * @receiver [ByteArray]
  * @param offset the current offset, default is 0.
@@ -184,9 +184,9 @@ fun ByteArray.decodeToBitmapOrNull(offset: Int = 0, size: Int = this.size) =
     runCatching { BitmapFactory.decodeByteArray(this, offset, size) }.getOrNull()
 
 /**
- * Create a bitmap from resources.
+ * Creates a bitmap from resources.
  *
- * If you cannot be decoded into a bitmap, the function returns null.
+ * Returns null if decoding fails.
  * @see BitmapFactory.decodeResource
  * @receiver [Resources]
  * @param resId the drawable resource id.
@@ -198,7 +198,7 @@ fun Resources.createBitmapOrNull(@DrawableRes resId: Int, opts: BitmapFactory.Op
     runCatching { BitmapFactory.decodeResource(this, resId, opts) }.getOrNull()
 
 /**
- * Save the bitmap to file.
+ * Saves the bitmap to file.
  * @see OutputStream.compressBitmap
  * @receiver [File]
  * @param bitmap the current bitmap.
@@ -212,7 +212,7 @@ fun File.writeBitmap(bitmap: Bitmap, format: Bitmap.CompressFormat = Bitmap.Comp
 }
 
 /**
- * Compress the bitmap to the output stream.
+ * Compresses the bitmap to the output stream.
  * @see File.writeBitmap
  * @receiver [OutputStream]
  * @param bitmap the current bitmap.
@@ -225,7 +225,7 @@ fun OutputStream.compressBitmap(bitmap: Bitmap, format: Bitmap.CompressFormat = 
     bitmap.compress(format, quality, this)
 
 /**
- * Blur the bitmap using [BitmapBlurFactory].
+ * Blurs the bitmap using [BitmapBlurFactory].
  *
  * In Android 12 and above, you can use the blur solution provided by the system.
  * @receiver [Bitmap]
@@ -235,7 +235,7 @@ fun OutputStream.compressBitmap(bitmap: Bitmap, format: Bitmap.CompressFormat = 
 fun Bitmap.blur(radius: Int) = BitmapBlurFactory.process(this, radius)
 
 /**
- * Convert the bitmap to a round corner bitmap.
+ * Converts the bitmap to a round corner bitmap.
  * @receiver [Bitmap]
  * @param radii the radius of the 4 corners (px).
  * @param backgroundColor the background color, default is [Color.WHITE].
@@ -265,7 +265,7 @@ fun Bitmap.round(@Px radii: FloatArray, @ColorInt backgroundColor: Int = Color.W
 }
 
 /**
- * Convert the bitmap to a round corner bitmap.
+ * Converts the bitmap to a round corner bitmap.
  * @receiver [Bitmap]
  * @param topLeft the radius of the top-left corner (px).
  * @param topRight the radius of the top-right corner (px).
@@ -287,7 +287,7 @@ fun Bitmap.round(
 ) = round(floatArrayOf(topLeft, topLeft, topRight, topRight, bottomRight, bottomRight, bottomLeft, bottomLeft), backgroundColor, config)
 
 /**
- * Convert the bitmap to a round corner bitmap.
+ * Converts the bitmap to a round corner bitmap.
  * @receiver [Bitmap]
  * @param radius the round corner (px).
  * @param backgroundColor the background color, default is [Color.WHITE].
@@ -302,7 +302,7 @@ fun Bitmap.round(
 ) = round(radius, radius, radius, radius, backgroundColor, config)
 
 /**
- * Shrink the bitmap to reduce its size.
+ * Shrinks the bitmap to reduce its size.
  * @receiver [Bitmap]
  * @param maxSize the allowed maximum size.
  * @param format the bitmap format, default is [Bitmap.CompressFormat.JPEG].
@@ -333,7 +333,7 @@ fun Bitmap.shrink(maxSize: Float, format: Bitmap.CompressFormat = Bitmap.Compres
 }
 
 /**
- * Reduce the bitmap width and height.
+ * Reduces the bitmap width and height.
  * @see Bitmap.scale
  * @receiver [Bitmap]
  * @param multiple the reduce multiple, default is 2.

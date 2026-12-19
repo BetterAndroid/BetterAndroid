@@ -52,7 +52,7 @@ class WindowInsetsWrapper private constructor(private val windowInsets: WindowIn
     companion object {
 
         /**
-         * Create a [WindowInsetsWrapper] from an existing [windowInsets].
+         * Creates a [WindowInsetsWrapper] from an existing [windowInsets].
          *
          * Compatibility Guidelines:
          *
@@ -71,7 +71,7 @@ class WindowInsetsWrapper private constructor(private val windowInsets: WindowIn
         fun from(windowInsets: WindowInsetsCompat, window: Window? = null) = WindowInsetsWrapper(windowInsets, window)
 
         /**
-         * Create a [WindowInsetsWrapper] from [view] or [Window.getDecorView].
+         * Creates a [WindowInsetsWrapper] from [view] or [Window.getDecorView].
          *
          * Compatibility Guidelines:
          *
@@ -98,7 +98,7 @@ class WindowInsetsWrapper private constructor(private val windowInsets: WindowIn
         companion object {
 
             /**
-             * Create a [WindowInsetsWrapper.Absolute] from [window].
+             * Creates a [WindowInsetsWrapper.Absolute] from [window].
              *
              * We not recommend you to use this function,
              * an inset that is not obtained from the [View]'s window insets
@@ -111,25 +111,25 @@ class WindowInsetsWrapper private constructor(private val windowInsets: WindowIn
         }
 
         /**
-         * Get the status bars insets.
+         * Gets the status bars insets.
          * @return [InsetsWrapper]
          */
         val statusBars get() = InsetsWrapper.of(top = statusBarHeight)
 
         /**
-         * Get the navigation bars insets.
+         * Gets the navigation bars insets.
          * @return [InsetsWrapper]
          */
         val navigationBars get() = InsetsWrapper.of(bottom = navigationBarHeight)
 
         /**
-         * Get the system bars insets. (include [statusBars] and [navigationBars])
+         * Gets the system bars insets. (include [statusBars] and [navigationBars])
          * @return [InsetsWrapper]
          */
         val systemBars get() = InsetsWrapper.of(top = statusBarHeight, bottom = navigationBarHeight)
 
         /**
-         * Get the status bar height (px).
+         * Gets the status bar height (px).
          * @return [Int]
          */
         @Suppress("DiscouragedApi", "InternalInsetResource")
@@ -139,7 +139,7 @@ class WindowInsetsWrapper private constructor(private val windowInsets: WindowIn
             }.top.takeIf { it > 0 } ?: window.context.resources.getIdentifier("status_bar_height", "dimen", "android").toPx(window.context)
 
         /**
-         * Get the navigation bar height (px).
+         * Gets the navigation bar height (px).
          *
          * - Unexpected behavior may occur if notch size exists on the system.
          * @return [Int]
@@ -157,69 +157,69 @@ class WindowInsetsWrapper private constructor(private val windowInsets: WindowIn
     }
 
     /**
-     * Get the current window insets wrapper compat instance.
+     * Gets the current window insets wrapper compat instance.
      * @return [WindowInsetsWrapperCompat]
      */
     private val wrapperCompat by lazy { WindowInsetsWrapperCompat(window) }
 
     /**
-     * Get the status bars insets.
+     * Gets the status bars insets.
      * @see WindowInsetsCompat.Type.statusBars
      * @return [InsetsWrapper]
      */
     val statusBars get() = statusBars()
 
     /**
-     * Get the navigation bars insets.
+     * Gets the navigation bars insets.
      * @see WindowInsetsCompat.Type.navigationBars
      * @return [InsetsWrapper]
      */
     val navigationBars get() = navigationBars()
 
     /**
-     * Get the caption bar insets.
+     * Gets the caption bar insets.
      * @see WindowInsetsCompat.Type.captionBar
      * @return [InsetsWrapper]
      */
     val captionBar get() = captionBar()
 
     /**
-     * Get the system bars insets. (include [captionBar], [statusBars] and [navigationBars])
+     * Gets the system bars insets. (include [captionBar], [statusBars] and [navigationBars])
      * @see WindowInsetsCompat.Type.systemBars
      * @return [InsetsWrapper]
      */
     val systemBars get() = systemBars()
 
     /**
-     * Get the ime insets.
+     * Gets the ime insets.
      * @see WindowInsetsCompat.Type.ime
      * @return [InsetsWrapper]
      */
     val ime get() = ime()
 
     /**
-     * Get the tappable element insets.
+     * Gets the tappable element insets.
      * @see WindowInsetsCompat.Type.tappableElement
      * @return [InsetsWrapper]
      */
     val tappableElement get() = tappableElement()
 
     /**
-     * Get the system gestures insets.
+     * Gets the system gestures insets.
      * @see WindowInsetsCompat.Type.systemGestures
      * @return [InsetsWrapper]
      */
     val systemGestures get() = systemGestures()
 
     /**
-     * Get the mandatory system gestures insets.
+     * Gets the mandatory system gestures insets.
      * @see WindowInsetsCompat.Type.mandatorySystemGestures
      * @return [InsetsWrapper]
      */
     val mandatorySystemGestures get() = mandatorySystemGestures()
 
     /**
-     * Get the display cutout insets.
+     * Gets the display cutout insets.
      * @see WindowInsetsCompat.getDisplayCutout
      * @see WindowInsetsCompat.Type.displayCutout
      * @return [InsetsWrapper]
@@ -227,7 +227,7 @@ class WindowInsetsWrapper private constructor(private val windowInsets: WindowIn
     val displayCutout get() = displayCutout()
 
     /**
-     * Get the waterfall insets.
+     * Gets the waterfall insets.
      * @see DisplayCutoutCompat.getWaterfallInsets
      * @see WindowInsetsCompat.getDisplayCutout
      * @see WindowInsetsCompat.Type.displayCutout
@@ -236,7 +236,7 @@ class WindowInsetsWrapper private constructor(private val windowInsets: WindowIn
     val waterfall get() = waterfall()
 
     /**
-     * Get the safe gestures insets. (include [systemGestures], [mandatorySystemGestures], [waterfall] and [tappableElement])
+     * Gets the safe gestures insets. (include [systemGestures], [mandatorySystemGestures], [waterfall] and [tappableElement])
      *
      * See [here](https://developer.android.com/reference/kotlin/androidx/compose/foundation/layout/package-summary#(androidx.compose.foundation.layout.WindowInsets.Companion).safeGestures())
      * for more information.
@@ -249,7 +249,7 @@ class WindowInsetsWrapper private constructor(private val windowInsets: WindowIn
     val safeGestures get() = safeGestures()
 
     /**
-     * Get the safe drawing insets. (include [displayCutout], [systemBars] and [ime])
+     * Gets the safe drawing insets. (include [displayCutout], [systemBars] and [ime])
      *
      * See [here](https://developer.android.com/reference/kotlin/androidx/compose/foundation/layout/package-summary#(androidx.compose.foundation.layout.WindowInsets.Companion).safeDrawing())
      * for more information.
@@ -261,7 +261,7 @@ class WindowInsetsWrapper private constructor(private val windowInsets: WindowIn
     val safeDrawing get() = safeDrawing()
 
     /**
-     * Get the safe drawing (ignoring ime) insets. (include [displayCutout], [systemBars])
+     * Gets the safe drawing (ignoring ime) insets. (include [displayCutout], [systemBars])
      * @see displayCutout
      * @see systemBars
      * @return [InsetsWrapper]
@@ -269,7 +269,7 @@ class WindowInsetsWrapper private constructor(private val windowInsets: WindowIn
     val safeDrawingIgnoringIme get() = safeDrawingIgnoringIme()
 
     /**
-     * Get the safe content insets. (include [safeDrawing] and [safeGestures])
+     * Gets the safe content insets. (include [safeDrawing] and [safeGestures])
      *
      * See [here](https://developer.android.com/reference/kotlin/androidx/compose/foundation/layout/package-summary#(androidx.compose.foundation.layout.WindowInsets.Companion).safeContent())
      * for more information.
@@ -280,7 +280,7 @@ class WindowInsetsWrapper private constructor(private val windowInsets: WindowIn
     val safeContent get() = safeContent()
 
     /**
-     * Get the status bars insets.
+     * Gets the status bars insets.
      * @see WindowInsetsCompat.Type.statusBars
      * @param ignoringVisibility whether ignoring the visibility, default false.
      * @return [InsetsWrapper]
@@ -288,7 +288,7 @@ class WindowInsetsWrapper private constructor(private val windowInsets: WindowIn
     fun statusBars(ignoringVisibility: Boolean = false) = getInsets(ignoringVisibility, WindowInsetsCompat.Type.statusBars())
 
     /**
-     * Get the navigation bars insets.
+     * Gets the navigation bars insets.
      * @see WindowInsetsCompat.Type.navigationBars
      * @param ignoringVisibility whether ignoring the visibility, default false.
      * @return [InsetsWrapper]
@@ -296,7 +296,7 @@ class WindowInsetsWrapper private constructor(private val windowInsets: WindowIn
     fun navigationBars(ignoringVisibility: Boolean = false) = getInsets(ignoringVisibility, WindowInsetsCompat.Type.navigationBars())
 
     /**
-     * Get the caption bar insets.
+     * Gets the caption bar insets.
      * @see WindowInsetsCompat.Type.captionBar
      * @param ignoringVisibility whether ignoring the visibility, default false.
      * @return [InsetsWrapper]
@@ -304,7 +304,7 @@ class WindowInsetsWrapper private constructor(private val windowInsets: WindowIn
     fun captionBar(ignoringVisibility: Boolean = false) = getInsets(ignoringVisibility, WindowInsetsCompat.Type.captionBar())
 
     /**
-     * Get the system bars insets. (include [captionBar], [statusBars] and [navigationBars])
+     * Gets the system bars insets. (include [captionBar], [statusBars] and [navigationBars])
      * @see WindowInsetsCompat.Type.systemBars
      * @param ignoringVisibility whether ignoring the visibility, default false.
      * @return [InsetsWrapper]
@@ -312,14 +312,14 @@ class WindowInsetsWrapper private constructor(private val windowInsets: WindowIn
     fun systemBars(ignoringVisibility: Boolean = false) = getInsets(ignoringVisibility, WindowInsetsCompat.Type.systemBars())
 
     /**
-     * Get the ime insets.
+     * Gets the ime insets.
      * @see WindowInsetsCompat.Type.ime
      * @return [InsetsWrapper]
      */
     fun ime() = getInsets(typeMask = WindowInsetsCompat.Type.ime())
 
     /**
-     * Get the tappable element insets.
+     * Gets the tappable element insets.
      * @see WindowInsetsCompat.Type.tappableElement
      * @param ignoringVisibility whether ignoring the visibility, default false.
      * @return [InsetsWrapper]
@@ -327,21 +327,21 @@ class WindowInsetsWrapper private constructor(private val windowInsets: WindowIn
     fun tappableElement(ignoringVisibility: Boolean = false) = getInsets(ignoringVisibility, WindowInsetsCompat.Type.tappableElement())
 
     /**
-     * Get the system gestures insets.
+     * Gets the system gestures insets.
      * @see WindowInsetsCompat.Type.systemGestures
      * @return [InsetsWrapper]
      */
     fun systemGestures() = getInsets(typeMask = WindowInsetsCompat.Type.systemGestures())
 
     /**
-     * Get the mandatory system gestures insets.
+     * Gets the mandatory system gestures insets.
      * @see WindowInsetsCompat.Type.mandatorySystemGestures
      * @return [InsetsWrapper]
      */
     fun mandatorySystemGestures() = getInsets(typeMask = WindowInsetsCompat.Type.mandatorySystemGestures())
 
     /**
-     * Get the display cutout insets.
+     * Gets the display cutout insets.
      * @see WindowInsetsCompat.getDisplayCutout
      * @see WindowInsetsCompat.Type.displayCutout
      * @return [InsetsWrapper]
@@ -352,7 +352,7 @@ class WindowInsetsWrapper private constructor(private val windowInsets: WindowIn
         }
 
     /**
-     * Get the waterfall insets.
+     * Gets the waterfall insets.
      * @see DisplayCutoutCompat.getWaterfallInsets
      * @see WindowInsetsCompat.getDisplayCutout
      * @see WindowInsetsCompat.Type.displayCutout
@@ -361,7 +361,7 @@ class WindowInsetsWrapper private constructor(private val windowInsets: WindowIn
     fun waterfall() = windowInsets.displayCutout?.waterfallInsets?.toWrapper() ?: InsetsWrapper.NONE
 
     /**
-     * Get the safe gestures insets. (include [systemGestures], [mandatorySystemGestures], [waterfall] and [tappableElement])
+     * Gets the safe gestures insets. (include [systemGestures], [mandatorySystemGestures], [waterfall] and [tappableElement])
      *
      * See [here](https://developer.android.com/reference/kotlin/androidx/compose/foundation/layout/package-summary#(androidx.compose.foundation.layout.WindowInsets.Companion).safeGestures())
      * for more information.
@@ -376,7 +376,7 @@ class WindowInsetsWrapper private constructor(private val windowInsets: WindowIn
         systemGestures() or mandatorySystemGestures() or waterfall() or tappableElement(ignoringVisibility)
 
     /**
-     * Get the safe drawing insets. (include [displayCutout], [systemBars] and [ime])
+     * Gets the safe drawing insets. (include [displayCutout], [systemBars] and [ime])
      *
      * See [here](https://developer.android.com/reference/kotlin/androidx/compose/foundation/layout/package-summary#(androidx.compose.foundation.layout.WindowInsets.Companion).safeDrawing())
      * for more information.
@@ -389,7 +389,7 @@ class WindowInsetsWrapper private constructor(private val windowInsets: WindowIn
     fun safeDrawing(ignoringVisibility: Boolean = false) = displayCutout() or systemBars(ignoringVisibility) or ime()
 
     /**
-     * Get the safe drawing (ignoring ime) insets. (include [displayCutout], [systemBars])
+     * Gets the safe drawing (ignoring ime) insets. (include [displayCutout], [systemBars])
      * @see displayCutout
      * @see systemBars
      * @param ignoringVisibility whether ignoring the visibility, default false.
@@ -398,7 +398,7 @@ class WindowInsetsWrapper private constructor(private val windowInsets: WindowIn
     fun safeDrawingIgnoringIme(ignoringVisibility: Boolean = false) = displayCutout() or systemBars(ignoringVisibility)
 
     /**
-     * Get the safe content insets. (include [safeDrawing] and [safeGestures])
+     * Gets the safe content insets. (include [safeDrawing] and [safeGestures])
      *
      * See [here](https://developer.android.com/reference/kotlin/androidx/compose/foundation/layout/package-summary#(androidx.compose.foundation.layout.WindowInsets.Companion).safeContent())
      * for more information.
@@ -410,7 +410,7 @@ class WindowInsetsWrapper private constructor(private val windowInsets: WindowIn
     fun safeContent(ignoringVisibility: Boolean = false) = safeDrawing(ignoringVisibility) or safeGestures(ignoringVisibility)
 
     /**
-     * Get the window insets.
+     * Gets the window insets.
      * @param ignoringVisibility whether ignoring the visibility, default false.
      * @param typeMask the insets type mask.
      * @return [InsetsWrapper]

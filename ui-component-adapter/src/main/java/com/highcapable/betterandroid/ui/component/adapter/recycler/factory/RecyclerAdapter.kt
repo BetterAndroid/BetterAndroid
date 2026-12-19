@@ -34,9 +34,9 @@ import com.highcapable.betterandroid.ui.component.adapter.generated.BetterAndroi
 import com.highcapable.betterandroid.ui.component.adapter.recycler.wrapper.RecyclerAdapterWrapper
 
 /**
- * Get the [RecyclerView.Adapter] wrapper from [RecyclerAdapterBuilder].
+ * Gets the [RecyclerView.Adapter] wrapper from [RecyclerAdapterBuilder].
  *
- * If the current adapter is not creating by [RecyclerAdapterBuilder], it will return null.
+ * Returns null if the current adapter was not created by [RecyclerAdapterBuilder].
  * @receiver [RecyclerView.Adapter]
  * @return [RecyclerAdapterWrapper] or null.
  */
@@ -46,7 +46,7 @@ val RecyclerView.Adapter<*>.wrapper get() = when (this) {
 }
 
 /**
- * Create the [ListUpdateCallback] of current adapter.
+ * Creates the [ListUpdateCallback] of current adapter.
  * @receiver [RecyclerView.Adapter]
  * @return [ListUpdateCallback]
  */
@@ -68,7 +68,7 @@ internal fun RecyclerView.Adapter<*>.createAdapterListUpdateCallback() = wrapper
 } ?: AdapterListUpdateCallback(this)
 
 /**
- * Notify that all items in the adapter have been inserted.
+ * Notifies that all items in the adapter have been inserted.
  *
  * Usage:
  *
@@ -94,7 +94,7 @@ fun RecyclerView.Adapter<*>.notifyAllItemsInserted(dataSet: Collection<*>? = nul
 }
 
 /**
- * Notify that all items in the adapter have been updated.
+ * Notifies that all items in the adapter have been updated.
  *
  * Usage:
  *
@@ -123,7 +123,7 @@ fun RecyclerView.Adapter<*>.notifyAllItemsChanged(dataSet: Collection<*>? = null
 }
 
 /**
- * Notify that the adapter has been updated by diff.
+ * Notifies that the adapter has been updated by diff.
  *
  * Usage:
  *
@@ -186,7 +186,7 @@ fun <T> RecyclerView.Adapter<*>.notifyByDiff(
 }
 
 /**
- * Notify that the adapter has been updated by [DiffUtil.Callback].
+ * Notifies that the adapter has been updated by [DiffUtil.Callback].
  *
  * Usage:
  *
@@ -214,7 +214,7 @@ fun RecyclerView.Adapter<*>.notifyByDiff(
 }
 
 /**
- * Create a [DiffUtil.Callback] for list diff calculation.
+ * Creates a [DiffUtil.Callback] for list diff calculation.
  *
  * Usage:
  *
@@ -256,7 +256,7 @@ fun <T> DiffUtilCallback(
 }
 
 /**
- * Create a [ListUpdateCallback] for dispatching diff updates.
+ * Creates a [ListUpdateCallback] for dispatching diff updates.
  *
  * Usage:
  *
@@ -288,7 +288,7 @@ fun ListUpdateCallback(
 }
 
 /**
- * Clear the [dataSet] and notify that all items in the adapter have been removed.
+ * Clears the [dataSet] and notifies that all items in the adapter have been removed.
  *
  * Usage:
  *
@@ -312,7 +312,7 @@ fun RecyclerView.Adapter<*>.clearAndNotify(dataSet: MutableCollection<*>) {
 }
 
 /**
- * Notify any registered observers that the data set has changed (ignore lint warning).
+ * Notifies any registered observers that the data set has changed (ignore lint warning).
  *
  * - Note: We do not recommend always using this function to notify that the data set has changed.
  * @see RecyclerView.Adapter.notifyDataSetChanged

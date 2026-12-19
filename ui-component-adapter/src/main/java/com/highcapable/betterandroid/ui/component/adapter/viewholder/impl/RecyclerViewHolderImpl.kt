@@ -29,7 +29,7 @@ import com.highcapable.betterandroid.ui.component.adapter.viewholder.delegate.ba
 import com.highcapable.betterandroid.ui.component.adapter.viewholder.impl.proxy.IViewHolderImpl
 
 /**
- * Implement the view holder for [RecyclerView].
+ * Implements the view holder for [RecyclerView].
  * @param delegateInstance the delegate instance.
  * @param viewType the view type.
  * @param rootView the item root view.
@@ -43,7 +43,7 @@ class RecyclerViewHolderImpl<VD : Any> private constructor(
     internal companion object {
 
         /**
-         * Create a new [RecyclerViewHolderImpl]<[VD]> from [delegate] and [context].
+         * Creates a new [RecyclerViewHolderImpl]<[VD]> from [delegate] and [context].
          * @param delegate the view holder delegate.
          * @param viewType the view type.
          * @param context the current context.

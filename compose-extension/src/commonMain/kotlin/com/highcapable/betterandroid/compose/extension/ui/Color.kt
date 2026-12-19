@@ -38,7 +38,7 @@ import kotlin.math.max
 import kotlin.math.min
 
 /**
- * Determine whether the current color is a light tone after conversion to sRGB.
+ * Determines whether the current color is a light tone after conversion to sRGB.
  *
  * - Note: [Color.Unspecified] returns false. Alpha is ignored.
  * @see Color.luminance
@@ -49,7 +49,7 @@ import kotlin.math.min
 val Color.isLight get() = isSpecified && convert(ColorSpaces.Srgb).luminance() > 0.5f
 
 /**
- * Convert [Color] to an uppercase sRGB hex string.
+ * Converts [Color] to an uppercase sRGB hex string.
  *
  * - Note: [Color.Unspecified] is represented as transparent black.
  * @see Color.toArgb
@@ -73,7 +73,7 @@ fun Color.toHexString(includeAlpha: Boolean = true): String {
 }
 
 /**
- * Return the contrast ratio between the current color and [background].
+ * Returns the contrast ratio between the current color and [background].
  * @see Color.compositeOver
  * @see Color.luminance
  * @receiver the foreground color.
@@ -95,7 +95,7 @@ fun Color.calculateContrast(background: Color): Float {
 }
 
 /**
- * Return the minimum alpha needed to reach [minContrastRatio] against [background].
+ * Returns the minimum alpha needed to reach [minContrastRatio] against [background].
  *
  * - Note: The returned alpha replaces the current alpha.
  * @see Color.calculateContrast
@@ -119,7 +119,7 @@ fun Color.minimumAlpha(background: Color, minContrastRatio: Float): Float {
 }
 
 /**
- * Extract HSL components from the current RGB color space.
+ * Extracts HSL components from the current RGB color space.
  *
  * - Note: Alpha is ignored.
  * @see Color.hsl
@@ -150,7 +150,7 @@ fun Color.toHsl(): FloatArray {
 }
 
 /**
- * Extract HSV components from the current RGB color space.
+ * Extracts HSV components from the current RGB color space.
  *
  * - Note: Alpha is ignored.
  * @see Color.hsv
@@ -179,7 +179,7 @@ fun Color.toHsv(): FloatArray {
 }
 
 /**
- * [Color] extension, if [Color] is not specified, return null.
+ * Returns this [Color] if specified, or null otherwise.
  * @receiver the current color.
  * @return [Color] or null.
  */
@@ -187,7 +187,7 @@ fun Color.toHsv(): FloatArray {
 fun Color.takeOrNull() = if (isSpecified) this else null
 
 /**
- * Blend between two ARGB colors using the given ratio.
+ * Blends between two ARGB colors using the given ratio.
  *
  * A blend ratio of 0.0f will result in [color1], 0.5f will give an even blend,
  * 1.0f will result in [color2].
@@ -227,7 +227,7 @@ private fun Color.requireNormalizedRgb() {
 // region Deprecated properties and functions for backward compatibility
 
 /**
- * Determine whether the current color is a bright tone.
+ * Determines whether the current color is a bright tone.
  *
  * - Use [isLight] instead.
  */
@@ -236,7 +236,7 @@ private fun Color.requireNormalizedRgb() {
 val Color.isBrightColor get() = isLight
 
 /**
- * Convert [Color] to hex string.
+ * Converts [Color] to hex string.
  *
  * - Use [toHexString] instead.
  */
@@ -245,7 +245,7 @@ val Color.isBrightColor get() = isLight
 fun Color.toHexColor() = toHexString()
 
 /**
- * Mix two colors.
+ * Mixes two colors.
  *
  * - Use [blendArgb] instead.
  */
@@ -254,7 +254,7 @@ fun Color.toHexColor() = toHexString()
 fun mixColorOf(color1: Color, color2: Color, ratio: Float = 0.5f) = blendArgb(color1, color2, ratio)
 
 /**
- * [Color] extension, if [Color] is not specified, return null.
+ * Returns this [Color] if specified, or null otherwise.
  *
  * - Use [takeOrNull] instead.
  */

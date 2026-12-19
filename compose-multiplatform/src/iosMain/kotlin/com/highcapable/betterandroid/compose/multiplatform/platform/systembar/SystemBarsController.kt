@@ -52,7 +52,7 @@ class SystemBarsController private constructor(private val controller: UIViewCon
     companion object {
 
         /**
-         * Create a new [SystemBarsController] from [AppComponentUIViewController].
+         * Creates a new [SystemBarsController] from [AppComponentUIViewController].
          *
          * Creating an [UIViewController] yourself is still in the experimental stage in Kotlin Native,
          * we recommend that you use [AppComponentUIViewController] directly for now.
@@ -70,11 +70,11 @@ class SystemBarsController private constructor(private val controller: UIViewCon
         }
     }
 
-    /** Indicates init only once times. */
+    /** Indicates whether the controller has been initialized. */
     private var isInitOnce = false
 
     /**
-     * Get the system bar views. (included status bars, home indicator)
+     * Gets the system bar views. (included status bars, home indicator)
      * @return [Array]<[SystemBarView]>
      */
     private val systemBarViews by lazy { arrayOf(SystemBarView(), SystemBarView()) }
@@ -108,7 +108,7 @@ class SystemBarsController private constructor(private val controller: UIViewCon
         }
 
         /**
-         * Create the constraints.
+         * Creates the constraints.
          * @param rootView the root view.
          * @param direction the direction.
          * @return [List]<[NSLayoutConstraint]>
@@ -124,7 +124,7 @@ class SystemBarsController private constructor(private val controller: UIViewCon
         )
 
         /**
-         * Update the height constraint.
+         * Updates the height constraint.
          * @param height the height to set.
          */
         fun updateHeight(height: CGFloat) {
@@ -132,7 +132,7 @@ class SystemBarsController private constructor(private val controller: UIViewCon
         }
 
         /**
-         * Set the background color.
+         * Sets the background color.
          * @param color the color to set.
          */
         fun setBackgroundColor(color: UIColor) = current.setBackgroundColor(color)
@@ -143,13 +143,13 @@ class SystemBarsController private constructor(private val controller: UIViewCon
      */
     private enum class Direction { TOP, BOTTOM }
 
-    /** Initialize the system bars defaults. */
+    /** Initializes the system bars defaults. */
     private fun initializeDefaults() {
         behavior = currentBehavior
         setStyle(SystemBarStyle.AutoTransparent)
     }
 
-    /** Refresh the behavior of system bars. */
+    /** Refreshes the behavior of system bars. */
     private fun refreshBehavior() {
         appController.screenEdgesDeferringSystemGestures = when (currentBehavior) {
             SystemBarBehavior.DEFAULT -> UIRectEdgeNone
@@ -159,7 +159,7 @@ class SystemBarsController private constructor(private val controller: UIViewCon
     }
 
     /**
-     * Update the system bar views height.
+     * Updates the system bar views height.
      * @param insets the insets padding.
      */
     private fun updateSystemBarViewsHeight(insets: UIEdgeInsetsWrapper?) {
@@ -169,7 +169,7 @@ class SystemBarsController private constructor(private val controller: UIViewCon
         systemBarViews[1].updateHeight(insets.bottom)
     }
 
-    /** Bind the system bar views to the current view controller. */
+    /** Binds the system bar views to the current view controller. */
     private fun bindSystemBarViews() {
         controller.view.addSubview(systemBarViews[0].current)
         controller.view.addSubview(systemBarViews[1].current)
@@ -179,13 +179,13 @@ class SystemBarsController private constructor(private val controller: UIViewCon
     }
 
     /**
-     * Get the current [SystemBarsController]'s status.
+     * Gets the current [SystemBarsController]'s status.
      * @return [Boolean]
      */
     val isDestroyed get() = !isInitOnce
 
     /**
-     * Initialize [SystemBarsController].
+     * Initializes [SystemBarsController].
      *
      * - The initialization operation will not be called repeatedly,
      *   repeated calls will only be performed once.
@@ -205,7 +205,7 @@ class SystemBarsController private constructor(private val controller: UIViewCon
     }
 
     /**
-     * Get or set the behavior of system bars.
+     * Gets or sets the behavior of system bars.
      *
      * The default behavior type is [SystemBarBehavior.SCREEN_EDGES_DEFERRING_SYSTEM_GESTURES].
      * @return [SystemBarBehavior]
@@ -218,7 +218,7 @@ class SystemBarsController private constructor(private val controller: UIViewCon
         }
 
     /**
-     * Show system bars.
+     * Shows system bars.
      * @param type the system bars type.
      */
     fun show(type: SystemBars) {
@@ -235,7 +235,7 @@ class SystemBarsController private constructor(private val controller: UIViewCon
     }
 
     /**
-     * Hide system bars.
+     * Hides system bars.
      * @param type the system bars type.
      */
     fun hide(type: SystemBars) {
@@ -252,7 +252,7 @@ class SystemBarsController private constructor(private val controller: UIViewCon
     }
 
     /**
-     * Get or set the style of status bars.
+     * Gets or sets the style of status bars.
      * @see SystemBarStyle
      * @see setStyle
      * @return [SystemBarStyle]
@@ -265,7 +265,7 @@ class SystemBarsController private constructor(private val controller: UIViewCon
         }
 
     /**
-     * Get or set the style of home indicator.
+     * Gets or sets the style of home indicator.
      * @see SystemBarStyle
      * @see setStyle
      * @return [SystemBarStyle]
@@ -278,7 +278,7 @@ class SystemBarsController private constructor(private val controller: UIViewCon
         }
 
     /**
-     * Set the style of system bars.
+     * Sets the style of system bars.
      *
      * You can also use the [statusBarStyle] and [homeIndicatorStyle].
      * @see SystemBarStyle
@@ -289,7 +289,7 @@ class SystemBarsController private constructor(private val controller: UIViewCon
     fun setStyle(style: SystemBarStyle) = setStyle(style, style)
 
     /**
-     * Set the style of system bars.
+     * Sets the style of system bars.
      *
      * You can also use the [statusBarStyle] and [homeIndicatorStyle].
      * @see SystemBarStyle
@@ -307,7 +307,7 @@ class SystemBarsController private constructor(private val controller: UIViewCon
     }
 
     /**
-     * Apply the system bars style.
+     * Applies the system bars style.
      * @param type the system bars type.
      * @param style the system bars style.
      */

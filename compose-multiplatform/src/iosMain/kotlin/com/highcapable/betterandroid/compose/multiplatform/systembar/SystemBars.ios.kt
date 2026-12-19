@@ -59,7 +59,7 @@ actual typealias NativeSystemBarsController = SystemBarsController
 actual class PlatformSystemBarsController internal actual constructor(internal actual val actual: NativeSystemBarsController?) {
 
     /**
-     * Get or set the behavior of system bars.
+     * Gets or sets the behavior of system bars.
      *
      * The default behavior type is [PlatformSystemBarBehavior.Immersive].
      * @return [PlatformSystemBarBehavior]
@@ -71,7 +71,7 @@ actual class PlatformSystemBarsController internal actual constructor(internal a
         }
 
     /**
-     * Show system bars.
+     * Shows system bars.
      * @param type the system bars type.
      */
     actual fun show(type: PlatformSystemBars) {
@@ -79,7 +79,7 @@ actual class PlatformSystemBarsController internal actual constructor(internal a
     }
 
     /**
-     * Hide system bars.
+     * Hides system bars.
      * @param type the system bars type.
      */
     actual fun hide(type: PlatformSystemBars) {
@@ -87,7 +87,7 @@ actual class PlatformSystemBarsController internal actual constructor(internal a
     }
 
     /**
-     * Get or set the style of status bars.
+     * Gets or sets the style of status bars.
      * @see PlatformSystemBarStyle
      * @see setStyle
      * @return [PlatformSystemBarStyle]
@@ -99,7 +99,7 @@ actual class PlatformSystemBarsController internal actual constructor(internal a
         }
 
     /**
-     * Get or set the style of navigation bars.
+     * Gets or sets the style of navigation bars.
      *
      * - Note: The [PlatformSystemBarStyle.darkContent] will no-op for iOS.
      * @see PlatformSystemBarStyle
@@ -114,7 +114,7 @@ actual class PlatformSystemBarsController internal actual constructor(internal a
 }
 
 /**
- * Creates and remember a [PlatformSystemBarsController].
+ * Creates and remembers a [PlatformSystemBarsController].
  *
  * Please visit the [compose-multiplatform](https://betterandroid.github.io/BetterAndroid/en/library/compose-multiplatform#system-bars-status-bars-navigation-bars-home-indicator-etc)
  * documentation for usage.
@@ -140,7 +140,7 @@ actual fun rememberSystemBarsController(): PlatformSystemBarsController {
 }
 
 /**
- * Resolve the [NativeSystemBarsController].
+ * Resolves the [NativeSystemBarsController].
  *
  * If the [NativeSystemBarsController] is destroyed or null, this will return null.
  * @receiver [PlatformSystemBarsController]
@@ -149,7 +149,7 @@ actual fun rememberSystemBarsController(): PlatformSystemBarsController {
 actual val PlatformSystemBarsController.nativeController get() = if (actual?.isDestroyed == false) actual else null
 
 /**
- * Resolve the [SystemBarsController] from [UIViewController].
+ * Resolves the [SystemBarsController] from [UIViewController].
  * @receiver the current UI view controller.
  * @return [SystemBarsController] or null.
  */
@@ -162,7 +162,7 @@ private fun UIViewController.resolveSystemBarsController() = resolveAppComponent
 }
 
 /**
- * Resolve the [AppComponentUIViewController].
+ * Resolves the [AppComponentUIViewController].
  * @receiver the current UI view controller.
  * @return [AppComponentUIViewController] or null.
  */
@@ -172,7 +172,7 @@ private fun UIViewController.resolveAppComponentUIViewController() =
         ?: this.childViewControllers.firstOrNull() as? AppComponentUIViewController?
 
 /**
- * Convert [PlatformSystemBars] to [SystemBars].
+ * Converts [PlatformSystemBars] to [SystemBars].
  * @receiver [PlatformSystemBars]
  * @return [SystemBars]
  */
@@ -183,7 +183,7 @@ private fun PlatformSystemBars.toPlatformActual() = when (this) {
 }
 
 /**
- * Convert [PlatformSystemBars] to [SystemBarBehavior].
+ * Converts [PlatformSystemBars] to [SystemBarBehavior].
  * @receiver [PlatformSystemBarBehavior]
  * @return [SystemBarBehavior]
  */
@@ -193,7 +193,7 @@ private fun PlatformSystemBarBehavior.toPlatformActual() = when (this) {
 }
 
 /**
- * Convert [SystemBarBehavior] to [PlatformSystemBarBehavior].
+ * Converts [SystemBarBehavior] to [PlatformSystemBarBehavior].
  * @receiver [SystemBarBehavior]
  * @return [PlatformSystemBarBehavior]
  */
@@ -203,14 +203,14 @@ private fun SystemBarBehavior.toPlatformExpect() = when (this) {
 }
 
 /**
- * Convert [PlatformSystemBarStyle] to [SystemBarStyle].
+ * Converts [PlatformSystemBarStyle] to [SystemBarStyle].
  * @receiver [PlatformSystemBarStyle]
  * @return [SystemBarStyle]
  */
 private fun PlatformSystemBarStyle.toPlatformActual() = SystemBarStyle(color.toUIColor(), darkContent)
 
 /**
- * Convert [SystemBarStyle] to [PlatformSystemBarStyle].
+ * Converts [SystemBarStyle] to [PlatformSystemBarStyle].
  * @receiver [SystemBarStyle]
  * @return [PlatformSystemBarStyle]
  */

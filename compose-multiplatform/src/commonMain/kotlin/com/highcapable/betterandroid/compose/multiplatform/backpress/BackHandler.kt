@@ -28,7 +28,7 @@ import androidx.compose.runtime.Composable
 /**
  * An effect for handling presses of the system back button.
  *
- * Only support Android platform.
+ * Supports Android only.
  *
  * There is a system global back press event in Android,
  * by listening to this event, we can know that the user has performed a back operation,

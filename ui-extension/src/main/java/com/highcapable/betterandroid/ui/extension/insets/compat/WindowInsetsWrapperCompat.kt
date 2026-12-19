@@ -87,7 +87,7 @@ internal class WindowInsetsWrapperCompat internal constructor(private val window
     }
 
     /**
-     * Get the status bar visibility.
+     * Gets the status bar visibility.
      * @return [Boolean]
      */
     @Suppress("DEPRECATION")
@@ -101,7 +101,7 @@ internal class WindowInsetsWrapperCompat internal constructor(private val window
         }
 
     /**
-     * Get the navigation bar visibility.
+     * Gets the navigation bar visibility.
      * @return [Boolean]
      */
     @Suppress("DEPRECATION")
@@ -115,7 +115,7 @@ internal class WindowInsetsWrapperCompat internal constructor(private val window
         }
 
     /**
-     * Create a compatible [InsetsWrapper] to adapt to the
+     * Creates a compatible [InsetsWrapper] to adapt to the
      * notch size (cutout size) given by custom ROMs and manufacturer in legacy systems.
      *
      * - Higher than Android 9 calling this function the safeInsetTop will be set to 0

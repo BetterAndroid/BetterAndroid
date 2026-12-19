@@ -29,7 +29,7 @@ package com.highcapable.betterandroid.ui.component.notification.proxy
 internal interface INotificationBuilder {
 
     /**
-     * Create the wrapper.
+     * Creates the wrapper.
      * @return [INotificationWrapper] the notification wrapper.
      */
     fun build(): INotificationWrapper

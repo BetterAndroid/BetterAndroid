@@ -44,7 +44,7 @@ import com.highcapable.kavaref.resolver.MethodResolver
 import java.util.concurrent.ConcurrentHashMap
 
 /**
- * Create a [ViewBinding] instance.
+ * Creates a [ViewBinding] instance.
  *
  * Usage:
  *
@@ -73,7 +73,7 @@ import java.util.concurrent.ConcurrentHashMap
 inline fun <reified VB : ViewBinding> ViewBinding() = ViewBinding(classOf<VB>())
 
 /**
- * Create a [ViewBinding] instance.
+ * Creates a [ViewBinding] instance.
  * @see ViewBinding
  * @see Context.viewBinding
  * @param bindingClass the [ViewBinding] class.
@@ -82,7 +82,7 @@ inline fun <reified VB : ViewBinding> ViewBinding() = ViewBinding(classOf<VB>())
 fun <VB : ViewBinding> ViewBinding(bindingClass: Class<VB>) = ViewBindingBuilder(bindingClass)
 
 /**
- * Create a delegate for [ViewBinding].
+ * Creates a delegate for [ViewBinding].
  *
  * Usage:
  *
@@ -117,7 +117,7 @@ inline fun <reified VB : ViewBinding> Context.viewBinding(parent: ViewGroup? = n
     viewBinding(classOf<VB>(), parent, attachToParent)
 
 /**
- * Create a delegate for [ViewBinding].
+ * Creates a delegate for [ViewBinding].
  * @see Context.viewBinding
  * @see Fragment.viewBinding
  * @param bindingClass the [ViewBinding] class.
@@ -129,7 +129,7 @@ fun <VB : ViewBinding> Context.viewBinding(bindingClass: Class<VB>, parent: View
     ViewBindingDelegate(bindingClass, { layoutInflater }, parent, attachToParent)
 
 /**
- * Create a delegate for [ViewBinding].
+ * Creates a delegate for [ViewBinding].
  *
  * Usage:
  *
@@ -165,7 +165,7 @@ inline fun <reified VB : ViewBinding> Fragment.viewBinding(parent: ViewGroup? = 
     viewBinding(classOf<VB>(), parent, attachToParent)
 
 /**
- * Create a delegate for [ViewBinding].
+ * Creates a delegate for [ViewBinding].
  * @see Fragment.viewBinding
  * @see Context.viewBinding
  * @param bindingClass the [ViewBinding] class.
@@ -193,7 +193,7 @@ class ViewBindingBuilder<VB : ViewBinding> internal constructor(private val bind
         private val genericBindingClasses = ConcurrentHashMap<Pair<Class<*>, Boolean>, Class<*>>()
 
         /**
-         * Resolve the inflate method with three arguments and cache it.
+         * Resolves the inflate method with three arguments and caches it.
          * @return [MethodResolver] or null.
          */
         private fun Class<*>.resolveThreeArgsMethod(): MethodResolver<*>? {
@@ -206,7 +206,7 @@ class ViewBindingBuilder<VB : ViewBinding> internal constructor(private val bind
         }
 
         /**
-         * Resolve the inflate method with two arguments and cache it.
+         * Resolves the inflate method with two arguments and caches it.
          * @return [MethodResolver] or null.
          */
         private fun Class<*>.resolveTwoArgsMethod(): MethodResolver<*>? {
@@ -219,7 +219,7 @@ class ViewBindingBuilder<VB : ViewBinding> internal constructor(private val bind
         }
 
         /**
-         * Resolve the bind method and cache it.
+         * Resolves the bind method and caches it.
          * @return [MethodResolver] or null.
          */
         private fun Class<*>.resolveBindMethod(): MethodResolver<*>? {
@@ -232,7 +232,7 @@ class ViewBindingBuilder<VB : ViewBinding> internal constructor(private val bind
         }
 
         /**
-         * Create a [ViewBindingBuilder] from [instance]'s generic class.
+         * Creates a [ViewBindingBuilder] from [instance]'s generic class.
          *
          * Usage:
          *
@@ -282,7 +282,7 @@ class ViewBindingBuilder<VB : ViewBinding> internal constructor(private val bind
             fromGeneric<VB>(instance.javaClass, onlySuperClass)
 
         /**
-         * Create a [ViewBindingBuilder] from [clazz]'s generic class.
+         * Creates a [ViewBindingBuilder] from [clazz]'s generic class.
          * @see fromGeneric
          * @param clazz the generic class's owner.
          * @param onlySuperClass whether to find the generic class only in the super class, default false.
@@ -308,7 +308,7 @@ class ViewBindingBuilder<VB : ViewBinding> internal constructor(private val bind
         }
 
         /**
-         * Find the super generic class.
+         * Finds the super generic class.
          * @return [Class] or null.
          */
         private fun Class<*>.findSuperGenericClass(): Class<*>? =
@@ -317,7 +317,7 @@ class ViewBindingBuilder<VB : ViewBinding> internal constructor(private val bind
     }
 
     /**
-     * Bind [ViewBinding] to an existing [View].
+     * Binds [ViewBinding] to an existing [View].
      * @param view the view.
      * @return [VB]
      * @throws IllegalStateException if the binding failed.
@@ -333,7 +333,7 @@ class ViewBindingBuilder<VB : ViewBinding> internal constructor(private val bind
     }
 
     /**
-     * Inflate the [ViewBinding].
+     * Inflates the [ViewBinding].
      * @param layoutInflater the layout inflater.
      * @param parent the parent view, default is null.
      * @param attachToParent whether to attach the parent view, default false, if the layout root node is `<merge>` or `<include>`,
@@ -383,19 +383,19 @@ open class ViewBindingDelegate<VB : ViewBinding> internal constructor(
     private var binding: VB? = null
 
     /**
-     * Bind the [ViewBinding] instance and cache it.
+     * Binds the [ViewBinding] instance and caches it.
      * @return [VB]
      */
     protected open fun bind() = createBinding()
 
     /**
-     * Create a [ViewBinding] instance.
+     * Creates a [ViewBinding] instance.
      * @return [VB]
      */
     protected fun createBinding() = ViewBindingBuilder(bindingClass).inflate(layoutInflater(), parent, attachToParent).also { binding = it }
 
     /**
-     * Clear the cached [ViewBinding] instance.
+     * Clears the cached [ViewBinding] instance.
      */
     protected fun clearBinding() {
         binding = null
@@ -431,7 +431,7 @@ private class FragmentViewBindingDelegate<VB : ViewBinding>(
         return createBinding().also { fragment.bindToViewLifecycle() }
     }
 
-    /** Check whether the Fragment view binding can be created. */
+    /** Checks whether the Fragment view binding can be created. */
     private fun Fragment.ensureCanBind() {
         if (isFragmentViewDestroyed && viewLifecycleOwnerLiveData.value == null) error(
             "Cannot access ViewBinding $bindingClass because Fragment $this has no active view. " +
@@ -439,7 +439,7 @@ private class FragmentViewBindingDelegate<VB : ViewBinding>(
         )
     }
 
-    /** Clear the cached binding when Fragment's view lifecycle is destroyed. */
+    /** Clears the cached binding when Fragment's view lifecycle is destroyed. */
     private fun Fragment.bindToViewLifecycle() {
         if (isViewLifecycleObserverInstalled) return
 

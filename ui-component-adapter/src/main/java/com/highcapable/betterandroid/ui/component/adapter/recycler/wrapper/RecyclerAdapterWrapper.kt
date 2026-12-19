@@ -39,23 +39,23 @@ class RecyclerAdapterWrapper internal constructor(
 ) {
 
     /**
-     * Convert the current position of the item view excluding the header view
-     * param position the current position.
+     * Converts the current position of the item view excluding the header view.
+     * @param position the current position.
      * @return [Int]
      */
     @JvmSynthetic
     internal fun excludingPosition(position: Int) = builder.excludingPosition(position)
 
     /**
-     * Convert the current position of the item view including the header view
-     * param position the current position.
+     * Converts the current position of the item view including the header view.
+     * @param position the current position.
      * @return [Int]
      */
     @JvmSynthetic
     internal fun includingPosition(position: Int) = builder.includingPosition(position)
 
     /**
-     * Get the [RecyclerAdapterBuilder] differ.
+     * Gets the [RecyclerAdapterBuilder] differ.
      * @see RecyclerAdapterBuilder.Instance.differ
      * @return [RecyclerAsyncDiffer] or null.
      */
@@ -82,14 +82,14 @@ class RecyclerAdapterWrapper internal constructor(
     fun notifyDataSetChanged() = instance.notifyDataSetChanged()
 
     /**
-     * Submit the current list.
+     * Submits the current list.
      * @see RecyclerAdapterBuilder.Instance.submitList
      */
     @JvmOverloads
     fun submitList(list: List<*>?, commitCallback: Runnable? = null) = instance.submitListUnchecked(list, commitCallback)
 
     /**
-     * Notify the header view changed whether it exists, if not will ignore.
+     * Notifies observers of a change to the header view if it exists.
      * @see RecyclerView.Adapter.notifyItemChanged
      */
     fun notifyHeaderItemChanged() {
@@ -97,7 +97,7 @@ class RecyclerAdapterWrapper internal constructor(
     }
 
     /**
-     * Notify the footer view changed whether it exists, if not will ignore.
+     * Notifies observers of a change to the footer view if it exists.
      * @see RecyclerView.Adapter.notifyItemChanged
      */
     fun notifyFooterItemChanged() {

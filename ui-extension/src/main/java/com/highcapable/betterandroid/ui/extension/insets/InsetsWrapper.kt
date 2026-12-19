@@ -52,7 +52,7 @@ class InsetsWrapper private constructor(
         val NONE = InsetsWrapper(0, 0, 0, 0, false)
 
         /**
-         * Create a [InsetsWrapper].
+         * Creates an [InsetsWrapper].
          * @param left the left insets (px).
          * @param top the top insets (px).
          * @param right the right insets (px).
@@ -71,7 +71,7 @@ class InsetsWrapper private constructor(
         ) = InsetsWrapper(left, top, right, bottom, isVisible)
 
         /**
-         * Create a [InsetsWrapper] from [Insets].
+         * Creates an [InsetsWrapper] from [Insets].
          * @see Insets.toWrapper
          * @param insets the insets.
          * @param isVisible the visibility state, default true.
@@ -83,7 +83,7 @@ class InsetsWrapper private constructor(
     }
 
     /**
-     * Convert to [Insets].
+     * Converts to [Insets].
      * @return [Insets]
      */
     fun toInsets() = Insets.of(left, top, right, bottom)
@@ -113,7 +113,7 @@ class InsetsWrapper private constructor(
     }
 
     /**
-     * Add two Insets.
+     * Adds two Insets.
      * @see Insets.add
      * @param other the other Insets.
      * @return [InsetsWrapper]
@@ -125,7 +125,7 @@ class InsetsWrapper private constructor(
     }
 
     /**
-     * Subtract two Insets.
+     * Subtracts two Insets.
      * @see Insets.subtract
      * @param other the other Insets.
      * @return [InsetsWrapper]
@@ -137,7 +137,7 @@ class InsetsWrapper private constructor(
     }
 
     /**
-     * Compare two Insets.
+     * Compares two Insets.
      * @param other the other Insets.
      * @return [Int]
      */

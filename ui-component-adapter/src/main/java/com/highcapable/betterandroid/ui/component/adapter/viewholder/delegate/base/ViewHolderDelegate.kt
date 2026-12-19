@@ -34,7 +34,7 @@ import com.highcapable.betterandroid.ui.component.adapter.viewholder.proxy.IBase
 abstract class ViewHolderDelegate<VD : Any> {
 
     /**
-     * Create a new instance from delegate.
+     * Creates a new instance from delegate.
      *
      * - Note: Never bind [parent] to your [View], you can only use its [ViewGroup.LayoutParams].
      * @param context the current context.
@@ -44,7 +44,7 @@ abstract class ViewHolderDelegate<VD : Any> {
     abstract fun create(context: Context, parent: ViewGroup?): VD
 
     /**
-     * Get the view from the instance.
+     * Gets the view from the instance.
      * @param instance the instance of [VD].
      * @return [View]
      */

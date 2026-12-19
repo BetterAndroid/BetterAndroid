@@ -68,7 +68,7 @@ class GridVerticalItemDecoration : BaseRecyclerItemDecoration {
     )
 
     /**
-     * Initialized as custom entry spacing adaptation.
+     * Initializes the decoration with custom item spacing.
      * @param spanCount the column count, default is 3.
      * @param firstLeft the first left spacing (px).
      * @param left the left spacing (px).
@@ -94,7 +94,7 @@ class GridVerticalItemDecoration : BaseRecyclerItemDecoration {
     }
 
     /**
-     * Initialized as fixed column spacing and row spacing.
+     * Initializes the decoration with fixed column and row spacing.
      * @param spanCount the column count, default is 3.
      * @param columnSpacing the column spacing (px).
      * @param rowSpacing the row spacing (px).
@@ -104,7 +104,7 @@ class GridVerticalItemDecoration : BaseRecyclerItemDecoration {
     }
 
     /**
-     * Update the current item spacing.
+     * Updates the current item spacing.
      * @param spanCount the column count.
      * @param firstLeft the first left spacing (px).
      * @param left the left spacing (px).
@@ -131,7 +131,7 @@ class GridVerticalItemDecoration : BaseRecyclerItemDecoration {
     }
 
     /**
-     * Update the current item spacing.
+     * Updates the current item spacing.
      * @param spanCount the column count.
      * @param columnSpacing the column spacing (px).
      * @param rowSpacing the row spacing (px).

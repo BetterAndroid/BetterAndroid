@@ -59,7 +59,7 @@ class NotificationBuilder private constructor(
     companion object {
 
         /**
-         * Create a new [NotificationBuilder] from [context] and [channel].
+         * Creates a new [NotificationBuilder] from [context] and [channel].
          * @see Context.createNotification
          * @param context the current context.
          * @param channel the current notification channel wrapper.
@@ -624,7 +624,7 @@ class NotificationBuilder private constructor(
     fun addAction(action: NotificationCompat.Action) = apply { actions += action }
 
     /**
-     * Create and add a notification action.
+     * Creates and adds a notification action.
      * @see NotificationCompat.Builder.addAction
      * @see NotificationAction
      * @param icon the drawable resource ID that represents the action.
@@ -642,7 +642,7 @@ class NotificationBuilder private constructor(
     ) = apply { actions += NotificationAction(icon, title, intent, builder) }
 
     /**
-     * Create and add a notification action.
+     * Creates and adds a notification action.
      * @see NotificationCompat.Builder.addAction
      * @see NotificationAction
      * @param icon the icon that represents the action.
@@ -660,7 +660,7 @@ class NotificationBuilder private constructor(
     ) = apply { actions += NotificationAction(icon, title, intent, builder) }
 
     /**
-     * Create and add a notification action from an existing action.
+     * Creates and adds a notification action from an existing action.
      * @see NotificationCompat.Builder.addAction
      * @see NotificationAction
      * @param action the existing action.
@@ -688,7 +688,7 @@ class NotificationBuilder private constructor(
     fun addInvisibleAction(action: NotificationCompat.Action) = apply { invisibleActions += action }
 
     /**
-     * Create and add an invisible notification action.
+     * Creates and adds an invisible notification action.
      * @see NotificationCompat.Builder.addInvisibleAction
      * @see NotificationAction
      * @param icon the drawable resource ID that represents the action.
@@ -706,7 +706,7 @@ class NotificationBuilder private constructor(
     ) = apply { invisibleActions += NotificationAction(icon, title, intent, builder) }
 
     /**
-     * Create and add an invisible notification action.
+     * Creates and adds an invisible notification action.
      * @see NotificationCompat.Builder.addInvisibleAction
      * @see NotificationAction
      * @param icon the icon that represents the action.
@@ -724,7 +724,7 @@ class NotificationBuilder private constructor(
     ) = apply { invisibleActions += NotificationAction(icon, title, intent, builder) }
 
     /**
-     * Create and add an invisible notification action from an existing action.
+     * Creates and adds an invisible notification action from an existing action.
      * @see NotificationCompat.Builder.addInvisibleAction
      * @see NotificationAction
      * @param action the existing action.

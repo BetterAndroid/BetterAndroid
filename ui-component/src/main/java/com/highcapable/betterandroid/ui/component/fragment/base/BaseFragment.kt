@@ -33,7 +33,7 @@ import com.highcapable.betterandroid.ui.component.proxy.ISystemBarsController
 abstract class BaseFragment internal constructor() : Fragment(), ISystemBarsController {
 
     /**
-     * Get the current [ISystemBarsController] if the host activity provides it.
+     * Gets the current [ISystemBarsController] if the host activity provides it.
      * @return [ISystemBarsController] or null.
      */
     val systemBarsOrNull get() = (activity as? ISystemBarsController?)?.systemBars
@@ -42,7 +42,7 @@ abstract class BaseFragment internal constructor() : Fragment(), ISystemBarsCont
         ?: error("This Fragment attached Activity is not implements from ISystemBarsController.")
 
     /**
-     * Get the current activity through [getActivity] and cast to [T].
+     * Gets the current activity through [getActivity] and casts it to [T].
      * @return [T] or null.
      */
     @JvmName("getActivityTyped")

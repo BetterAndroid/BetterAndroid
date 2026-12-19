@@ -30,7 +30,7 @@ enum class SystemBarBehavior {
 
     /**
      * The system bars can be revealed temporarily with system gestures
-     * when the status bars hide, but disappears after a period of time.
+     * when the status bars hide, but disappear after a period of time.
      */
     SCREEN_EDGES_DEFERRING_SYSTEM_GESTURES
 }

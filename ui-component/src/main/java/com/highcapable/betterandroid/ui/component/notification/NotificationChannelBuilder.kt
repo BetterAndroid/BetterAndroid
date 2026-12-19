@@ -53,7 +53,7 @@ class NotificationChannelBuilder private constructor(
     companion object {
 
         /**
-         * Create a new [NotificationChannelBuilder] from [channelId].
+         * Creates a new [NotificationChannelBuilder] from [channelId].
          * @see Context.createNotification
          * @param channelId the channel ID.
          * @param group the channel group, default is null.

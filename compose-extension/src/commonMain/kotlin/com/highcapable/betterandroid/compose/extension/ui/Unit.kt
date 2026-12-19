@@ -36,7 +36,7 @@ import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.isSpecified
 
 /**
- * [Dp] extension, if [Dp] is not specified, return null.
+ * Returns this [Dp] if specified, or null otherwise.
  * @receiver [Dp]
  * @return [Dp] or null.
  */
@@ -44,7 +44,7 @@ import androidx.compose.ui.unit.isSpecified
 fun Dp.takeOrNull() = if (isSpecified) this else null
 
 /**
- * [DpSize] extension, if [DpSize] is not specified, return null.
+ * Returns this [DpSize] if specified, or null otherwise.
  * @receiver [DpSize]
  * @return [DpSize] or null.
  */
@@ -52,7 +52,7 @@ fun Dp.takeOrNull() = if (isSpecified) this else null
 fun DpSize.takeOrNull() = if (isSpecified) this else null
 
 /**
- * [TextUnit] extension, if [TextUnit] is not specified, return null.
+ * Returns this [TextUnit] if specified, or null otherwise.
  * @receiver [TextUnit]
  * @return [TextUnit] or null.
  */
@@ -60,7 +60,7 @@ fun DpSize.takeOrNull() = if (isSpecified) this else null
 fun TextUnit.takeOrNull() = if (isSpecified) this else null
 
 /**
- * [Size] extension, if [Size] is not specified, return null.
+ * Returns this [Size] if specified, or null otherwise.
  * @receiver [Size]
  * @return [Size] or null.
  */
@@ -68,7 +68,7 @@ fun TextUnit.takeOrNull() = if (isSpecified) this else null
 fun Size.takeOrNull() = if (isSpecified) this else null
 
 /**
- * [Offset] extension, if [Offset] is not specified, return null.
+ * Returns this [Offset] if specified, or null otherwise.
  * @receiver [Offset]
  * @return [Offset] or null.
  */
@@ -76,7 +76,7 @@ fun Size.takeOrNull() = if (isSpecified) this else null
 fun Offset.takeOrNull() = if (isSpecified) this else null
 
 /**
- * [DpOffset] extension, if [DpOffset] is not specified, return null.
+ * Returns this [DpOffset] if specified, or null otherwise.
  * @receiver [DpOffset]
  * @return [DpOffset] or null.
  */
@@ -84,7 +84,7 @@ fun Offset.takeOrNull() = if (isSpecified) this else null
 fun DpOffset.takeOrNull() = if (isSpecified) this else null
 
 /**
- * [ScaleFactor] extension, if [ScaleFactor] is not specified, return null.
+ * Returns this [ScaleFactor] if specified, or null otherwise.
  * @receiver [ScaleFactor]
  * @return [ScaleFactor] or null.
  */
@@ -94,7 +94,7 @@ fun ScaleFactor.takeOrNull() = if (isSpecified) this else null
 // region Deprecated functions for backward compatibility
 
 /**
- * [Dp] extension, if [Dp] is not specified, return null.
+ * Returns this [Dp] if specified, or null otherwise.
  *
  * - Use [takeOrNull] instead.
  */
@@ -103,7 +103,7 @@ fun ScaleFactor.takeOrNull() = if (isSpecified) this else null
 fun Dp.orNull() = takeOrNull()
 
 /**
- * [DpSize] extension, if [DpSize] is not specified, return null.
+ * Returns this [DpSize] if specified, or null otherwise.
  *
  * - Use [takeOrNull] instead.
  */
@@ -112,7 +112,7 @@ fun Dp.orNull() = takeOrNull()
 fun DpSize.orNull() = takeOrNull()
 
 /**
- * [TextUnit] extension, if [TextUnit] is not specified, return null.
+ * Returns this [TextUnit] if specified, or null otherwise.
  *
  * - Use [takeOrNull] instead.
  */
@@ -121,7 +121,7 @@ fun DpSize.orNull() = takeOrNull()
 fun TextUnit.orNull() = takeOrNull()
 
 /**
- * [Size] extension, if [Size] is not specified, return null.
+ * Returns this [Size] if specified, or null otherwise.
  *
  * - Use [takeOrNull] instead.
  */
@@ -130,7 +130,7 @@ fun TextUnit.orNull() = takeOrNull()
 fun Size.orNull() = takeOrNull()
 
 /**
- * [Offset] extension, if [Offset] is not specified, return null.
+ * Returns this [Offset] if specified, or null otherwise.
  *
  * - Use [takeOrNull] instead.
  */
@@ -139,7 +139,7 @@ fun Size.orNull() = takeOrNull()
 fun Offset.orNull() = takeOrNull()
 
 /**
- * [DpOffset] extension, if [DpOffset] is not specified, return null.
+ * Returns this [DpOffset] if specified, or null otherwise.
  *
  * - Use [takeOrNull] instead.
  */
@@ -148,7 +148,7 @@ fun Offset.orNull() = takeOrNull()
 fun DpOffset.orNull() = takeOrNull()
 
 /**
- * [ScaleFactor] extension, if [ScaleFactor] is not specified, return null.
+ * Returns this [ScaleFactor] if specified, or null otherwise.
  *
  * - Use [takeOrNull] instead.
  */

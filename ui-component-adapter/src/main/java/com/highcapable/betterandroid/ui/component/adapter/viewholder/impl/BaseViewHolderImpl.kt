@@ -28,7 +28,7 @@ import com.highcapable.betterandroid.ui.component.adapter.viewholder.delegate.ba
 import com.highcapable.betterandroid.ui.component.adapter.viewholder.impl.proxy.IViewHolderImpl
 
 /**
- * Implement the view holder for base adapter view.
+ * Implements the view holder for base adapter view.
  * @param delegateInstance the delegate instance.
  * @param rootView the item root view.
  */
@@ -40,7 +40,7 @@ class BaseViewHolderImpl<VD : Any> private constructor(
     internal companion object {
 
         /**
-         * Create a new [BaseViewHolderImpl]<[VD]> from [delegate] and [context].
+         * Creates a new [BaseViewHolderImpl]<[VD]> from [delegate] and [context].
          * @param delegate the view holder delegate.
          * @param context the current context.
          * @param parent the parent view group.

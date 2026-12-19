@@ -61,7 +61,7 @@ import androidx.fragment.app.Fragment
 interface DisplayDensity {
 
     /**
-     * Convert dp to px.
+     * Converts dp to px.
      * @see toPx
      * @receiver the original dimension.
      * @return [N]
@@ -69,7 +69,7 @@ interface DisplayDensity {
     val <N : Number> N.dp: N get() = toPx()
 
     /**
-     * Convert px to dp.
+     * Converts px to dp.
      * @see toDp
      * @receiver the original dimension.
      * @return [N]
@@ -77,7 +77,7 @@ interface DisplayDensity {
     val <N : Number> N.px: N get() = toDp()
 
     /**
-     * Convert dp to px.
+     * Converts dp to px.
      *
      * Looks like: 10dp → 36px (Please refer to the target device).
      * @see dp
@@ -87,7 +87,7 @@ interface DisplayDensity {
     fun <N : Number> N.toPx() = resolvePx(dimension = this)
 
     /**
-     * Convert px to dp.
+     * Converts px to dp.
      *
      * Looks like: 36px → 10dp (Please refer to the target device).
      * @see px
@@ -98,7 +98,7 @@ interface DisplayDensity {
 }
 
 /**
- * Resolve the px dimension from [DisplayDensity].
+ * Resolves the px dimension from [DisplayDensity].
  * @receiver [DisplayDensity]
  * @param dimension the original dimension.
  * @return [N]
@@ -115,7 +115,7 @@ private fun <N : Number> DisplayDensity.resolvePx(dimension: N) = when (this) {
 }
 
 /**
- * Resolve the dp dimension from [DisplayDensity].
+ * Resolves the dp dimension from [DisplayDensity].
  * @receiver [DisplayDensity]
  * @param dimension the original dimension.
  * @return [N]
@@ -132,7 +132,7 @@ private fun <N : Number> DisplayDensity.resolveDp(dimension: N) = when (this) {
 }
 
 /**
- * Convert dp to px.
+ * Converts dp to px.
  *
  * Looks like: 10dp → 36px (Please refer to the target device).
  * @receiver the original dimension.
@@ -143,7 +143,7 @@ private fun <N : Number> DisplayDensity.resolveDp(dimension: N) = when (this) {
 fun <N : Number> N.toPx(context: Context) = toPx(context.resources)
 
 /**
- * Convert dp to px.
+ * Converts dp to px.
  *
  * Looks like: 10dp → 36px (Please refer to the target device).
  * @receiver the original dimension.
@@ -154,7 +154,7 @@ fun <N : Number> N.toPx(context: Context) = toPx(context.resources)
 fun <N : Number> N.toPx(resources: Resources) = convertToPx(resources)
 
 /**
- * Convert px to dp.
+ * Converts px to dp.
  *
  * Looks like: 36px → 10dp (Please refer to the target device).
  * @receiver the original dimension.
@@ -165,7 +165,7 @@ fun <N : Number> N.toPx(resources: Resources) = convertToPx(resources)
 fun <N : Number> N.toDp(context: Context) = toDp(context.resources)
 
 /**
- * Convert px to dp.
+ * Converts px to dp.
  *
  * Looks like: 36px → 10dp (Please refer to the target device).
  * @receiver the original dimension.
@@ -176,14 +176,14 @@ fun <N : Number> N.toDp(context: Context) = toDp(context.resources)
 fun <N : Number> N.toDp(resources: Resources) = convertToDp(resources)
 
 /**
- * Convert dp to px (base function).
+ * Converts dp to px (base function).
  * @receiver the original dimension.
  * @param resources the current resources.
  * @return [N]
  */
 private fun <N : Number> N.convertToPx(resources: Resources): N {
     /**
-     * Convert to corresponding type.
+     * Converts to corresponding type.
      * @receiver the original value.
      * @return [Float]
      * @throws IllegalStateException if the number type is not supported.
@@ -200,14 +200,14 @@ private fun <N : Number> N.convertToPx(resources: Resources): N {
 }
 
 /**
- * Convert px to dp (base function).
+ * Converts px to dp (base function).
  * @receiver the original dimension.
  * @param resources the current resources.
  * @return [N]
  */
 private fun <N : Number> N.convertToDp(resources: Resources): N {
     /**
-     * Convert to corresponding type.
+     * Converts to corresponding type.
      * @receiver the original value.
      * @return [Float]
      * @throws IllegalStateException if the number type is not supported.

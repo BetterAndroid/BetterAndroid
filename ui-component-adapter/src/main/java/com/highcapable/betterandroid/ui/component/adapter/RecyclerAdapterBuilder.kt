@@ -64,7 +64,7 @@ class RecyclerAdapterBuilder<E> private constructor(private val adapterContext: 
         private const val ITEM_NO_ID = -1L
 
         /**
-         * Create a new [RecyclerAdapterBuilder]<[E]> from [context].
+         * Creates a new [RecyclerAdapterBuilder]<[E]> from [context].
          * @see RecyclerView.bindAdapter
          * @see ViewPager2.bindAdapter
          * @param context the current context.
@@ -107,7 +107,7 @@ class RecyclerAdapterBuilder<E> private constructor(private val adapterContext: 
     internal val hasFooterView get() = boundViewHolderCallbacks.any { it.viewType == FOOTER_VIEW_TYPE }
 
     /**
-     * Get the current position of the item view excluding the header view.
+     * Gets the current position of the item view excluding the header view.
      * @param position the current position.
      * @return [Int]
      */
@@ -115,7 +115,7 @@ class RecyclerAdapterBuilder<E> private constructor(private val adapterContext: 
     internal fun excludingPosition(position: Int) = if (hasHeaderView) position - 1 else position
 
     /**
-     * Get the current position of the item view including the header view.
+     * Gets the current position of the item view including the header view.
      * @param position the current position.
      * @return [Int]
      */
@@ -123,13 +123,13 @@ class RecyclerAdapterBuilder<E> private constructor(private val adapterContext: 
     internal fun includingPosition(position: Int) = if (hasHeaderView) position + 1 else position
 
     /**
-     * Get the entity [E].
-     * @return [E] or null.
+     * Returns the current data set.
+     * @return [List]<[E]>
      */
     private fun currentDataSet() = listDataCallback?.invoke() ?: emptyDataSet
 
     /**
-     * Get the entity [E].
+     * Gets the entity [E].
      * @param dataSet the current data set snapshot.
      * @param position the current position.
      * @return [E] or null.
@@ -139,7 +139,7 @@ class RecyclerAdapterBuilder<E> private constructor(private val adapterContext: 
     }
 
     /**
-     * Manually set the total number of data to be displayed.
+     * Manually sets the total number of items to display.
      *
      * If you need an existing data array of entities, please bind using [onBindData].
      *
@@ -153,7 +153,7 @@ class RecyclerAdapterBuilder<E> private constructor(private val adapterContext: 
         }
 
     /**
-     * Manually set the total number of data to be displayed.
+     * Manually sets the total number of items to display.
      *
      * If you need an existing data array of entities, please bind using [onBindData].
      *
@@ -168,7 +168,7 @@ class RecyclerAdapterBuilder<E> private constructor(private val adapterContext: 
     }
 
     /**
-     * Bind [List] to [RecyclerView.Adapter].
+     * Binds [List] to [RecyclerView.Adapter].
      * @param result callback the data.
      * @return [RecyclerAdapterBuilder]<[E]>
      */
@@ -178,7 +178,7 @@ class RecyclerAdapterBuilder<E> private constructor(private val adapterContext: 
     }
 
     /**
-     * Bind the async list differ to [RecyclerView.Adapter].
+     * Binds the async list differ to [RecyclerView.Adapter].
      * @param areItemsTheSame compare whether the two items represent the same object.
      * @param areContentsTheSame compare whether the contents of the two items are the same.
      * @param getChangePayload get the changed payload between two items, default is null.
@@ -201,7 +201,7 @@ class RecyclerAdapterBuilder<E> private constructor(private val adapterContext: 
     )
 
     /**
-     * Bind the async list differ to [RecyclerView.Adapter].
+     * Binds the async list differ to [RecyclerView.Adapter].
      * @param callback the diff callback.
      * @return [RecyclerAdapterBuilder]<[E]>
      */
@@ -213,23 +213,23 @@ class RecyclerAdapterBuilder<E> private constructor(private val adapterContext: 
     }
 
     /**
-     * Bind each item ID to [RecyclerView.Adapter].
+     * Binds each item ID to [RecyclerView.Adapter].
      *
-     * If not set will use current position as the ID.
+     * Uses the current position as the ID if no callback is set.
      * @param entityId callback the item ID function.
      * @return [RecyclerAdapterBuilder]<[E]>
      */
     fun onBindItemId(entityId: (entity: E, position: Int) -> Long) = apply { entityIdCallback = entityId }
 
     /**
-     * Bind each view type to [RecyclerView.Adapter].
+     * Binds each view type to [RecyclerView.Adapter].
      * @param entityType callback the view type function.
      * @return [RecyclerAdapterBuilder]<[E]>
      */
     fun onBindViewType(entityType: (entity: E, position: Int) -> Int) = apply { entityTypeCallback = entityType }
 
     /**
-     * Create and add view holder from [ViewHolderDelegate]<[VD]> (Nullable).
+     * Creates and adds a view holder from [ViewHolderDelegate]<[VD]> (Nullable).
      * @param delegate the custom item view delegate.
      * @param viewType the view type, default is [DEFAULT_VIEW_TYPE],
      * you must use [onBindViewType] to specify the position of view type.
@@ -259,7 +259,7 @@ class RecyclerAdapterBuilder<E> private constructor(private val adapterContext: 
     }
 
     /**
-     * Create and add view holder from [ViewHolderDelegate]<[VD]>.
+     * Creates and adds a view holder from [ViewHolderDelegate]<[VD]>.
      * @param delegate the custom item view delegate.
      * @param viewType the view type, default is [DEFAULT_VIEW_TYPE],
      * you must use [onBindViewType] to specify the position of view type.
@@ -276,7 +276,7 @@ class RecyclerAdapterBuilder<E> private constructor(private val adapterContext: 
     }
 
     /**
-     * Create and add view holder from [ViewHolderDelegate]<[VD]> for a header view.
+     * Creates and adds a view holder from [ViewHolderDelegate]<[VD]> for a header view.
      *
      * A header item view is a special item view that is not included in the [dataSetCount] or [onBindData].
      *
@@ -295,7 +295,7 @@ class RecyclerAdapterBuilder<E> private constructor(private val adapterContext: 
     ) = onBindNullableItemView(delegate, HEADER_VIEW_TYPE) { _delegate, _, _ -> viewHolder(_delegate) }
 
     /**
-     * Create and add view holder from [ViewHolderDelegate]<[VD]> for a footer view.
+     * Creates and adds a view holder from [ViewHolderDelegate]<[VD]> for a footer view.
      *
      * A footer item view is a special item view that is not included in the [dataSetCount] or [onBindData].
      *
@@ -314,7 +314,7 @@ class RecyclerAdapterBuilder<E> private constructor(private val adapterContext: 
     ) = onBindNullableItemView(delegate, FOOTER_VIEW_TYPE) { _delegate, _, _ -> viewHolder(_delegate) }
 
     /**
-     * Create and add view holder from [ViewBinding]<[VB]> for a header view.
+     * Creates and adds a view holder from [ViewBinding]<[VB]> for a header view.
      *
      * A header item view is a special item view that is not included in the [dataSetCount] or [onBindData].
      *
@@ -329,7 +329,7 @@ class RecyclerAdapterBuilder<E> private constructor(private val adapterContext: 
         onBindHeaderView(ViewBinding<VB>(), viewHolder)
 
     /**
-     * Create and add view holder from [ViewBinding]<[VB]> for a header view.
+     * Creates and adds a view holder from [ViewBinding]<[VB]> for a header view.
      *
      * A header item view is a special item view that is not included in the [dataSetCount] or [onBindData].
      *
@@ -346,7 +346,7 @@ class RecyclerAdapterBuilder<E> private constructor(private val adapterContext: 
         onBindHeaderView(ViewBindingHolderDelegate(bindingBuilder), viewHolder)
 
     /**
-     * Create and add view holder from XML layout ID for a header view.
+     * Creates and adds a view holder from an XML layout ID for a header view.
      *
      * A header item view is a special item view that is not included in the [dataSetCount] or [onBindData].
      *
@@ -363,7 +363,7 @@ class RecyclerAdapterBuilder<E> private constructor(private val adapterContext: 
         onBindHeaderView(XmlLayoutHolderDelegate(resId), viewHolder)
 
     /**
-     * Create and add view holder from [ViewBinding]<[VB]> for a footer view.
+     * Creates and adds a view holder from [ViewBinding]<[VB]> for a footer view.
      *
      * A footer item view is a special item view that is not included in the [dataSetCount] or [onBindData].
      *
@@ -378,7 +378,7 @@ class RecyclerAdapterBuilder<E> private constructor(private val adapterContext: 
         onBindFooterView(ViewBinding<VB>(), viewHolder)
 
     /**
-     * Create and add view holder from [ViewBinding]<[VB]> for a footer view.
+     * Creates and adds a view holder from [ViewBinding]<[VB]> for a footer view.
      *
      * A footer item view is a special item view that is not included in the [dataSetCount] or [onBindData].
      *
@@ -395,7 +395,7 @@ class RecyclerAdapterBuilder<E> private constructor(private val adapterContext: 
         onBindFooterView(ViewBindingHolderDelegate(bindingBuilder), viewHolder)
 
     /**
-     * Create and add view holder from XML layout ID for a footer view.
+     * Creates and adds a view holder from an XML layout ID for a footer view.
      *
      * A footer item view is a special item view that is not included in the [dataSetCount] or [onBindData].
      *
@@ -412,7 +412,7 @@ class RecyclerAdapterBuilder<E> private constructor(private val adapterContext: 
         onBindFooterView(XmlLayoutHolderDelegate(resId), viewHolder)
 
     /**
-     * Create and add view holder from [ViewBinding]<[VB]>.
+     * Creates and adds a view holder from [ViewBinding]<[VB]>.
      * @param viewType the view type, default is [DEFAULT_VIEW_TYPE],
      * you must use [onBindViewType] to specify the position of view type.
      * @param viewHolder callback and return each bound item function.
@@ -424,7 +424,7 @@ class RecyclerAdapterBuilder<E> private constructor(private val adapterContext: 
     ) = onBindItemView(ViewBinding<VB>(), viewType, viewHolder)
 
     /**
-     * Create and add view holder from [ViewBinding]<[VB]>.
+     * Creates and adds a view holder from [ViewBinding]<[VB]>.
      * @param viewType the view type, default is [DEFAULT_VIEW_TYPE],
      * you must use [onBindViewType] to specify the position of view type.
      * @param bindingBuilder the view binding builder.
@@ -439,7 +439,7 @@ class RecyclerAdapterBuilder<E> private constructor(private val adapterContext: 
     ) = onBindItemView(ViewBindingHolderDelegate(bindingBuilder), viewType, viewHolder)
 
     /**
-     * Create and add view holder from XML layout ID.
+     * Creates and adds a view holder from an XML layout ID.
      * @param resId item view layout ID.
      * @param viewType the view type, default is [DEFAULT_VIEW_TYPE],
      * you must use [onBindViewType] to specify the position of view type.
@@ -453,7 +453,7 @@ class RecyclerAdapterBuilder<E> private constructor(private val adapterContext: 
     ) = onBindItemView(XmlLayoutHolderDelegate(resId), viewType, viewHolder)
 
     /**
-     * Set the item view on click events.
+     * Sets the item view on click events.
      * @see onItemViewLongClick
      * @param id specific an item ID to bind the on click event, only one of [id] and [viewType] can be used.
      * @param viewType specific an item view type to bind the on click event, only one of [id] and [viewType] can be used.
@@ -473,7 +473,7 @@ class RecyclerAdapterBuilder<E> private constructor(private val adapterContext: 
     }
 
     /**
-     * Set the item view on long click events.
+     * Sets the item view on long click events.
      * @see onItemViewClick
      * @param id specific an item ID to bind the on long click event, only one of [id] and [viewType] can be used.
      * @param viewType specific an item view type to bind the on long click event, only one of [id] and [viewType] can be used.
@@ -513,13 +513,13 @@ class RecyclerAdapterBuilder<E> private constructor(private val adapterContext: 
         val differ = diffCallback?.let { RecyclerAsyncDiffer.from(this, emptyDataSet, it) }
 
         /**
-         * Get the wrapper of [RecyclerView.Adapter].
+         * Gets the wrapper of [RecyclerView.Adapter].
          * @return [RecyclerAdapterWrapper]
          */
         val wrapper = RecyclerAdapterWrapper(this@RecyclerAdapterBuilder, this)
 
         /**
-         * Submit the current list.
+         * Submits the current list.
          * @see RecyclerAsyncDiffer.submitList
          * @param list the current list.
          * @param commitCallback the commit callback.
@@ -531,7 +531,7 @@ class RecyclerAdapterBuilder<E> private constructor(private val adapterContext: 
         }
 
         /**
-         * Submit the current list without generic checks.
+         * Submits the current list without generic checks.
          * @param list the current list.
          * @param commitCallback the commit callback, default is null.
          */
@@ -539,7 +539,7 @@ class RecyclerAdapterBuilder<E> private constructor(private val adapterContext: 
             submitList(list as List<E>?, commitCallback)
 
         /**
-         * Get the current data set snapshot.
+         * Gets the current data set snapshot.
          * @return [List]<[E]>
          */
         private fun currentDataSet() = differ?.currentList ?: this@RecyclerAdapterBuilder.currentDataSet()
@@ -559,7 +559,7 @@ class RecyclerAdapterBuilder<E> private constructor(private val adapterContext: 
         private fun isInFooterViewHolder(position: Int) = hasFooterView && position == itemCount - 1
 
         /**
-         * Get the current each item function callbacks.
+         * Gets the current each item function callbacks.
          * @param viewType the current view type。
          * @return [RecyclerViewHolder]<[E]> or null.
          */

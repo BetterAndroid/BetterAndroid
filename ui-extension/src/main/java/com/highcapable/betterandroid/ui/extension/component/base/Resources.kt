@@ -59,7 +59,7 @@ import com.highcapable.kavaref.KavaRef.Companion.resolve
 import com.highcapable.kavaref.extension.classOf
 
 /**
- * Get the current theme resource ID.
+ * Gets the current theme resource ID.
  *
  * - Note: This is a hidden API, and it may not be available on all devices.
  * @receiver the current context theme wrapper.
@@ -68,7 +68,7 @@ import com.highcapable.kavaref.extension.classOf
 val ContextThemeWrapper.themeResId get() = mThemeResourceCaller?.copy()?.of(this)?.getQuietly<Int>() ?: -1
 
 /**
- * Determine whether the current UI mode is night mode.
+ * Determines whether the current UI mode is night mode.
  *
  * Consistent with the official [Configuration.isNightModeActive] method,
  * but the official method requires Android 11 (30) and above.
@@ -83,7 +83,7 @@ val Configuration.isUiInNightMode
     ) { isNightModeActive }
 
 /**
- * Convert integer resource id to hex string.
+ * Converts integer resource id to hex string.
  * @receiver the current resource id.
  * @return [String]
  */
@@ -91,7 +91,7 @@ val Configuration.isUiInNightMode
 fun @receiver:IdRes Int.toHexResourceId() = "0x${Integer.toHexString(this)}"
 
 /**
- * Get [Drawable] from [Resources] (compat).
+ * Gets [Drawable] from [Resources] (compat).
  * @receiver the current resource.
  * @param id the [Drawable] resources ID.
  * @param theme the given theme, default is null.
@@ -102,7 +102,7 @@ fun @receiver:IdRes Int.toHexResourceId() = "0x${Integer.toHexString(this)}"
 fun Resources.getDrawableCompat(@DrawableRes id: Int, theme: Theme? = null) = getDrawableCompat<Drawable>(id, theme)
 
 /**
- * Get [Drawable] from [Resources] (compat).
+ * Gets [Drawable] from [Resources] (compat).
  * @receiver the current resource.
  * @param id the [Drawable] resources ID.
  * @param theme the given theme, default is null.
@@ -115,7 +115,7 @@ inline fun <reified T : Drawable> Resources.getDrawableCompat(@DrawableRes id: I
     ResourcesCompat.getDrawable(this, id, theme) as? T ?: error("Drawable type cannot cast to ${classOf<T>()}.")
 
 /**
- * Get [ColorStateList] from [Resources] (compat).
+ * Gets [ColorStateList] from [Resources] (compat).
  * @receiver the current resource.
  * @param id the [ColorStateList] resources ID.
  * @param theme the given theme, default is null.
@@ -126,7 +126,7 @@ inline fun <reified T : Drawable> Resources.getDrawableCompat(@DrawableRes id: I
 fun Resources.getColorStateListCompat(@ColorRes id: Int, theme: Theme? = null) = ColorStateListCompat.get(this, id, theme)
 
 /**
- * Get color from [Resources] (compat).
+ * Gets color from [Resources] (compat).
  * @receiver the current resource.
  * @param id the color resource ID.
  * @param theme the given theme, default is null.
@@ -137,7 +137,7 @@ fun Resources.getColorStateListCompat(@ColorRes id: Int, theme: Theme? = null) =
 fun Resources.getColorCompat(@ColorRes id: Int, theme: Theme? = null) = ResourcesCompat.getColor(this, id, theme)
 
 /**
- * Get [Float] from [Resources] (compat).
+ * Gets [Float] from [Resources] (compat).
  * @receiver the current resource.
  * @param id the [Float] resources ID.
  * @return [Float]
@@ -146,7 +146,7 @@ fun Resources.getColorCompat(@ColorRes id: Int, theme: Theme? = null) = Resource
 fun Resources.getFloatCompat(@DimenRes id: Int) = ResourcesCompat.getFloat(this, id)
 
 /**
- * Get [Float] from [Context] (compat).
+ * Gets [Float] from [Context] (compat).
  * @receiver the current context.
  * @param id the [Typeface] resources ID.
  * @return [Typeface] or null.
@@ -156,7 +156,7 @@ fun Context.getFontCompat(@FontRes id: Int) =
     AndroidVersion.requireOrNull(AndroidVersion.O, ResourcesCompat.getFont(this, id)) { resources.getFont(id) }
 
 /**
- * Get [Drawable] from [Context.getResources] (compat).
+ * Gets [Drawable] from [Context.getResources] (compat).
  * @receiver the current context.
  * @param id the [Drawable] resources ID.
  * @return [Drawable]
@@ -165,7 +165,7 @@ fun Context.getFontCompat(@FontRes id: Int) =
 fun Context.getDrawableCompat(@DrawableRes id: Int) = resources.getDrawableCompat<Drawable>(id, theme)
 
 /**
- * Get [Drawable] from [Context.getResources] (compat).
+ * Gets [Drawable] from [Context.getResources] (compat).
  * @receiver the current context.
  * @param id the [Drawable] resources ID.
  * @return [T]
@@ -176,7 +176,7 @@ fun Context.getDrawableCompat(@DrawableRes id: Int) = resources.getDrawableCompa
 inline fun <reified T : Drawable> Context.getDrawableCompat(@DrawableRes id: Int) = resources.getDrawableCompat(id, theme)
 
 /**
- * Get [ColorStateList] from [Context.getResources] (compat).
+ * Gets [ColorStateList] from [Context.getResources] (compat).
  * @receiver the current context.
  * @param id the [ColorStateList] resources ID.
  * @return [ColorStateList]
@@ -186,7 +186,7 @@ fun Context.getColorStateListCompat(@ColorRes id: Int) =
     AndroidVersion.require(AndroidVersion.M, resources.getColorStateListCompat(id, theme)) { getColorStateList(id) }
 
 /**
- * Get color from [Context.getResources] (compat).
+ * Gets color from [Context.getResources] (compat).
  * @receiver the current context.
  * @param id the color resource ID.
  * @return [Int]
@@ -195,7 +195,7 @@ fun Context.getColorStateListCompat(@ColorRes id: Int) =
 fun Context.getColorCompat(@ColorRes id: Int) = AndroidVersion.require(AndroidVersion.M, resources.getColorCompat(id, theme)) { getColor(id) }
 
 /**
- * Get the resource ID of the attribute resource list
+ * Gets the resource ID of the attribute resource list
  * from the current theme and passes it through [Boolean].
  *
  * - The final attribute value must be a [Boolean].
@@ -207,7 +207,7 @@ fun Context.getColorCompat(@ColorRes id: Int) = AndroidVersion.require(AndroidVe
 fun Context.getThemeAttrsBoolean(@AttrRes id: Int) = resources.getBoolean(getThemeAttrsId(id))
 
 /**
- * Get the resource ID of the attribute resource list
+ * Gets the resource ID of the attribute resource list
  * from the current theme and passes it through [Float].
  *
  * - The final attribute value must be a [Float].
@@ -219,7 +219,7 @@ fun Context.getThemeAttrsBoolean(@AttrRes id: Int) = resources.getBoolean(getThe
 fun Context.getThemeAttrsFloat(@AttrRes id: Int) = resources.getFloatCompat(getThemeAttrsId(id))
 
 /**
- * Get the resource ID of the attribute resource list
+ * Gets the resource ID of the attribute resource list
  * from the current theme and passes it through [IntArray].
  *
  * - The final attribute value must be a [IntArray].
@@ -231,7 +231,7 @@ fun Context.getThemeAttrsFloat(@AttrRes id: Int) = resources.getFloatCompat(getT
 fun Context.getThemeAttrsIntArray(@AttrRes id: Int) = resources.getIntArray(getThemeAttrsId(id))
 
 /**
- * Get the resource ID of the attribute resource list
+ * Gets the resource ID of the attribute resource list
  * from the current theme and passes it through [Int].
  *
  * - The final attribute value must be a [Int].
@@ -243,7 +243,7 @@ fun Context.getThemeAttrsIntArray(@AttrRes id: Int) = resources.getIntArray(getT
 fun Context.getThemeAttrsInteger(@AttrRes id: Int) = resources.getInteger(getThemeAttrsId(id))
 
 /**
- * Get the resource ID of the attribute resource list
+ * Gets the resource ID of the attribute resource list
  * from the current theme and passes it through [Array]<[String]>.
  *
  * - The final attribute value must be a [Array]<[String]>.
@@ -255,7 +255,7 @@ fun Context.getThemeAttrsInteger(@AttrRes id: Int) = resources.getInteger(getThe
 fun Context.getThemeAttrsStringArray(@AttrRes id: Int): Array<String> = resources.getStringArray(getThemeAttrsId(id))
 
 /**
- * Get the resource ID of the attribute resource list
+ * Gets the resource ID of the attribute resource list
  * from the current theme and passes it through [String].
  *
  * - The final attribute value must be a [String].
@@ -267,7 +267,7 @@ fun Context.getThemeAttrsStringArray(@AttrRes id: Int): Array<String> = resource
 fun Context.getThemeAttrsString(@AttrRes id: Int) = resources.getString(getThemeAttrsId(id))
 
 /**
- * Get the resource ID of the attribute resource list
+ * Gets the resource ID of the attribute resource list
  * from the current theme and passes it through dimension.
  *
  * - The final attribute value must be a dimension.
@@ -279,7 +279,7 @@ fun Context.getThemeAttrsString(@AttrRes id: Int) = resources.getString(getTheme
 fun Context.getThemeAttrsDimension(@AttrRes id: Int) = resources.getDimension(getThemeAttrsId(id))
 
 /**
- * Get the resource ID of the attribute resource list
+ * Gets the resource ID of the attribute resource list
  * from the current theme and passes it through [Drawable].
  *
  * - The final attribute value must be a [Drawable].
@@ -291,7 +291,7 @@ fun Context.getThemeAttrsDimension(@AttrRes id: Int) = resources.getDimension(ge
 fun Context.getThemeAttrsDrawable(@AttrRes id: Int) = resources.getDrawableCompat(getThemeAttrsId(id), theme)
 
 /**
- * Get the resource ID of the attribute resource list
+ * Gets the resource ID of the attribute resource list
  * from the current theme and passes it through [ColorStateList].
  *
  * - The final attribute value must be a [ColorStateList].
@@ -303,7 +303,7 @@ fun Context.getThemeAttrsDrawable(@AttrRes id: Int) = resources.getDrawableCompa
 fun Context.getThemeAttrsColorStateList(@AttrRes id: Int) = resources.getColorStateListCompat(getThemeAttrsId(id), theme)
 
 /**
- * Get the resource ID of the attribute resource list
+ * Gets the resource ID of the attribute resource list
  * from the current theme and passes it through color.
  *
  * - The final attribute value must be a color.
@@ -315,7 +315,7 @@ fun Context.getThemeAttrsColorStateList(@AttrRes id: Int) = resources.getColorSt
 fun Context.getThemeAttrsColor(@AttrRes id: Int) = resources.getColorCompat(getThemeAttrsId(id), theme)
 
 /**
- * Determine whether the resource IDs and contents of two attribute
+ * Determines whether the resource IDs and contents of two attribute
  * resource lists in the current theme are equal.
  *
  * The attribute resources ID usually like ?attr/value or ?value.
@@ -360,7 +360,7 @@ fun Context.areThemeAttrsIdsValueEquals(@AttrRes firstId: Int, @AttrRes lastId: 
 }
 
 /**
- * Determine whether the resource ID of
+ * Determines whether the resource ID of
  * the specified attribute resource list exists in the current context.
  *
  * The attribute resources ID usually like ?attr/value or ?value.
@@ -371,7 +371,7 @@ fun Context.areThemeAttrsIdsValueEquals(@AttrRes firstId: Int, @AttrRes lastId: 
 fun Context.hasThemeAttrsId(@AttrRes id: Int) = getThemeAttrsId(id) > 0
 
 /**
- * Get the resource ID of the attribute resource list from the current context.
+ * Gets the resource ID of the attribute resource list from the current context.
  *
  * The attribute resources ID usually like ?attr/value or ?value.
  * @receiver the current context.
@@ -383,7 +383,7 @@ fun Context.getThemeAttrsId(@AttrRes id: Int) = runCatching {
 }.getOrNull() ?: -1
 
 /**
- * Get and parse the [MenuItem] array from the [Menu] resource ID.
+ * Gets and parses the [MenuItem] array from the [Menu] resource ID.
  * @receiver the current context.
  * @param id the [Menu] resource ID.
  * @return [MutableList]<[MenuItem]>
@@ -395,7 +395,7 @@ fun Context.getMenuFromResource(@MenuRes id: Int) = runCatching {
 }.getOrNull() ?: error("Resource ID ${id.toHexResourceId()} is not a valid menu.")
 
 /**
- * Get string array.
+ * Gets string array.
  * @see Resources.getStringArray
  * @receiver the current typed array from resource.
  * @param index the attribute resources ID array.
@@ -407,7 +407,7 @@ fun TypedArray.getStringArray(@StyleableRes index: Int, defValue: Array<String> 
     runCatching { resources.getStringArray(getResourceId(index, -1)) as? Array<String> }.getOrNull() ?: defValue
 
 /**
- * Get int array.
+ * Gets int array.
  * @see Resources.getIntArray
  * @receiver the current typed array from resource.
  * @param index the attribute resources ID array.
@@ -419,7 +419,7 @@ fun TypedArray.getIntArray(@StyleableRes index: Int, defValue: Array<Int> = empt
     runCatching { resources.getIntArray(getResourceId(index, -1)).toTypedArray() }.getOrNull() ?: defValue
 
 /**
- * Get color, return [defValue] when not has this value.
+ * Returns the color or [defValue] if the value is missing.
  * @see TypedArray.getColor
  * @receiver the current typed array from resource.
  * @param index the attribute resources ID array.
@@ -431,7 +431,7 @@ fun TypedArray.getColorOrNull(@StyleableRes index: Int, @ColorInt defValue: Int?
     if (hasValue(index)) getColor(index, defValue ?: Color.TRANSPARENT) else defValue
 
 /**
- * Get [ColorStateList], return [defValue] when not has this value.
+ * Returns the [ColorStateList] or [defValue] if the value is missing.
  * @see TypedArray.getColorStateList
  * @receiver the current typed array from resource.
  * @param index the attribute resources ID array.
@@ -443,7 +443,7 @@ fun TypedArray.getColorStateListOrNull(@StyleableRes index: Int, defValue: Color
     if (hasValue(index)) getColorStateList(index) ?: defValue else defValue
 
 /**
- * Get [Int], return [defValue] when not has this value.
+ * Returns the [Int] or [defValue] if the value is missing.
  * @see TypedArray.getInteger
  * @receiver the current typed array from resource.
  * @param index the attribute resources ID array.
@@ -455,7 +455,7 @@ fun TypedArray.getIntegerOrNull(@StyleableRes index: Int, defValue: Int? = null)
     if (hasValue(index)) getInteger(index, defValue ?: 0) else defValue
 
 /**
- * Get [Int], return [defValue] when not has this value.
+ * Returns the [Int] or [defValue] if the value is missing.
  * @see TypedArray.getInt
  * @receiver the current typed array from resource.
  * @param index the attribute resources ID array.
@@ -467,7 +467,7 @@ fun TypedArray.getIntOrNull(@StyleableRes index: Int, defValue: Int? = null) =
     if (hasValue(index)) getInt(index, defValue ?: 0) else defValue
 
 /**
- * Get [CharSequence], return [defValue] when not has this value.
+ * Returns the [CharSequence] or [defValue] if the value is missing.
  * @see TypedArray.getText
  * @receiver the current typed array from resource.
  * @param index the attribute resources ID array.
@@ -479,7 +479,7 @@ fun TypedArray.getTextOrNull(@StyleableRes index: Int, defValue: CharSequence? =
     if (hasValue(index)) getText(index) ?: defValue else defValue
 
 /**
- * Get [String], return [defValue] when not has this value.
+ * Returns the [String] or [defValue] if the value is missing.
  * @see TypedArray.getString
  * @receiver the current typed array from resource.
  * @param index the attribute resources ID array.
@@ -491,7 +491,7 @@ fun TypedArray.getStringOrNull(@StyleableRes index: Int, defValue: String? = nul
     if (hasValue(index)) getString(index) ?: defValue else defValue
 
 /**
- * Get [Boolean], return [defValue] when not has this value.
+ * Returns the [Boolean] or [defValue] if the value is missing.
  * @see TypedArray.getBoolean
  * @receiver the current typed array from resource.
  * @param index the attribute resources ID array.
@@ -503,7 +503,7 @@ fun TypedArray.getBooleanOrNull(@StyleableRes index: Int, defValue: Boolean? = n
     if (hasValue(index)) getBoolean(index, defValue ?: false) else defValue
 
 /**
- * Get [Float], return [defValue] when not has this value.
+ * Returns the [Float] or [defValue] if the value is missing.
  * @see TypedArray.getFloat
  * @receiver the current typed array from resource.
  * @param index the attribute resources ID array.
@@ -515,7 +515,7 @@ fun TypedArray.getFloatOrNull(@StyleableRes index: Int, defValue: Float? = null)
     if (hasValue(index)) getFloat(index, defValue ?: 0f) else defValue
 
 /**
- * Get dimension, return [defValue] when not has this value.
+ * Returns the dimension or [defValue] if the value is missing.
  * @see TypedArray.getDimension
  * @receiver the current typed array from resource.
  * @param index the attribute resources ID array.
@@ -527,7 +527,7 @@ fun TypedArray.getDimensionOrNull(@StyleableRes index: Int, defValue: Float? = n
     if (hasValue(index)) getDimension(index, defValue ?: 0f) else defValue
 
 /**
- * Get dimension, return [defValue] when not has this value.
+ * Returns the dimension or [defValue] if the value is missing.
  * @see TypedArray.getDimensionPixelSize
  * @receiver the current typed array from resource.
  * @param index the attribute resources ID array.
@@ -539,7 +539,7 @@ fun TypedArray.getDimensionPixelSizeOrNull(@StyleableRes index: Int, defValue: I
     if (hasValue(index)) getDimensionPixelSize(index, defValue ?: 0) else defValue
 
 /**
- * Get dimension, return [defValue] when not has this value.
+ * Returns the dimension or [defValue] if the value is missing.
  * @see TypedArray.getDimensionPixelOffset
  * @receiver the current typed array from resource.
  * @param index the attribute resources ID array.
@@ -551,7 +551,7 @@ fun TypedArray.getDimensionPixelOffsetOrNull(@StyleableRes index: Int, defValue:
     if (hasValue(index)) getDimensionPixelOffset(index, defValue ?: 0) else defValue
 
 /**
- * Get layout dimension, return [defValue] when not has this value.
+ * Returns the layout dimension or [defValue] if the value is missing.
  * @see TypedArray.getLayoutDimension
  * @receiver the current typed array from resource.
  * @param index the attribute resources ID array.
@@ -563,7 +563,7 @@ fun TypedArray.getLayoutDimensionOrNull(@StyleableRes index: Int, defValue: Int?
     if (hasValue(index)) getLayoutDimension(index, defValue ?: 0) else defValue
 
 /**
- * Get [Drawable], return [defValue] when not has this value.
+ * Returns the [Drawable] or [defValue] if the value is missing.
  * @see TypedArray.getDrawable
  * @receiver the current typed array from resource.
  * @param index the attribute resources ID array.
@@ -575,7 +575,7 @@ fun TypedArray.getDrawableOrNull(@StyleableRes index: Int, defValue: Drawable? =
     if (hasValue(index)) getDrawable(index) ?: defValue else defValue
 
 /**
- * Get [Typeface], return [defValue] when not has this value.
+ * Returns the [Typeface] or [defValue] if the value is missing.
  * @see TypedArray.getFont
  * @receiver the current typed array from resource.
  * @param index the attribute resources ID array.
@@ -608,7 +608,7 @@ private val themeAttrsTypedValue = object : ThreadLocal<TypedValue>() {
 private object ColorStateListCompat {
 
     /**
-     * Get [ColorStateList] from [Resources] (compat)
+     * Gets [ColorStateList] from [Resources] (compat)
      * @param resources the current resource.
      * @param id the [ColorStateList] resource ID.
      * @param theme the given theme.
@@ -619,7 +619,7 @@ private object ColorStateListCompat {
         AndroidVersion.require(AndroidVersion.M, createFromXml(resources, id, theme)) { resources.getColorStateList(id, theme) }
 
     /**
-     * Create a new [ColorStateList] through [ColorStateListInflaterCompat.createFromXml].
+     * Creates a new [ColorStateList] through [ColorStateListInflaterCompat.createFromXml].
      * @param resources the current resource.
      * @param id the [ColorStateList] resource ID.
      * @param theme the given theme.

@@ -28,7 +28,7 @@ import android.view.Window
 import android.view.WindowManager
 
 /**
- * Update window's attributes.
+ * Updates window's attributes.
  * @receiver the current window.
  * @param body the [WindowManager.LayoutParams] builder body.
  */
@@ -40,23 +40,23 @@ inline fun Window.updateLayoutParams(body: WindowManager.LayoutParams.() -> Unit
 }
 
 /**
- * Update the [WindowManager.LayoutParams.screenBrightness].
+ * Updates the [WindowManager.LayoutParams.screenBrightness].
  * @receiver the current window.
  * @param progress the brightness, must between 0..100.
  */
 fun Window.updateScreenBrightness(progress: Int) = updateLayoutParams { screenBrightness = progress.coerceIn(0, 100) / 100f }
 
 /**
- * Update the [WindowManager.LayoutParams.screenBrightness].
+ * Updates the [WindowManager.LayoutParams.screenBrightness].
  * @receiver the current window.
  * @param progress the brightness, must between 0f and 1f.
  */
 fun Window.updateScreenBrightness(progress: Float) = updateLayoutParams { screenBrightness = progress.coerceIn(0f, 1f) }
 
 /**
- * Clear the [WindowManager.LayoutParams.screenBrightness].
+ * Clears the [WindowManager.LayoutParams.screenBrightness].
  *
- * Clear the set value and use system screen brightness.
+ * Clears the set value and uses the system screen brightness.
  * @receiver the current window.
  */
 fun Window.clearScreenBrightness() = updateLayoutParams { screenBrightness = -1f }

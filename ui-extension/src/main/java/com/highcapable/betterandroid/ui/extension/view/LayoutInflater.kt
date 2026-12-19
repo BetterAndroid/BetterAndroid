@@ -34,7 +34,7 @@ import com.highcapable.betterandroid.ui.extension.component.hostActivity
 import com.highcapable.kavaref.extension.classOf
 
 /**
- * Get the layout inflater from context.
+ * Gets the layout inflater from context.
  * @receiver the current context.
  * @return [LayoutInflater]
  * @throws IllegalStateException if the layout inflater is null.

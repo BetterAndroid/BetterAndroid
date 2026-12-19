@@ -41,14 +41,14 @@ data class UIEdgeInsetsWrapper internal constructor(val left: CGFloat, val top: 
     companion object {
 
         /**
-         * Create a new [UIEdgeInsetsWrapper] from [UIEdgeInsets] pointer.
+         * Creates a new [UIEdgeInsetsWrapper] from [UIEdgeInsets] pointer.
          * @param insets the insets pointer.
          * @return [UIEdgeInsetsWrapper]
          */
         fun from(insets: CValue<UIEdgeInsets>) = insets.useContents { from(insets = this) }
 
         /**
-         * Create a new [UIEdgeInsetsWrapper] from [UIEdgeInsets].
+         * Creates a new [UIEdgeInsetsWrapper] from [UIEdgeInsets].
          * @param insets the insets.
          * @return [UIEdgeInsetsWrapper]
          */

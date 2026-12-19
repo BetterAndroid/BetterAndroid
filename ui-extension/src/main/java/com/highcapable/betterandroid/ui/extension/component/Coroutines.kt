@@ -38,7 +38,7 @@ import kotlin.coroutines.CoroutineContext
 import kotlin.coroutines.EmptyCoroutineContext
 
 /**
- * Directly call [launch] function from [LifecycleOwner.lifecycleScope] to start a coroutine.
+ * Directly calls the [launch] function from [LifecycleOwner.lifecycleScope] to start a coroutine.
  * @see CoroutineScope.launch
  */
 fun LifecycleOwner.launch(
@@ -48,7 +48,7 @@ fun LifecycleOwner.launch(
 ) = lifecycleScope.launch(context, start, block)
 
 /**
- * Directly call [async] function from [LifecycleOwner.lifecycleScope] to start a coroutine.
+ * Directly calls the [async] function from [LifecycleOwner.lifecycleScope] to start a coroutine.
  * @see CoroutineScope.async
  */
 fun <T> LifecycleOwner.async(
@@ -58,7 +58,7 @@ fun <T> LifecycleOwner.async(
 ) = lifecycleScope.async(context, start, block)
 
 /**
- * Start delayed coroutine task.
+ * Starts delayed coroutine task.
  *
  * Usage:
  *
@@ -90,7 +90,7 @@ fun CoroutineScope.runDelayed(
 }
 
 /**
- * Start a coroutine task with a countdown.
+ * Starts a coroutine task with a countdown.
  *
  * Usage:
  *
@@ -123,7 +123,7 @@ fun CoroutineScope.repeatWithDelay(
 }
 
 /**
- * Start delayed coroutine task.
+ * Starts delayed coroutine task.
  * @see CoroutineScope.runDelayed
  */
 fun LifecycleOwner.runDelayed(
@@ -134,7 +134,7 @@ fun LifecycleOwner.runDelayed(
 ) = lifecycleScope.runDelayed(timeMillis, context, withContext, block)
 
 /**
- * Start a coroutine task with a countdown.
+ * Starts a coroutine task with a countdown.
  * @see CoroutineScope.repeatWithDelay
  */
 fun LifecycleOwner.repeatWithDelay(

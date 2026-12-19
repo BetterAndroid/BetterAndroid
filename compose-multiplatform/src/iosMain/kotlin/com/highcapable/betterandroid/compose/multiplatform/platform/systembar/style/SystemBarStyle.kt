@@ -39,18 +39,18 @@ data class SystemBarStyle(val color: UIColor? = null, val darkContent: Boolean? 
         /**
          * An auto system bar style.
          *
-         * Follow the dark mode of the system,
-         * the light mode uses a white background & dark content color,
-         * and the dark mode uses a black background & light content color.
+         * Follows the system dark mode setting.
+         * Light mode uses a white background & dark content color,
+         * and dark mode uses a black background & light content color.
          */
         val Auto = SystemBarStyle()
 
         /**
          * An auto transparent system bar style.
          *
-         * Follow the dark mode of the system,
-         * the light mode uses a dark content color, and the dark mode uses
-         * a light content color, the both mode uses a transparent background.
+         * Follows the system dark mode setting.
+         * Light mode uses a dark content color, and dark mode uses
+         * a light content color. Both modes use a transparent background.
          */
         val AutoTransparent = SystemBarStyle(color = UIColor.clearColor)
 

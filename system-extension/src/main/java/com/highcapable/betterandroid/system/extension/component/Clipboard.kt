@@ -45,7 +45,7 @@ class ClipDataBuilder {
     private val dataItems = mutableListOf<ClipData.Item>()
 
     /**
-     * Add a plain text item to clip data.
+     * Adds a plain text item to clip data.
      * @param text the text to add.
      * @return [ClipDataBuilder]
      */
@@ -55,7 +55,7 @@ class ClipDataBuilder {
     }
 
     /**
-     * Add a html text item to clip data.
+     * Adds an HTML text item to clip data.
      * @param text the text to add.
      * @param htmlText the HTML text to add.
      * @return [ClipDataBuilder]
@@ -66,7 +66,7 @@ class ClipDataBuilder {
     }
 
     /**
-     * Add a intent item to clip data.
+     * Adds an intent item to clip data.
      * @param intent the intent to add.
      * @return [ClipDataBuilder]
      */
@@ -76,7 +76,7 @@ class ClipDataBuilder {
     }
 
     /**
-     * Add a uri item to clip data.
+     * Adds a uri item to clip data.
      * @param uri the uri to add.
      * @param mimeTypes the mime types to add, if not provided, it will be set to [ClipDescription.MIMETYPE_TEXT_URILIST].
      * @return [ClipDataBuilder]
@@ -87,7 +87,7 @@ class ClipDataBuilder {
     }
 
     /**
-     * Add a uri item to clip data.
+     * Adds a uri item to clip data.
      * @param uri the uri to add.
      * @param mimeTypes the mime types to add, if not provided, it will be set to [ClipDescription.MIMETYPE_TEXT_URILIST].
      * @return [ClipDataBuilder]
@@ -96,7 +96,7 @@ class ClipDataBuilder {
     fun addUri(uri: Uri, mimeTypes: List<String> = emptyList()) = addUri(uri, *mimeTypes.toTypedArray())
 
     /**
-     * Add a uri item to clip data.
+     * Adds a uri item to clip data.
      *
      * - This function is deprecated, use [addUri] with [Uri.resolveMimeTypes] instead.
      */
@@ -111,7 +111,7 @@ class ClipDataBuilder {
         addUri(uri, resolver?.let { uri.resolveMimeTypes(it) } ?: listOf(ClipDescription.MIMETYPE_TEXT_URILIST))
 
     /**
-     * Add a text item to clip data.
+     * Adds a text item to clip data.
      *
      * - This function is deprecated, use [addPlainText] instead.
      */
@@ -119,7 +119,7 @@ class ClipDataBuilder {
     fun addText(text: CharSequence) = addPlainText(text)
 
     /**
-     * Build the clip data result.
+     * Builds the clip data result.
      * @param label the clip data visible label, default is null.
      * @return [ClipData]
      */
@@ -135,7 +135,7 @@ class ClipDataBuilder {
 }
 
 /**
- * Create a clip data.
+ * Creates clip data.
  * @param label the clip data visible label, default is null.
  * @param builder the [ClipDataBuilder] builder body.
  * @throws IllegalStateException if no clip data item provided.
@@ -144,7 +144,7 @@ inline fun ClipData(label: CharSequence? = null, builder: ClipDataBuilder.() -> 
     ClipDataBuilder().apply(builder).build(label)
 
 /**
- * Get the clip data item list.
+ * Gets the clip data item list.
  * @receiver [ClipData]
  * @return [List]<[ClipData.Item]>
  */
@@ -153,7 +153,7 @@ fun ClipData.listOfItems() = if (itemCount > 0)
 else emptyList()
 
 /**
- * Get the primary clip item.
+ * Gets the primary clip item.
  * @receiver [ClipboardManager]
  * @param index the clip item index.
  * @return [ClipData.Item]
@@ -161,7 +161,7 @@ else emptyList()
 fun ClipboardManager.primaryClipItems(index: Int) = primaryClip?.getItemAt(index) ?: error("ClipData item index out of bounds.")
 
 /**
- * Get the primary clip item or null.
+ * Gets the primary clip item or null.
  * @receiver [ClipboardManager]
  * @param index the clip item index.
  * @return [ClipData.Item] or null.
@@ -169,21 +169,21 @@ fun ClipboardManager.primaryClipItems(index: Int) = primaryClip?.getItemAt(index
 fun ClipboardManager.primaryClipItemsOrNull(index: Int) = runCatching { primaryClipItems(index) }.getOrNull()
 
 /**
- * Get the first primary clip item.
+ * Gets the first primary clip item.
  * @receiver [ClipboardManager]
  * @return [ClipData.Item]
  */
 val ClipboardManager.firstPrimaryClipItem get() = primaryClipItems(0)
 
 /**
- * Get the first primary clip item or null.
+ * Gets the first primary clip item or null.
  * @receiver [ClipboardManager]
  * @return [ClipData.Item] or null.
  */
 val ClipboardManager.firstPrimaryClipItemOrNull get() = primaryClipItemsOrNull(0)
 
 /**
- * Resolve the mime type list.
+ * Resolves the mime type list.
  * @receiver [Uri]
  * @param resolver the content resolver, use it to get the [Uri]'s mime type.
  * @return [List]<[String]>
@@ -197,14 +197,14 @@ fun Uri.resolveMimeTypes(resolver: ContentResolver): List<String> {
 }
 
 /**
- * Copy to clipboard.
+ * Copies to clipboard.
  * @receiver [ClipboardManager]
  * @param clipData the clip data to copy.
  */
 fun ClipboardManager.copy(clipData: ClipData) = setPrimaryClip(clipData)
 
 /**
- * Copy to clipboard.
+ * Copies to clipboard.
  * @receiver [ClipboardManager]
  * @param label the clip data visible label, default is null.
  * @param builder the [ClipDataBuilder] builder body.
@@ -214,7 +214,7 @@ fun ClipboardManager.copy(label: CharSequence? = null, builder: ClipDataBuilder.
     copy(ClipData(label, builder))
 
 /**
- * Copy plain text to clipboard.
+ * Copies plain text to clipboard.
  * @receiver [ClipboardManager]
  * @param text the text to copy.
  * @param label the clip data visible label, default is null.
@@ -224,7 +224,7 @@ fun ClipboardManager.copy(text: CharSequence, label: CharSequence? = null) =
     copy(label = label) { addPlainText(text) }
 
 /**
- * Copy html text to clipboard.
+ * Copies html text to clipboard.
  * @receiver [ClipboardManager]
  * @param text the text to copy.
  * @param htmlText the HTML text to copy.
@@ -235,7 +235,7 @@ fun ClipboardManager.copy(text: CharSequence, htmlText: String, label: CharSeque
     copy(label = label) { addHtmlText(text, htmlText) }
 
 /**
- * Copy intent to clipboard.
+ * Copies intent to clipboard.
  * @receiver [ClipboardManager]
  * @param intent the intent to copy.
  * @param label the clip data visible label, default is null.
@@ -245,7 +245,7 @@ fun ClipboardManager.copy(intent: Intent, label: CharSequence? = null) =
     copy(label = label) { addIntent(intent) }
 
 /**
- * Copy uri to clipboard.
+ * Copies uri to clipboard.
  * @receiver [ClipboardManager]
  * @param uri the uri to copy.
  * @param mimeTypes the mime types to copy, if not provided, it will be set to [ClipDescription.MIMETYPE_TEXT_URILIST].
@@ -256,7 +256,7 @@ fun ClipboardManager.copy(uri: Uri, vararg mimeTypes: String, label: CharSequenc
     copy(label) { addUri(uri, *mimeTypes) }
 
 /**
- * Copy uri to clipboard.
+ * Copies uri to clipboard.
  * @receiver [ClipboardManager]
  * @param uri the uri to copy.
  * @param mimeTypes the mime types to copy, if not provided, it will be set to [ClipDescription.MIMETYPE_TEXT_URILIST].
@@ -267,7 +267,7 @@ fun ClipboardManager.copy(uri: Uri, mimeTypes: List<String> = emptyList(), label
     copy(label) { addUri(uri, mimeTypes) }
 
 /**
- * Get clipboard manager.
+ * Gets clipboard manager.
  * @receiver the current context.
  * @return [ClipboardManager]
  * @throws IllegalStateException if clipboard manager is unavailable.
@@ -275,7 +275,7 @@ fun ClipboardManager.copy(uri: Uri, mimeTypes: List<String> = emptyList(), label
 val Context.clipboardManager get() = getSystemService<ClipboardManager>() ?: error("ClipboardManager is unavailable.")
 
 /**
- * Copy uri to clipboard.
+ * Copies uri to clipboard.
  *
  * - This function is deprecated, use [copy] with [Uri.resolveMimeTypes] instead.
  */

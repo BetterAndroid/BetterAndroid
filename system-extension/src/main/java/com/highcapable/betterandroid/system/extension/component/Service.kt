@@ -33,7 +33,7 @@ import com.highcapable.betterandroid.system.extension.utils.AndroidVersion
 import com.highcapable.kavaref.extension.classOf
 
 /**
- * Start a [Service] instance [T].
+ * Starts a [Service] instance [T].
  * @receiver the current context.
  * @param intent the [Intent] builder body, default is empty.
  * @return [ComponentName] or null.
@@ -42,7 +42,7 @@ inline fun <reified T : Service> Context.startService(intent: Intent.() -> Unit 
     startService(Intent(this, classOf<T>()).apply(intent))
 
 /**
- * Start a foreground [Service] instance [T].
+ * Starts a foreground [Service] instance [T].
  * @receiver the current context.
  * @param intent the [Intent] builder body, default is empty.
  * @return [ComponentName] or null.
@@ -52,7 +52,7 @@ inline fun <reified T : Service> Context.startForegroundService(intent: Intent.(
     startForegroundService(Intent(this, classOf<T>()).apply(intent))
 
 /**
- * Start a [Service] using [ComponentName].
+ * Starts a [Service] using [ComponentName].
  * @receiver the current context.
  * @param packageName the target package name.
  * @param serviceClass the target app [Service] class name.
@@ -63,7 +63,7 @@ inline fun Context.startService(packageName: String, serviceClass: String, inten
     startService(Intent().apply { component = ComponentName(packageName, serviceClass) }.apply(intent))
 
 /**
- * Start a foreground [Service] using [ComponentName].
+ * Starts a foreground [Service] using [ComponentName].
  * @receiver the current context.
  * @param packageName the target package name.
  * @param serviceClass the target app [Service] class name.
@@ -75,7 +75,7 @@ inline fun Context.startForegroundService(packageName: String, serviceClass: Str
     startForegroundService(Intent().apply { component = ComponentName(packageName, serviceClass) }.apply(intent))
 
 /**
- * Start a [Service] instance [T].
+ * Starts a [Service] instance [T].
  * @receiver the current context.
  * @param intent the [Intent] builder body, default is empty.
  * @return [Boolean] whether succeed.
@@ -85,7 +85,7 @@ inline fun <reified T : Service> Context.startServiceOrElse(intent: Intent.() ->
 }.isSuccess
 
 /**
- * Start a foreground [Service] instance [T].
+ * Starts a foreground [Service] instance [T].
  * @receiver the current context.
  * @param intent the [Intent] builder body, default is empty.
  * @return [Boolean] whether succeed.
@@ -96,7 +96,7 @@ inline fun <reified T : Service> Context.startForegroundServiceOrElse(intent: In
 }.isSuccess
 
 /**
- * Start a [Service] using [ComponentName].
+ * Starts a [Service] using [ComponentName].
  * @receiver the current context.
  * @param packageName the target package name.
  * @param serviceClass the target app [Service] class name.
@@ -108,7 +108,7 @@ inline fun Context.startServiceOrElse(packageName: String, serviceClass: String,
 }.isSuccess
 
 /**
- * Start a foreground [Service] using [ComponentName].
+ * Starts a foreground [Service] using [ComponentName].
  * @receiver the current context.
  * @param packageName the target package name.
  * @param serviceClass the target app [Service] class name.
@@ -121,7 +121,7 @@ inline fun Context.startForegroundServiceOrElse(packageName: String, serviceClas
 }.isSuccess
 
 /**
- * Start a [Service]
+ * Starts a [Service].
  * @receiver the current context.
  * @param intent the intent to start.
  * @return [Boolean] whether succeed.
@@ -129,7 +129,7 @@ inline fun Context.startForegroundServiceOrElse(packageName: String, serviceClas
 fun Context.startServiceOrElse(intent: Intent) = runCatching { startService(intent).also { require(it != null) } }.isSuccess
 
 /**
- * Start a foreground [Service]
+ * Starts a foreground [Service].
  * @receiver the current context.
  * @param intent the intent to start.
  * @return [Boolean] whether succeed.

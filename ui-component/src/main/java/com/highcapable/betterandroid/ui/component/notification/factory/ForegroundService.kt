@@ -30,7 +30,7 @@ import com.highcapable.betterandroid.system.extension.utils.AndroidVersion
 import com.highcapable.betterandroid.ui.component.notification.wrapper.NotificationWrapper
 
 /**
- * Make this [Service] run in the foreground using [notification] and the optional [foregroundServiceType].
+ * Makes this [Service] run in the foreground using [notification] and the optional [foregroundServiceType].
  * @see Service.startForeground
  * @receiver the current service.
  * @param id the notification ID, which must not be 0.

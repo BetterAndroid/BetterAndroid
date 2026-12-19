@@ -48,7 +48,7 @@ import com.highcapable.betterandroid.ui.component.adapter.recycler.cosmetic.Recy
 import androidx.appcompat.widget.ListPopupWindow as AndroidX_ListPopupWindow
 
 /**
- * Bind the [BaseAdapter] to [ListView], using entity [E].
+ * Binds the [BaseAdapter] to [ListView], using entity [E].
  * @receiver [ListView]
  * @param builder the [BaseAdapterBuilder] builder body.
  * @return [BaseAdapterBuilder.Instance]
@@ -58,7 +58,7 @@ inline fun <E> ListView.bindAdapter(builder: BaseAdapterBuilder<E>.() -> Unit) =
     BaseAdapter(context, builder).apply { adapter = this }
 
 /**
- * Bind the [BaseAdapter] to [ListView].
+ * Binds the [BaseAdapter] to [ListView].
  * @receiver [ListView]
  * @param builder the [BaseAdapterBuilder] builder body.
  * @return [BaseAdapterBuilder.Instance]
@@ -66,7 +66,7 @@ inline fun <E> ListView.bindAdapter(builder: BaseAdapterBuilder<E>.() -> Unit) =
 inline fun ListView.bindAdapter(builder: BaseAdapterBuilder<Any>.() -> Unit) = bindAdapter<Any>(builder)
 
 /**
- * Bind the [BaseAdapter] to [AutoCompleteTextView], using entity [E].
+ * Binds the [BaseAdapter] to [AutoCompleteTextView], using entity [E].
  * @receiver [AutoCompleteTextView]
  * @param builder the [BaseAdapterBuilder] builder body.
  * @return [BaseAdapterBuilder.Instance]
@@ -76,7 +76,7 @@ inline fun <E> AutoCompleteTextView.bindAdapter(builder: BaseAdapterBuilder<E>.(
     BaseAdapter(context, builder).also { setAdapter(it) }
 
 /**
- * Bind the [BaseAdapter] to [AutoCompleteTextView].
+ * Binds the [BaseAdapter] to [AutoCompleteTextView].
  * @receiver [AutoCompleteTextView]
  * @param builder the [BaseAdapterBuilder] builder body.
  * @return [BaseAdapterBuilder.Instance]
@@ -84,7 +84,7 @@ inline fun <E> AutoCompleteTextView.bindAdapter(builder: BaseAdapterBuilder<E>.(
 inline fun AutoCompleteTextView.bindAdapter(builder: BaseAdapterBuilder<Any>.() -> Unit) = bindAdapter<Any>(builder)
 
 /**
- * Bind the [BaseAdapter] to [ListPopupWindow], using entity [E].
+ * Binds the [BaseAdapter] to [ListPopupWindow], using entity [E].
  * @receiver [ListPopupWindow]
  * @param context the current context.
  * @param builder the [BaseAdapterBuilder] builder body.
@@ -95,7 +95,7 @@ inline fun <E> ListPopupWindow.bindAdapter(context: Context, builder: BaseAdapte
     BaseAdapter(context, builder).apply { setAdapter(this) }
 
 /**
- * Bind the [BaseAdapter] to [ListPopupWindow].
+ * Binds the [BaseAdapter] to [ListPopupWindow].
  * @receiver [ListPopupWindow]
  * @param context the current context.
  * @param builder the [BaseAdapterBuilder] builder body.
@@ -104,7 +104,7 @@ inline fun <E> ListPopupWindow.bindAdapter(context: Context, builder: BaseAdapte
 inline fun ListPopupWindow.bindAdapter(context: Context, builder: BaseAdapterBuilder<Any>.() -> Unit) = bindAdapter<Any>(context, builder)
 
 /**
- * Bind the [BaseAdapter] to [AndroidX_ListPopupWindow], using entity [E].
+ * Binds the [BaseAdapter] to [AndroidX_ListPopupWindow], using entity [E].
  * @receiver [AndroidX_ListPopupWindow]
  * @param context the current context.
  * @param builder the [BaseAdapterBuilder] builder body.
@@ -115,7 +115,7 @@ inline fun <E> AndroidX_ListPopupWindow.bindAdapter(context: Context, builder: B
     BaseAdapter(context, builder).apply { setAdapter(this) }
 
 /**
- * Bind the [BaseAdapter] to [AndroidX_ListPopupWindow].
+ * Binds the [BaseAdapter] to [AndroidX_ListPopupWindow].
  * @receiver [AndroidX_ListPopupWindow]
  * @param context the current context.
  * @param builder the [BaseAdapterBuilder] builder body.
@@ -125,7 +125,7 @@ inline fun AndroidX_ListPopupWindow.bindAdapter(context: Context, builder: BaseA
     bindAdapter<Any>(context, builder)
 
 /**
- * Bind the [RecyclerView.Adapter] to [RecyclerView], using entity [E].
+ * Binds the [RecyclerView.Adapter] to [RecyclerView], using entity [E].
  *
  * We have preset several common adapter layout types for you to use:
  *
@@ -153,7 +153,7 @@ inline fun <E> RecyclerView.bindAdapter(
 }
 
 /**
- * Bind the [RecyclerView.Adapter] to [RecyclerView].
+ * Binds the [RecyclerView.Adapter] to [RecyclerView].
  *
  * We have preset several common adapter layout types for you to use:
  *
@@ -176,7 +176,7 @@ inline fun RecyclerView.bindAdapter(
 ) = bindAdapter<Any>(cosmetic, builder)
 
 /**
- * Apply the given [RecyclerCosmetic] to [RecyclerView].
+ * Applies the given [RecyclerCosmetic] to [RecyclerView].
  *
  * - Note: This function replaces the last managed [ItemDecoration]
  *   to avoid stacking duplicate spacing when rebinding adapters.
@@ -197,7 +197,7 @@ fun RecyclerView.applyCosmetic(cosmetic: RecyclerCosmetic<*, *>) {
 }
 
 /**
- * Bind the [PagerAdapter] to [ViewPager], using entity [E].
+ * Binds the [PagerAdapter] to [ViewPager], using entity [E].
  * @receiver [ViewPager]
  * @param builder the [PagerAdapterBuilder] builder body.
  * @return [PagerAdapterBuilder.Instance]
@@ -207,7 +207,7 @@ inline fun <E> ViewPager.bindAdapter(builder: PagerAdapterBuilder<E>.() -> Unit)
     PagerAdapter(context, builder).apply { adapter = this }
 
 /**
- * Bind the [PagerAdapter] to [ViewPager].
+ * Binds the [PagerAdapter] to [ViewPager].
  * @receiver [ViewPager]
  * @param builder the [PagerAdapterBuilder] builder body.
  * @return [PagerAdapterBuilder.Instance]
@@ -215,7 +215,7 @@ inline fun <E> ViewPager.bindAdapter(builder: PagerAdapterBuilder<E>.() -> Unit)
 inline fun ViewPager.bindAdapter(builder: PagerAdapterBuilder<Any>.() -> Unit) = bindAdapter<Any>(builder)
 
 /**
- * Bind the [FragmentPagerAdapter] to [ViewPager].
+ * Binds the [FragmentPagerAdapter] to [ViewPager].
  *
  * - This method is officially deprecated,
  *   the recommended approach is to start using [ViewPager2] and use [ViewPager2.bindFragments].
@@ -232,7 +232,7 @@ inline fun ViewPager.bindFragments(
 ) = FragmentPagerAdapter(activity, behavior, builder).apply { adapter = this }
 
 /**
- * Bind the [FragmentPagerAdapter] to [ViewPager].
+ * Binds the [FragmentPagerAdapter] to [ViewPager].
  *
  * - This method is officially deprecated,
  *   the recommended approach is to start using [ViewPager2] and use [ViewPager2.bindFragments].
@@ -249,7 +249,7 @@ inline fun ViewPager.bindFragments(
 ) = FragmentPagerAdapter(fragment, behavior, builder).apply { adapter = this }
 
 /**
- * Bind the [RecyclerView.Adapter] to [ViewPager2], using entity [E].
+ * Binds the [RecyclerView.Adapter] to [ViewPager2], using entity [E].
  * @receiver [ViewPager2]
  * @param builder the [RecyclerAdapterBuilder] builder body.
  * @return [RecyclerAdapterBuilder.Instance]
@@ -259,7 +259,7 @@ inline fun <E> ViewPager2.bindAdapter(builder: RecyclerAdapterBuilder<E>.() -> U
     RecyclerAdapter(context, builder).apply { adapter = this }
 
 /**
- * Bind the [RecyclerView.Adapter] to [ViewPager2].
+ * Binds the [RecyclerView.Adapter] to [ViewPager2].
  * @receiver [ViewPager2]
  * @param builder the [RecyclerAdapterBuilder] builder body.
  * @return [RecyclerAdapterBuilder.Instance]
@@ -267,7 +267,7 @@ inline fun <E> ViewPager2.bindAdapter(builder: RecyclerAdapterBuilder<E>.() -> U
 inline fun ViewPager2.bindAdapter(builder: RecyclerAdapterBuilder<Any>.() -> Unit) = bindAdapter<Any>(builder)
 
 /**
- * Bind the [FragmentStateAdapter] to [ViewPager2].
+ * Binds the [FragmentStateAdapter] to [ViewPager2].
  * @receiver [ViewPager2]
  * @param activity the current activity.
  * @param builder the [FragmentStateAdapterBuilder] builder body.
@@ -277,7 +277,7 @@ inline fun ViewPager2.bindFragments(activity: FragmentActivity, builder: Fragmen
     FragmentStateAdapter(activity, builder).apply { adapter = this }
 
 /**
- * Bind the [FragmentStateAdapter] to [ViewPager2].
+ * Binds the [FragmentStateAdapter] to [ViewPager2].
  * @receiver [ViewPager2]
  * @param fragment the current fragment.
  * @param builder the [FragmentStateAdapterBuilder] builder body.
@@ -287,7 +287,7 @@ inline fun ViewPager2.bindFragments(fragment: Fragment, builder: FragmentStateAd
     FragmentStateAdapter(fragment, builder).apply { adapter = this }
 
 /**
- * Create a [BaseAdapter], using entity [E].
+ * Creates a [BaseAdapter], using entity [E].
  * @param context the current context.
  * @param builder the [BaseAdapterBuilder] builder body.
  * @return [BaseAdapterBuilder.Instance]
@@ -297,7 +297,7 @@ inline fun <E> BaseAdapter(context: Context, builder: BaseAdapterBuilder<E>.() -
     BaseAdapterBuilder.from<E>(context).apply(builder).build()
 
 /**
- * Create a [BaseAdapter].
+ * Creates a [BaseAdapter].
  * @param context the current context.
  * @param builder the [BaseAdapterBuilder] builder body.
  * @return [BaseAdapterBuilder.Instance]
@@ -305,7 +305,7 @@ inline fun <E> BaseAdapter(context: Context, builder: BaseAdapterBuilder<E>.() -
 inline fun BaseAdapter(context: Context, builder: BaseAdapterBuilder<Any>.() -> Unit) = BaseAdapter<Any>(context, builder)
 
 /**
- * Create a [RecyclerView.Adapter], using entity [E].
+ * Creates a [RecyclerView.Adapter], using entity [E].
  * @param context the current context.
  * @param builder the [RecyclerAdapterBuilder] builder body.
  * @return [RecyclerAdapterBuilder.Instance]
@@ -315,7 +315,7 @@ inline fun <E> RecyclerAdapter(context: Context, builder: RecyclerAdapterBuilder
     RecyclerAdapterBuilder.from<E>(context).apply(builder).build()
 
 /**
- * Create a [RecyclerView.Adapter].
+ * Creates a [RecyclerView.Adapter].
  * @param context the current context.
  * @param builder the [RecyclerAdapterBuilder] builder body.
  * @return [RecyclerAdapterBuilder.Instance]
@@ -323,7 +323,7 @@ inline fun <E> RecyclerAdapter(context: Context, builder: RecyclerAdapterBuilder
 inline fun RecyclerAdapter(context: Context, builder: RecyclerAdapterBuilder<Any>.() -> Unit) = RecyclerAdapter<Any>(context, builder)
 
 /**
- * Create a [PagerAdapter], using entity [E].
+ * Creates a [PagerAdapter], using entity [E].
  * @param context the current context.
  * @param builder the [PagerAdapterBuilder] builder body.
  * @return [PagerAdapterBuilder.Instance]
@@ -333,7 +333,7 @@ inline fun <E> PagerAdapter(context: Context, builder: PagerAdapterBuilder<E>.()
     PagerAdapterBuilder.from<E>(context).apply(builder).build()
 
 /**
- * Create a [PagerAdapter].
+ * Creates a [PagerAdapter].
  * @param context the current context.
  * @param builder the [PagerAdapterBuilder] builder body.
  * @return [PagerAdapterBuilder.Instance]
@@ -341,7 +341,7 @@ inline fun <E> PagerAdapter(context: Context, builder: PagerAdapterBuilder<E>.()
 inline fun PagerAdapter(context: Context, builder: PagerAdapterBuilder<Any>.() -> Unit) = PagerAdapter<Any>(context, builder)
 
 /**
- * Create a [FragmentPagerAdapter].
+ * Creates a [FragmentPagerAdapter].
  *
  * - This method is officially deprecated,
  *   the recommended approach is to start using [ViewPager2] and use [ViewPager2.bindFragments].
@@ -357,7 +357,7 @@ inline fun FragmentPagerAdapter(
 ) = FragmentPagerAdapterBuilder.from(activity, behavior).apply(builder).build()
 
 /**
- * Create a [FragmentPagerAdapter].
+ * Creates a [FragmentPagerAdapter].
  *
  * - This method is officially deprecated,
  *   the recommended approach is to start using [ViewPager2] and use [ViewPager2.bindFragments].
@@ -373,7 +373,7 @@ inline fun FragmentPagerAdapter(
 ) = FragmentPagerAdapterBuilder.from(fragment, behavior).apply(builder).build()
 
 /**
- * Create a [FragmentStateAdapter].
+ * Creates a [FragmentStateAdapter].
  * @param activity the current activity.
  * @param builder the [FragmentStateAdapterBuilder] builder body.
  * @return [FragmentStateAdapter]
@@ -382,7 +382,7 @@ inline fun FragmentStateAdapter(activity: FragmentActivity, builder: FragmentSta
     FragmentStateAdapterBuilder.from(activity).apply(builder).build()
 
 /**
- * Create a [FragmentStateAdapter].
+ * Creates a [FragmentStateAdapter].
  * @param fragment the current fragment.
  * @param builder the [FragmentStateAdapterBuilder] builder body.
  * @return [FragmentStateAdapter]
@@ -391,7 +391,7 @@ inline fun FragmentStateAdapter(fragment: Fragment, builder: FragmentStateAdapte
     FragmentStateAdapterBuilder.from(fragment).apply(builder).build()
 
 /**
- * Create a [FragmentPagerAdapter].
+ * Creates a [FragmentPagerAdapter].
  *
  * - This function is deprecated, use [FragmentPagerAdapter] instead.
  */
@@ -403,7 +403,7 @@ inline fun FragmentPagerAdapter(
 ) = FragmentPagerAdapterBuilder.from(instance, behavior).apply(builder).build()
 
 /**
- * Create a [FragmentStateAdapter].
+ * Creates a [FragmentStateAdapter].
  *
  * - This function is deprecated, use [FragmentStateAdapter] instead.
  */

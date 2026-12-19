@@ -34,14 +34,14 @@ import com.highcapable.kavaref.extension.classOf
 import java.io.Serializable
 
 /**
- * Create an intent for a specific component with the class type [T].
+ * Creates an intent for a specific component with the class type [T].
  * @param packageContext a Context of the application package implementing this class.
  * @return [Intent]
  */
 inline fun <reified T : Any> Intent(packageContext: Context) = Intent(packageContext, classOf<T>())
 
 /**
- * Create an intent for a specific component with the class type [T].
+ * Creates an intent for a specific component with the class type [T].
  * @param action the Intent action, such as ACTION_VIEW.
  * @param uri the Intent data URI.
  * @param packageContext a Context of the application package implementing this class.
@@ -50,7 +50,7 @@ inline fun <reified T : Any> Intent(packageContext: Context) = Intent(packageCon
 inline fun <reified T : Any> Intent(action: String, uri: Uri, packageContext: Context) = Intent(action, uri, packageContext, classOf<T>())
 
 /**
- * Get the [Serializable] data (compat).
+ * Gets the [Serializable] data (compat).
  * @receiver the current intent.
  * @param name the key name.
  * @return [T] or null.
@@ -58,7 +58,7 @@ inline fun <reified T : Any> Intent(action: String, uri: Uri, packageContext: Co
 inline fun <reified T : Serializable> Intent.getSerializableExtraCompat(name: String) = getSerializableExtraCompat(classOf<T>(), name)
 
 /**
- * Get the [Serializable] data (compat).
+ * Gets the [Serializable] data (compat).
  * @see Intent.getSerializableExtraCompat
  * @receiver the current intent.
  * @param type the value type.
@@ -69,7 +69,7 @@ fun <T : Serializable> Intent.getSerializableExtraCompat(type: Class<T>, name: S
     AndroidVersion.requireOrNull(AndroidVersion.T, getSerializableExtra(name) as? T?) { getSerializableExtra(name, type) }
 
 /**
- * Get the [Serializable] data (compat).
+ * Gets the [Serializable] data (compat).
  * @receiver the current intent.
  * @param name the key name.
  * @return [T] or null.
@@ -77,7 +77,7 @@ fun <T : Serializable> Intent.getSerializableExtraCompat(type: Class<T>, name: S
 inline fun <reified T : Serializable> Bundle.getSerializableCompat(name: String) = getSerializableCompat(classOf<T>(), name)
 
 /**
- * Get the [Serializable] data (compat).
+ * Gets the [Serializable] data (compat).
  * @see Bundle.getSerializableCompat
  * @receiver the current intent.
  * @param type the value type.
@@ -88,7 +88,7 @@ fun <T : Serializable> Bundle.getSerializableCompat(type: Class<T>, name: String
     AndroidVersion.requireOrNull(AndroidVersion.T, getSerializable(name) as? T?) { getSerializable(name, type) }
 
 /**
- * Get the [Parcelable] data (compat).
+ * Gets the [Parcelable] data (compat).
  * @receiver the current intent.
  * @param name the key name.
  * @return [T] or null.
@@ -96,7 +96,7 @@ fun <T : Serializable> Bundle.getSerializableCompat(type: Class<T>, name: String
 inline fun <reified T : Parcelable> Intent.getParcelableExtraCompat(name: String) = getParcelableExtraCompat(classOf<T>(), name)
 
 /**
- * Get the [Parcelable] data (compat).
+ * Gets the [Parcelable] data (compat).
  * @see Intent.getParcelableExtraCompat
  * @receiver the current intent.
  * @param type the value type.
@@ -107,7 +107,7 @@ fun <T : Parcelable> Intent.getParcelableExtraCompat(type: Class<T>, name: Strin
     AndroidVersion.requireOrNull(AndroidVersion.T, getParcelableExtra(name) as? T?) { getParcelableExtra(name, type) }
 
 /**
- * Get the [Parcelable] data (compat).
+ * Gets the [Parcelable] data (compat).
  * @receiver the current intent.
  * @param name the key name.
  * @return [T] or null.
@@ -115,7 +115,7 @@ fun <T : Parcelable> Intent.getParcelableExtraCompat(type: Class<T>, name: Strin
 inline fun <reified T : Parcelable> Bundle.getParcelableCompat(name: String) = getParcelableCompat(classOf<T>(), name)
 
 /**
- * Get the [Parcelable] data (compat).
+ * Gets the [Parcelable] data (compat).
  * @see Bundle.getParcelableCompat
  * @receiver the current intent.
  * @param type the value type.

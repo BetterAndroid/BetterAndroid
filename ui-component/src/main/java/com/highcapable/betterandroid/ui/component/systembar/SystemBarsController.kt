@@ -66,7 +66,7 @@ class SystemBarsController private constructor(private val window: Window) {
     companion object {
 
         /**
-         * Create a new [SystemBarsController] from [window].
+         * Creates a new [SystemBarsController] from [window].
          *
          * Usage:
          *
@@ -122,7 +122,7 @@ class SystemBarsController private constructor(private val window: Window) {
         val layoutInDisplayCutoutMode: Int
     )
 
-    /** Indicates init only once times. */
+    /** Indicates whether the controller has been initialized. */
     private var isInitOnce = false
 
     /** The original system bar params. */
@@ -144,13 +144,13 @@ class SystemBarsController private constructor(private val window: Window) {
     private var hasAppliedNavigationBarStyle = false
 
     /**
-     * Get the current system bars compat instance.
+     * Gets the current system bars compat instance.
      * @return [SystemBarsCompat]
      */
     private val systemBarsCompat by lazy { SystemBarsCompat(window) }
 
     /**
-     * Get the system bars behavior type.
+     * Gets the system bars behavior type.
      * @receiver [WindowInsetsControllerCompat]
      * @return [SystemBarBehavior]
      */
@@ -161,7 +161,7 @@ class SystemBarsController private constructor(private val window: Window) {
     }
 
     /**
-     * Convert to [WindowInsetsControllerCompat] types.
+     * Converts to [WindowInsetsControllerCompat] types.
      * @receiver the [SystemBarBehavior] type.
      * @return [Int]
      */
@@ -171,7 +171,7 @@ class SystemBarsController private constructor(private val window: Window) {
     }
 
     /**
-     * Convert [SystemBars] to [WindowInsetsCompat.Type].
+     * Converts [SystemBars] to [WindowInsetsCompat.Type].
      * @receiver [SystemBars]
      * @return [Int]
      */
@@ -181,7 +181,7 @@ class SystemBarsController private constructor(private val window: Window) {
         SystemBars.NAVIGATION_BARS -> WindowInsetsCompat.Type.navigationBars()
     }
 
-    /** Initialize the system bars defaults. */
+    /** Initializes the system bars defaults. */
     private fun initializeDefaults() {
         behavior = SystemBarBehavior.SHOW_TRANSIENT_BARS_BY_SWIPE
 
@@ -189,13 +189,13 @@ class SystemBarsController private constructor(private val window: Window) {
     }
 
     /**
-     * Get the current [SystemBarsController]'s status.
+     * Gets the current [SystemBarsController]'s status.
      * @return [Boolean]
      */
     val isDestroyed get() = !isInitOnce
 
     /**
-     * Initialize [SystemBarsController].
+     * Initializes [SystemBarsController].
      *
      * It is recommended to use this function in [Activity.onCreate].
      *
@@ -291,7 +291,7 @@ class SystemBarsController private constructor(private val window: Window) {
     }
 
     /**
-     * Get or set the behavior of system bars.
+     * Gets or sets the behavior of system bars.
      *
      * The default behavior type is [SystemBarBehavior.SHOW_TRANSIENT_BARS_BY_SWIPE].
      * @return [SystemBarBehavior]
@@ -303,7 +303,7 @@ class SystemBarsController private constructor(private val window: Window) {
         }
 
     /**
-     * Show system bars.
+     * Shows system bars.
      *
      * You can change the system bars behavior by using [behavior].
      * @see behavior
@@ -314,7 +314,7 @@ class SystemBarsController private constructor(private val window: Window) {
     }
 
     /**
-     * Hide system bars.
+     * Hides system bars.
      *
      * You can change the system bars behavior by using [behavior].
      * @see behavior
@@ -325,7 +325,7 @@ class SystemBarsController private constructor(private val window: Window) {
     }
 
     /**
-     * Get or set the style of status bars.
+     * Gets or sets the style of status bars.
      * @see SystemBarStyle
      * @see setStyle
      * @return [SystemBarStyle]
@@ -342,7 +342,7 @@ class SystemBarsController private constructor(private val window: Window) {
         }
 
     /**
-     * Get or set the style of navigation bars.
+     * Gets or sets the style of navigation bars.
      * @see SystemBarStyle
      * @see setStyle
      * @return [SystemBarStyle]
@@ -359,7 +359,7 @@ class SystemBarsController private constructor(private val window: Window) {
         }
 
     /**
-     * Set the style of system bars.
+     * Sets the style of system bars.
      *
      * You can also use the [statusBarStyle] and [navigationBarStyle].
      * @see SystemBarStyle
@@ -370,7 +370,7 @@ class SystemBarsController private constructor(private val window: Window) {
     fun setStyle(style: SystemBarStyle) = setStyle(style, style)
 
     /**
-     * Set the style of system bars.
+     * Sets the style of system bars.
      *
      * You can also use the [statusBarStyle] and [navigationBarStyle].
      * @see SystemBarStyle
@@ -390,7 +390,7 @@ class SystemBarsController private constructor(private val window: Window) {
     }
 
     /**
-     * Apply the system bars style.
+     * Applies the system bars style.
      * @param type the system bars type.
      * @param style the system bars style.
      */
@@ -436,7 +436,7 @@ class SystemBarsController private constructor(private val window: Window) {
         }
     }
 
-    /** Enable to draw system bar backgrounds if not. */
+    /** Enables drawing system bar backgrounds. */
     private fun enableDrawsSystemBarBackgrounds() {
         @Suppress("DEPRECATION")
         window.clearFlags(WindowManager.LayoutParams.FLAG_TRANSLUCENT_STATUS)
@@ -446,7 +446,7 @@ class SystemBarsController private constructor(private val window: Window) {
     }
 
     /**
-     * Destroy the current [SystemBarsController].
+     * Destroys the current [SystemBarsController].
      *
      * You can call [init] again to re-initialize the [SystemBarsController].
      *

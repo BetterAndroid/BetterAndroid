@@ -32,7 +32,7 @@ import androidx.fragment.app.Fragment
 import androidx.lifecycle.LifecycleOwner
 
 /**
- * Get the current [OnBackPressedDispatcher] from [Fragment].
+ * Gets the current [OnBackPressedDispatcher] from [Fragment].
  *
  * The current [Fragment] must be attached to a [ComponentActivity].
  * @receiver the current [Fragment].
@@ -42,7 +42,7 @@ import androidx.lifecycle.LifecycleOwner
 val Fragment.onBackPressedDispatcher get() = requireActivity<ComponentActivity>().onBackPressedDispatcher
 
 /**
- * Get the current [OnBackPressedDispatcher] from [View].
+ * Gets the current [OnBackPressedDispatcher] from [View].
  *
  * The current [View] must be attached to a view tree and hosted by a [ComponentActivity].
  * @receiver the current [View].
@@ -60,7 +60,7 @@ val View.onBackPressedDispatcher: OnBackPressedDispatcher
     }
 
 /**
- * Create a new [OnBackPressedCallback].
+ * Creates a new [OnBackPressedCallback].
  * @param enabled whether the callback is enabled, default true.
  * @param onBackPressed the back pressed event.
  * @return [OnBackPressedCallback]
@@ -73,7 +73,7 @@ inline fun OnBackPressedCallback(
 }
 
 /**
- * Trigger the current back pressed event.
+ * Triggers the current back pressed event.
  *
  * This function temporarily disables itself, then dispatches the current
  * back pressed event to the next callback or fallback.

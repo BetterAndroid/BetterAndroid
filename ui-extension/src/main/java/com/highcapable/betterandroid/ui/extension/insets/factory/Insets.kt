@@ -42,7 +42,7 @@ import com.highcapable.betterandroid.ui.extension.view.padding
 import com.highcapable.betterandroid.ui.extension.view.setPadding
 
 /**
- * Create a [WindowInsetsWrapper] from [WindowInsetsCompat].
+ * Creates a [WindowInsetsWrapper] from [WindowInsetsCompat].
  *
  * Please see [WindowInsetsWrapper.from] that why you may need the [window] parameter.
  *
@@ -57,7 +57,7 @@ import com.highcapable.betterandroid.ui.extension.view.setPadding
 fun WindowInsetsCompat.createWrapper(window: Window? = null) = WindowInsetsWrapper.from(windowInsets = this, window)
 
 /**
- * Create a [WindowInsetsWrapper] from [View.getRootWindowInsets].
+ * Creates a [WindowInsetsWrapper] from [View.getRootWindowInsets].
  *
  * Please see [WindowInsetsWrapper.from] that why you may need the [window] parameter.
  *
@@ -72,7 +72,7 @@ fun WindowInsetsCompat.createWrapper(window: Window? = null) = WindowInsetsWrapp
 fun View.createRootWindowInsetsWrapper(window: Window? = null) = WindowInsetsWrapper.from(view = this, window)
 
 /**
- * Convert [Insets] to [InsetsWrapper].
+ * Converts [Insets] to [InsetsWrapper].
  * @receiver [Insets]
  * @param isVisible the visibility state, default true.
  * @return [InsetsWrapper]
@@ -81,21 +81,21 @@ fun View.createRootWindowInsetsWrapper(window: Window? = null) = WindowInsetsWra
 fun Insets.toWrapper(isVisible: Boolean = true) = InsetsWrapper.of(left, top, right, bottom, isVisible)
 
 /**
- * Convert [Insets] to [AbsolutePadding].
+ * Converts [Insets] to [AbsolutePadding].
  * @receiver [Insets]
  * @return [AbsolutePadding]
  */
 fun Insets.toPaddingValues() = AbsolutePadding(left, top, right, bottom)
 
 /**
- * Convert [InsetsWrapper] to [AbsolutePadding].
+ * Converts [InsetsWrapper] to [AbsolutePadding].
  * @receiver [InsetsWrapper]
  * @return [AbsolutePadding]
  */
 fun InsetsWrapper.toPaddingValues() = AbsolutePadding(left, top, right, bottom)
 
 /**
- * Handle the window insets change for this view.
+ * Handles the window insets change for this view.
  *
  * This function is based on [ViewCompat.setOnApplyWindowInsetsListener]
  * and [ViewCompat.setWindowInsetsAnimationCallback].
@@ -200,7 +200,7 @@ fun <V : View> V.handleOnWindowInsetsChanged(
 }
 
 /**
- * Remove the window insets listener for this view.
+ * Removes the window insets listener for this view.
  * @see View.handleOnWindowInsetsChanged
  * @see ViewCompat.setOnApplyWindowInsetsListener
  * @see ViewCompat.setWindowInsetsAnimationCallback
@@ -212,7 +212,7 @@ fun View.removeWindowInsetsListener() {
 }
 
 /**
- * Set this view's padding with [insets].
+ * Sets this view's padding with [insets].
  *
  * This function automatically records the current padding as the original baseline on first use,
  * then combines it with the current insets padding.
@@ -249,7 +249,7 @@ fun View.setInsetsPadding(
 }
 
 /**
- * Set this view's padding with [insets].
+ * Sets this view's padding with [insets].
  *
  * This function automatically records the current padding as the original baseline on first use,
  * then combines it with the current insets padding.
@@ -272,7 +272,7 @@ fun View.setInsetsPadding(
 ) = setInsetsPadding(insets, horizontal, vertical, horizontal, vertical)
 
 /**
- * Set this view's padding with [insets].
+ * Sets this view's padding with [insets].
  *
  * This function automatically records the current padding as the original baseline on first use,
  * then combines it with the current insets padding.
@@ -298,7 +298,7 @@ fun View.setInsetsPadding(
 ) = setInsetsPadding(insets.toInsets(), left, top, right, bottom)
 
 /**
- * Set this view's padding with [insets].
+ * Sets this view's padding with [insets].
  *
  * This function automatically records the current padding as the original baseline on first use,
  * then combines it with the current insets padding.
@@ -321,7 +321,7 @@ fun View.setInsetsPadding(
 ) = setInsetsPadding(insets.toInsets(), horizontal, vertical)
 
 /**
- * Update this view's padding with [insets].
+ * Updates this view's padding with [insets].
  *
  * This function keeps the current original padding baseline and only updates the selected
  * insets padding directions.
@@ -358,7 +358,7 @@ fun View.updateInsetsPadding(
 }
 
 /**
- * Update this view's padding with [insets].
+ * Updates this view's padding with [insets].
  *
  * This function keeps the current original padding baseline and only updates the selected
  * insets padding directions.
@@ -384,7 +384,7 @@ fun View.updateInsetsPadding(
 ) = updateInsetsPadding(insets.toInsets(), left, top, right, bottom)
 
 /**
- * Update this view's padding with [insets].
+ * Updates this view's padding with [insets].
  *
  * This function keeps the current original padding baseline and only updates the selected
  * insets padding directions.
@@ -407,7 +407,7 @@ fun View.updateInsetsPadding(
 ) = updateInsetsPadding(insets, horizontal, vertical, horizontal, vertical)
 
 /**
- * Update this view's padding with [insets].
+ * Updates this view's padding with [insets].
  *
  * This function keeps the current original padding baseline and only updates the selected
  * insets padding directions.
@@ -430,7 +430,7 @@ fun View.updateInsetsPadding(
 ) = updateInsetsPadding(insets.toInsets(), horizontal, vertical)
 
 /**
- * Synchronize the current padding back to the original insets padding baseline.
+ * Synchronizes the current padding back to the original insets padding baseline.
  *
  * This function does not re-apply the padding. It only updates the internally recorded baseline
  * using the current total padding minus the current applied insets padding.
@@ -465,7 +465,7 @@ fun View.syncInsetsPadding(
 }
 
 /**
- * Synchronize the current padding back to the original insets padding baseline.
+ * Synchronizes the current padding back to the original insets padding baseline.
  *
  * This function does not re-apply the padding. It only updates the internally recorded baseline
  * using the current total padding minus the current applied insets padding.
@@ -486,7 +486,7 @@ fun View.syncInsetsPadding(
 ) = syncInsetsPadding(horizontal, vertical, horizontal, vertical)
 
 /**
- * Resolve the current insets padding state for this view, which contains the original baseline padding
+ * Resolves the current insets padding state for this view, which contains the original baseline padding
  * and the currently applied insets padding.
  * @receiver [View]
  * @return [InsetsPaddingState]
@@ -501,7 +501,7 @@ private fun View.resolveInsetsPaddingState(): InsetsPaddingState {
 }
 
 /**
- * Set the original baseline padding for this view, which is used to calculate the total padding with insets.
+ * Sets the original baseline padding for this view, which is used to calculate the total padding with insets.
  * @receiver [View]
  * @param basePadding the original baseline padding.
  */
@@ -510,7 +510,7 @@ private fun View.setBaseInsetsPadding(basePadding: AbsolutePadding) {
 }
 
 /**
- * Set the currently applied insets padding for this view, which is used to calculate the total padding with insets.
+ * Sets the currently applied insets padding for this view, which is used to calculate the total padding with insets.
  * @receiver [View]
  * @param insetsPadding the currently applied insets padding.
  */
@@ -519,7 +519,7 @@ private fun View.setAppliedInsetsPadding(insetsPadding: AbsolutePadding) {
 }
 
 /**
- * Apply the insets padding to this view by combining the original baseline padding and the insets padding.
+ * Applies the insets padding to this view by combining the original baseline padding and the insets padding.
  * @receiver [View]
  * @param basePadding the original baseline padding.
  * @param insetsPadding the currently applied insets padding.

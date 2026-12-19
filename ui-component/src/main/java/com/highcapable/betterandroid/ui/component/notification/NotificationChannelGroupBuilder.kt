@@ -42,7 +42,7 @@ class NotificationChannelGroupBuilder private constructor(internal val groupId: 
     companion object {
 
         /**
-         * Create a new [NotificationChannelGroupBuilder] from [groupId].
+         * Creates a new [NotificationChannelGroupBuilder] from [groupId].
          * @see Context.createNotification
          * @param groupId the channel group ID.
          * @return [NotificationChannelGroupBuilder]

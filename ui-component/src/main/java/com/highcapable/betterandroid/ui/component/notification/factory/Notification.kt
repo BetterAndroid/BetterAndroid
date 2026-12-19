@@ -40,21 +40,21 @@ private val createdChannelIds = Collections.synchronizedSet(mutableSetOf<String>
 private val createdChannelGroupIds = Collections.synchronizedSet(mutableSetOf<String>())
 
 /**
- * Get notification manager.
+ * Gets notification manager.
  * @receiver the current context.
  * @return [NotificationManagerCompat]
  */
 val Context.notificationManager get() = NotificationManagerCompat.from(this)
 
 /**
- * Create the [NotificationPoster] from [NotificationWrapper].
+ * Creates the [NotificationPoster] from [NotificationWrapper].
  * @receiver [NotificationWrapper]
  * @return [NotificationPoster]
  */
 fun NotificationWrapper.asPoster() = NotificationPoster(notification = this)
 
 /**
- * Create a notification to post.
+ * Creates a notification to post.
  *
  * Usage:
  *
@@ -78,7 +78,7 @@ inline fun Context.createNotification(channel: NotificationChannelWrapper, build
     Notification(context = this, channel, builder).asPoster()
 
 /**
- * Create a notification.
+ * Creates a notification.
  * @param context the current context.
  * @param builder the [NotificationBuilder] builder body.
  * @return [NotificationWrapper]
@@ -87,7 +87,7 @@ inline fun Notification(context: Context, channel: NotificationChannelWrapper, b
     NotificationBuilder.from(context, channel).apply(builder).build()
 
 /**
- * Create a notification channel.
+ * Creates a notification channel.
  * @param channelId the channel ID.
  * @param group the channel group, default is null.
  * @param importance the notification importance, default is [NotificationImportance.DEFAULT].
@@ -102,7 +102,7 @@ inline fun NotificationChannel(
 ) = NotificationChannelBuilder.from(channelId, group, importance).apply(builder).build()
 
 /**
- * Create a notification channel group.
+ * Creates a notification channel group.
  * @param groupId the channel group ID.
  * @param builder the [NotificationChannelGroupBuilder] builder body.
  * @return [NotificationChannelGroupWrapper]
@@ -111,7 +111,7 @@ inline fun NotificationChannelGroup(groupId: String, builder: NotificationChanne
     NotificationChannelGroupBuilder.from(groupId).apply(builder).build()
 
 /**
- * Ensure the notification channel and group are created before posting the notification.
+ * Ensures the notification channel and group are created before posting the notification.
  * @param context the current context.
  */
 internal fun NotificationWrapper.ensureNotificationChannel(context: Context) {

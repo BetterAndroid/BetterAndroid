@@ -47,14 +47,14 @@ class AppComponentUIViewController : UIViewController, UIViewControllerWithOverr
     companion object {
 
         /**
-         * Create a new [AppComponentUIViewController] from another [UIViewController].
+         * Creates a new [AppComponentUIViewController] from another [UIViewController].
          * @param controller another controller.
          * @return [AppComponentUIViewController]
          */
         fun from(controller: UIViewController) = AppComponentUIViewController().apply { childController = controller }
 
         /**
-         * Create a new [AppComponentUIViewController] from [UIView].
+         * Creates a new [AppComponentUIViewController] from [UIView].
          * @param view the view.
          * @return [AppComponentUIViewController]
          */
@@ -74,7 +74,7 @@ class AppComponentUIViewController : UIViewController, UIViewControllerWithOverr
     constructor(coder: NSCoder) : super(coder)
 
     /**
-     * Get the system bars controller.
+     * Gets the system bars controller.
      * @retrun [SystemBarsController]
      */
     internal val systemBars by lazy { SystemBarsController.from(controller = this) }
@@ -130,7 +130,7 @@ class AppComponentUIViewController : UIViewController, UIViewControllerWithOverr
     }
 
     /**
-     * Load view from child controller.
+     * Loads view from child controller.
      * @param childController the child controller.
      */
     private fun loadViewFromChildController(childController: UIViewController) {
@@ -150,7 +150,7 @@ class AppComponentUIViewController : UIViewController, UIViewControllerWithOverr
     }
 
     /**
-     * Load view from child view.
+     * Loads view from child view.
      * @param childView the child view.
      */
     private fun loadViewFromChildView(childView: UIView) {
@@ -166,7 +166,7 @@ class AppComponentUIViewController : UIViewController, UIViewControllerWithOverr
     }
 
     /**
-     * Set the auto resizing mask of flexible width and height.
+     * Sets the auto resizing mask of flexible width and height.
      * @receiver [UIView]
      */
     private fun UIView.setFlexibleAutoresizingMask() =

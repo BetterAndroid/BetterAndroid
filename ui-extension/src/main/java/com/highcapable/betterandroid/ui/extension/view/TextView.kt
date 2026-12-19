@@ -35,14 +35,14 @@ import com.highcapable.betterandroid.system.extension.utils.AndroidVersion
 import java.util.Locale
 
 /**
- * Get the text view's ellipsize status.
+ * Gets the text view's ellipsize status.
  * @receiver [TextView]
  * @return [Boolean]
  */
 val TextView.isEllipsize get() = runCatching { layout.getEllipsisCount(lineCount - 1) > 0 }.getOrNull() ?: false
 
 /**
- * Get or set the text view's underline style.
+ * Gets or sets the text view's underline style.
  * @receiver [TextView]
  * @return [Boolean]
  */
@@ -53,7 +53,7 @@ var TextView.isUnderline
     }
 
 /**
- * Get or set the text view's strike through style.
+ * Gets or sets the text view's strike through style.
  * @receiver [TextView]
  * @return [Boolean]
  */
@@ -64,7 +64,7 @@ var TextView.isStrikeThrough
     }
 
 /**
- * Get or set the text view's text color.
+ * Gets or sets the text view's text color.
  * @receiver [TextView]
  * @return [Int]
  */
@@ -75,25 +75,25 @@ var TextView.textColor
     }
 
 /**
- * Call [TextView.getText] and [toString].
+ * Calls [TextView.getText] and [toString].
  *
- * If the text is `null`, return an empty string.
+ * Returns an empty string if the text is `null`.
  * @receiver [TextView]
  * @return [String]
  */
 fun TextView.textToString() = text as? String? ?: text?.toString() ?: ""
 
 /**
- * Call [TextView.getHint] and [toString].
+ * Calls [TextView.getHint] and [toString].
  *
- * If the hint is `null`, return an empty string.
+ * Returns an empty string if the hint is `null`.
  * @receiver [TextView]
  * @return [String]
  */
 fun TextView.hintToString() = hint as? String? ?: hint?.toString() ?: ""
 
 /**
- * Update the edit text's text and set the cursor to the end.
+ * Updates the edit text's text and sets the cursor to the end.
  * @receiver [EditText]
  * @param text the text.
  */
@@ -107,7 +107,7 @@ fun EditText.updateText(text: CharSequence?) {
 }
 
 /**
- * Clear the text view's text.
+ * Clears the text view's text.
  * @receiver [TextView]
  */
 fun TextView.clear() {
@@ -115,7 +115,7 @@ fun TextView.clear() {
 }
 
 /**
- * Update the text view's typeface.
+ * Updates the text view's typeface.
  * @receiver [TextView]
  * @param style the style.
  * @param tf the typeface, default is null.
@@ -124,7 +124,7 @@ fun TextView.clear() {
 fun TextView.updateTypeface(style: Int, tf: Typeface? = null) = setTypeface(tf, style)
 
 /**
- * Update the text view's compound drawables.
+ * Updates the text view's compound drawables.
  * @see TextView.setCompoundDrawables
  * @receiver [TextView]
  * @param left the left drawable.
@@ -141,7 +141,7 @@ fun TextView.updateCompoundDrawables(
 ) = setCompoundDrawables(left, top, right, bottom)
 
 /**
- * Update the text view's compound drawables with intrinsic bounds.
+ * Updates the text view's compound drawables with intrinsic bounds.
  * @see TextView.setCompoundDrawablesWithIntrinsicBounds
  * @receiver [TextView]
  * @param left the left drawable.
@@ -158,7 +158,7 @@ fun TextView.updateCompoundDrawablesWithIntrinsicBounds(
 ) = setCompoundDrawablesWithIntrinsicBounds(left, top, right, bottom)
 
 /**
- * Set the text view's digits.
+ * Sets the text view's digits.
  * @receiver [TextView]
  * @param acceptedChars the allowed chars.
  * @param inputType the input type, default is [TextView.getInputType].

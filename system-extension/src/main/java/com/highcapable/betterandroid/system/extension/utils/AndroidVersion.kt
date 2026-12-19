@@ -157,7 +157,7 @@ object AndroidVersion {
     const val CINNAMON_BUN = Build.VERSION_CODES.CINNAMON_BUN
 
     /**
-     * Get the current Android version name.
+     * Gets the current Android version name.
      *
      * For example Android 12, it will return a string "12".
      * @see Build.VERSION.RELEASE
@@ -167,7 +167,7 @@ object AndroidVersion {
     inline val name get() = Build.VERSION.RELEASE ?: ""
 
     /**
-     * Get the current Android version code.
+     * Gets the current Android version code.
      *
      * For example Android 12, it will return an integer 31.
      * @see Build.VERSION.SDK_INT

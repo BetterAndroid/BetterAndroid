@@ -65,7 +65,7 @@ import com.highcapable.kavaref.extension.createInstanceOrNull
 import kotlin.reflect.KClass
 
 /**
- * Get the view's location on screen.
+ * Gets the view's location on screen.
  * @receiver [View]
  * @return [Point]
  */
@@ -78,14 +78,14 @@ val View.location
     }.getOrNull() ?: Point()
 
 /**
- * Get the view's tag.
+ * Gets the view's tag.
  * @receiver [View]
  * @return [T] or null.
  */
 inline fun <reified T> View.tag() = tag as? T?
 
 /**
- * Get the view's tag.
+ * Gets the view's tag.
  * @receiver [View]
  * @param key the key name.
  * @param default the default value.
@@ -94,7 +94,7 @@ inline fun <reified T> View.tag() = tag as? T?
 inline fun <reified T> View.getTag(key: Int, default: T) = getTag<T>(key) ?: default
 
 /**
- * Get the view's tag.
+ * Gets the view's tag.
  * @receiver [View]
  * @param key the key name.
  * @return [T] or null.
@@ -102,7 +102,7 @@ inline fun <reified T> View.getTag(key: Int, default: T) = getTag<T>(key) ?: def
 inline fun <reified T> View.getTag(key: Int) = getTag(key) as? T?
 
 /**
- * Get the view's parent view [VG].
+ * Gets the view's parent view [VG].
  * @see ViewGroup.parentOrNull
  * @receiver [View]
  * @return [VG]
@@ -113,7 +113,7 @@ inline fun <reified VG : ViewGroup> View.parent() = parent as? VG?
     ?: error("This view's parent is not a type of ${classOf<VG>()} or is null.")
 
 /**
- * Get the view's parent view [VG].
+ * Gets the view's parent view [VG].
  * @see ViewGroup.parent
  * @receiver [View]
  * @return [VG] or null.
@@ -122,7 +122,7 @@ inline fun <reified VG : ViewGroup> View.parent() = parent as? VG?
 inline fun <reified VG : ViewGroup> View.parentOrNull() = parent as? VG?
 
 /**
- * Get the view's parent view.
+ * Gets the view's parent view.
  * @see ViewGroup.parentOrNull
  * @receiver [View]
  * @return [ViewGroup]
@@ -131,7 +131,7 @@ inline fun <reified VG : ViewGroup> View.parentOrNull() = parent as? VG?
 fun View.parent() = parent<ViewGroup>()
 
 /**
- * Get the view's parent view.
+ * Gets the view's parent view.
  * @see ViewGroup.parent
  * @receiver [View]
  * @return [ViewGroup] or null.
@@ -139,7 +139,7 @@ fun View.parent() = parent<ViewGroup>()
 fun View.parentOrNull() = parentOrNull<ViewGroup>()
 
 /**
- * Get the view [V] by [index] in its parent view.
+ * Gets the view [V] by [index] in its parent view.
  * @see ViewGroup.firstChild
  * @see ViewGroup.firstChildOrNull
  * @see ViewGroup.lastChild
@@ -156,7 +156,7 @@ inline fun <reified V : View> ViewGroup.child(index: Int) = getChildAt(index) as
     ?: error("This view at $index is not a type of ${classOf<V>()} or is null.")
 
 /**
- * Get the view [V] by [index] in its parent view.
+ * Gets the view [V] by [index] in its parent view.
  * @see ViewGroup.firstChild
  * @see ViewGroup.firstChildOrNull
  * @see ViewGroup.lastChild
@@ -171,7 +171,7 @@ inline fun <reified V : View> ViewGroup.child(index: Int) = getChildAt(index) as
 inline fun <reified V : View> ViewGroup.childOrNull(index: Int) = getChildAt(index) as? V?
 
 /**
- * Get the first child view [V] in its parent view.
+ * Gets the first child view [V] in its parent view.
  * @see ViewGroup.firstChildOrNull
  * @see ViewGroup.lastChild
  * @see ViewGroup.lastChildOrNull
@@ -185,7 +185,7 @@ inline fun <reified V : View> ViewGroup.childOrNull(index: Int) = getChildAt(ind
 inline fun <reified V : View> ViewGroup.firstChild() = child<V>(index = 0)
 
 /**
- * Get the last child view [V] in its parent view.
+ * Gets the last child view [V] in its parent view.
  * @see ViewGroup.firstChild
  * @see ViewGroup.firstChildOrNull
  * @see ViewGroup.lastChildOrNull
@@ -199,7 +199,7 @@ inline fun <reified V : View> ViewGroup.firstChild() = child<V>(index = 0)
 inline fun <reified V : View> ViewGroup.lastChild() = child<V>(index = childCount - 1)
 
 /**
- * Get the first child view [V] in its parent view.
+ * Gets the first child view [V] in its parent view.
  * @see ViewGroup.firstChild
  * @see ViewGroup.lastChild
  * @see ViewGroup.lastChildOrNull
@@ -212,7 +212,7 @@ inline fun <reified V : View> ViewGroup.lastChild() = child<V>(index = childCoun
 inline fun <reified V : View> ViewGroup.firstChildOrNull() = childOrNull<V>(index = 0)
 
 /**
- * Get the last child view [V] in its parent view.
+ * Gets the last child view [V] in its parent view.
  * @see ViewGroup.firstChild
  * @see ViewGroup.lastChild
  * @see ViewGroup.firstChildOrNull
@@ -225,7 +225,7 @@ inline fun <reified V : View> ViewGroup.firstChildOrNull() = childOrNull<V>(inde
 inline fun <reified V : View> ViewGroup.lastChildOrNull() = childOrNull<V>(index = childCount - 1)
 
 /**
- * Get the view by [index] in its parent view.
+ * Gets the view by [index] in its parent view.
  * @see ViewGroup.firstChild
  * @see ViewGroup.firstChildOrNull
  * @see ViewGroup.lastChild
@@ -240,7 +240,7 @@ inline fun <reified V : View> ViewGroup.lastChildOrNull() = childOrNull<V>(index
 fun ViewGroup.child(index: Int) = child<View>(index)
 
 /**
- * Get the view by [index] in its parent view.
+ * Gets the view by [index] in its parent view.
  * @see ViewGroup.firstChild
  * @see ViewGroup.firstChildOrNull
  * @see ViewGroup.lastChild
@@ -254,7 +254,7 @@ fun ViewGroup.child(index: Int) = child<View>(index)
 fun ViewGroup.childOrNull(index: Int) = childOrNull<View>(index)
 
 /**
- * Get the first child view in its parent view.
+ * Gets the first child view in its parent view.
  * @see ViewGroup.firstChildOrNull
  * @see ViewGroup.lastChild
  * @see ViewGroup.lastChildOrNull
@@ -268,7 +268,7 @@ fun ViewGroup.childOrNull(index: Int) = childOrNull<View>(index)
 val ViewGroup.firstChild get() = firstChild<View>()
 
 /**
- * Get the last child view in its parent view.
+ * Gets the last child view in its parent view.
  * @see ViewGroup.firstChild
  * @see ViewGroup.firstChildOrNull
  * @see ViewGroup.lastChildOrNull
@@ -282,7 +282,7 @@ val ViewGroup.firstChild get() = firstChild<View>()
 val ViewGroup.lastChild get() = lastChild<View>()
 
 /**
- * Get the first child view in its parent view.
+ * Gets the first child view in its parent view.
  * @see ViewGroup.firstChild
  * @see ViewGroup.lastChild
  * @see ViewGroup.lastChildOrNull
@@ -295,7 +295,7 @@ val ViewGroup.lastChild get() = lastChild<View>()
 val ViewGroup.firstChildOrNull get() = firstChildOrNull<View>()
 
 /**
- * Get the last child view in its parent view.
+ * Gets the last child view in its parent view.
  * @see ViewGroup.firstChild
  * @see ViewGroup.lastChild
  * @see ViewGroup.firstChildOrNull
@@ -308,7 +308,7 @@ val ViewGroup.firstChildOrNull get() = firstChildOrNull<View>()
 val ViewGroup.lastChildOrNull get() = lastChildOrNull<View>()
 
 /**
- * Remove self from its parent view using [ViewGroup.removeView].
+ * Removes this view from its parent using [ViewGroup.removeView].
  * @receiver [View]
  */
 fun View.removeSelf() {
@@ -316,7 +316,7 @@ fun View.removeSelf() {
 }
 
 /**
- * Remove self from its parent view using [ViewGroup.removeViewInLayout].
+ * Removes this view from its parent using [ViewGroup.removeViewInLayout].
  * @receiver [View]
  */
 fun View.removeSelfInLayout() {
@@ -324,14 +324,14 @@ fun View.removeSelfInLayout() {
 }
 
 /**
- * Show the input method.
+ * Shows the input method.
  *
  * - Note: This function may not work on Android lower than 11
  *   or when the current [View] is not in [Activity].
  * @receiver [View]
  */
 fun View.showIme() {
-    /** Whatever try to show the input method. */
+    /** Tries to show the input method. */
     fun showSoftInput() {
         requestFocus()
 
@@ -347,14 +347,14 @@ fun View.showIme() {
 }
 
 /**
- * Hide the input method.
+ * Hides the input method.
  *
  * - Note: This function may not work on Android lower than 11
  *   or when the current [View] is not in [Activity].
  * @receiver [View]
  */
 fun View.hideIme() {
-    /** Whatever try to hide the input method. */
+    /** Tries to hide the input method. */
     fun hideSoftInput() {
         context?.getSystemService<InputMethodManager>()
             ?.also { if (it.isActive) it.hideSoftInputFromWindow(applicationWindowToken, 0) }
@@ -368,7 +368,7 @@ fun View.hideIme() {
 }
 
 /**
- * Get or set the view's tooltip text (compat).
+ * Gets or sets the view's tooltip text (compat).
  * 
  * If the target SDK version is lower than 26,
  * the tooltip text will be compatible with [TooltipCompat].
@@ -391,14 +391,14 @@ var View.tooltipTextCompat
     }
 
 /**
- * Animate the view.
+ * Animates the view.
  * @receiver [View]
  * @param action the view property animator action.
  */
 fun View.animate(action: ViewPropertyAnimator.() -> Unit) = animate().apply(action).start()
 
 /**
- * Simulate the key down and up events.
+ * Simulates the key down and up events.
  * @receiver [View]
  * @param keyCode the key code.
  * @param duration the key pressing duration time, default is 150.
@@ -410,7 +410,7 @@ fun View.performKeyPressed(keyCode: Int, duration: Long = 150) {
 }
 
 /**
- * Simulate the touch events.
+ * Simulates the touch events.
  *
  * Same like [View.performClick].
  * @receiver [View]
@@ -438,7 +438,7 @@ fun View.performTouch(downX: Float, downY: Float, upX: Float, upY: Float, durati
 }
 
 /**
- * Set the view's click listener with interval.
+ * Sets the view's click listener with interval.
  * @see View.setOnClickListener
  * @receiver [View]
  * @param timeMillis the interval time in milliseconds, default is 300.
@@ -459,7 +459,7 @@ fun View.setIntervalOnClickListener(timeMillis: Long = 300L, listener: View.OnCl
 }
 
 /**
- * Get the view's padding.
+ * Gets the view's padding.
  * @see View.setPadding
  * @see View.setPaddingRelative
  * @see ViewPadding
@@ -473,7 +473,7 @@ fun View.setIntervalOnClickListener(timeMillis: Long = 300L, listener: View.OnCl
 val View.padding get() = ViewPadding(this)
 
 /**
- * Set the view's padding.
+ * Sets the view's padding.
  * @see View.setPadding
  * @see View.setPaddingRelative
  * @see ViewPadding
@@ -515,7 +515,7 @@ fun View.updatePaddingRelative(@Px horizontal: Int = -1, @Px vertical: Int = -1)
 /**
  * Updates this view's margins.
  *
- * This view layout params need to be a [ViewGroup.MarginLayoutParams], if not will be ignored.
+ * Has no effect if the view's layout parameters are not [ViewGroup.MarginLayoutParams].
  * @see ViewGroup.MarginLayoutParams.updateMargins
  * @receiver [View]
  * @param left the left margin (px).
@@ -540,7 +540,7 @@ fun View.updateMargins(
 /**
  * Updates this view's margins.
  *
- * This view layout params need to be a [ViewGroup.MarginLayoutParams], if not will be ignored.
+ * Has no effect if the view's layout parameters are not [ViewGroup.MarginLayoutParams].
  * @see ViewGroup.MarginLayoutParams.updateMarginsRelative
  * @receiver [View]
  * @param start the start margin (px).
@@ -565,7 +565,7 @@ fun View.updateMarginsRelative(
 /**
  * Updates this view's horizontal or vertical margins.
  *
- * This view layout params need to be a [ViewGroup.MarginLayoutParams], if not will be ignored.
+ * Has no effect if the view's layout parameters are not [ViewGroup.MarginLayoutParams].
  * @see ViewGroup.MarginLayoutParams.updateMargins
  * @receiver [View]
  * @param horizontal the horizontal margin (px).
@@ -592,9 +592,9 @@ fun ViewGroup.MarginLayoutParams.updateMargins(@Px horizontal: Int = -1, @Px ver
 }
 
 /**
- * Set this view's margins.
+ * Sets this view's margins.
  *
- * This view layout params need to be a [ViewGroup.MarginLayoutParams], if not will be ignored.
+ * Has no effect if the view's layout parameters are not [ViewGroup.MarginLayoutParams].
  * @see ViewGroup.MarginLayoutParams.setMargins
  * @receiver [View]
  * @param left the left margin (px).
@@ -611,9 +611,9 @@ fun View.setMargins(@Px left: Int, @Px top: Int, @Px right: Int, @Px bottom: Int
 }
 
 /**
- * Set this view's margins.
+ * Sets this view's margins.
  *
- * This view layout params need to be a [ViewGroup.MarginLayoutParams], if not will be ignored.
+ * Has no effect if the view's layout parameters are not [ViewGroup.MarginLayoutParams].
  * @see ViewGroup.MarginLayoutParams.setMargins
  * @receiver [View]
  * @param size the margin size (px).
@@ -627,7 +627,7 @@ fun View.setMargins(@Px size: Int) {
 }
 
 /**
- * Walk to the view's parent views.
+ * Walks to the view's parent views.
  * @see View.ancestors
  * @receiver [View]
  * @return [Sequence]<[View]>
@@ -637,7 +637,7 @@ fun View.walkToRoot(): Sequence<View> = generateSequence(this) {
 }
 
 /**
- * Walk through the view's children views.
+ * Walks through the view's children views.
  * @see ViewGroup.descendants
  * @receiver [ViewGroup]
  * @return [Sequence]<[View]>
@@ -650,9 +650,9 @@ fun ViewGroup.walkThroughChildren(): Sequence<View> = sequence {
 }
 
 /**
- * Get the view's index in its parent view.
+ * Gets the view's index in its parent view.
  *
- * If the parent view is not exists, return -1.
+ * Returns -1 if the view has no parent.
  * @see ViewGroup.indexOfChild
  * @receiver [View]
  * @return [Int]
@@ -660,7 +660,7 @@ fun ViewGroup.walkThroughChildren(): Sequence<View> = sequence {
 fun View.indexOfInParent() = parentOrNull()?.indexOfChild(this) ?: -1
 
 /**
- * Set the view's outline provider.
+ * Sets the view's outline provider.
  * @receiver [V]
  * @param provider the outline provider callback.
  */
@@ -673,7 +673,7 @@ inline fun <reified V : View> V.outlineProvider(crossinline provider: (view: V, 
 }
 
 /**
- * Create a new [ViewGroup.LayoutParams].
+ * Creates a new [ViewGroup.LayoutParams].
  *
  * Usage:
  *
@@ -700,7 +700,7 @@ inline fun <reified LP : ViewGroup.LayoutParams> ViewLayoutParams(
 ) = ViewLayoutParams(LP::class, width, height, matchParent, widthMatchParent, heightMatchParent)
 
 /**
- * Create a new [ViewGroup.LayoutParams].
+ * Creates a new [ViewGroup.LayoutParams].
  *
  * Usage:
  *
@@ -730,7 +730,7 @@ fun <LP : ViewGroup.LayoutParams> ViewLayoutParams(
 ) = ViewLayoutParams(lpClass.java, width, height, matchParent, widthMatchParent, heightMatchParent)
 
 /**
- * Create a new [ViewGroup.LayoutParams].
+ * Creates a new [ViewGroup.LayoutParams].
  *
  * Usage:
  *
@@ -792,7 +792,7 @@ const val LayoutParamsWrapContent = ViewGroup.LayoutParams.WRAP_CONTENT
 value class ViewPadding internal constructor(private val view: View) {
 
     /**
-     * Get or set the view's left padding (px).
+     * Gets or sets the view's left padding (px).
      * @return [Int]
      */
     var left: Int
@@ -800,7 +800,7 @@ value class ViewPadding internal constructor(private val view: View) {
         set(@Px value) = view.updatePadding(left = value)
 
     /**
-     * Get or set the view's right padding (px).
+     * Gets or sets the view's right padding (px).
      * @return [Int]
      */
     var right: Int
@@ -808,7 +808,7 @@ value class ViewPadding internal constructor(private val view: View) {
         set(@Px value) = view.updatePadding(right = value)
 
     /**
-     * Get or set the view's start padding (px).
+     * Gets or sets the view's start padding (px).
      * @return [Int]
      */
     var start: Int
@@ -816,56 +816,56 @@ value class ViewPadding internal constructor(private val view: View) {
         set(@Px value) = view.updatePaddingRelative(start = value)
 
     /**
-     * Get or set the view's end padding (px).
+     * Gets or sets the view's end padding (px).
      * @return [Int]
      */
     var end: Int
         @Px get() = view.paddingEnd
         set(@Px value) = view.updatePaddingRelative(end = value)
 
-    /** Get or set the view's top padding (px). */
+    /** Gets or sets the view's top padding (px). */
     var top: Int
         @Px get() = view.paddingTop
         set(@Px value) = view.updatePadding(top = value)
 
-    /** Get or set the view's bottom padding (px). */
+    /** Gets or sets the view's bottom padding (px). */
     var bottom: Int
         @Px get() = view.paddingBottom
         set(@Px value) = view.updatePadding(bottom = value)
 
     /**
-     * Get the view's horizontal padding axis.
+     * Gets the view's horizontal padding axis.
      * @return [Axis]
      */
     val horizontal get() = Axis(view, AxisType.Horizontal)
 
     /**
-     * Get the view's relative horizontal padding axis.
+     * Gets the view's relative horizontal padding axis.
      * @return [Axis]
      */
     val relativeHorizontal get() = Axis(view, AxisType.RelativeHorizontal)
 
     /**
-     * Get the view's vertical padding axis.
+     * Gets the view's vertical padding axis.
      * @return [Axis]
      */
     val vertical get() = Axis(view, AxisType.Vertical)
 
     /**
-     * Get whether the view's padding is relative.
+     * Returns whether the view's padding is relative.
      * @see View.isPaddingRelative
      * @return [Boolean]
      */
     val isRelative get() = view.isPaddingRelative
 
     /**
-     * Convert to [AbsolutePadding] with current padding values.
+     * Converts to [AbsolutePadding] with current padding values.
      * @return [AbsolutePadding]
      */
     fun toAbsolute() = AbsolutePadding(left, top, right, bottom)
 
     /**
-     * Convert to [RelativePadding] with current padding values.
+     * Converts to [RelativePadding] with current padding values.
      * @return [RelativePadding]
      */
     fun toRelative() = RelativePadding(start, top, end, bottom)
@@ -911,7 +911,7 @@ value class ViewPadding internal constructor(private val view: View) {
     }
 
     /**
-     * Add the [AxisPadding] to the view's current padding.
+     * Adds the [AxisPadding] to the view's current padding.
      * @param other the padding values to add.
      */
     operator fun plusAssign(other: AxisPadding) {
@@ -930,7 +930,7 @@ value class ViewPadding internal constructor(private val view: View) {
     }
 
     /**
-     * Subtract the [AxisPadding] from the view's current padding.
+     * Subtracts the [AxisPadding] from the view's current padding.
      * @param other the padding values to subtract.
      */
     operator fun minusAssign(other: AxisPadding) {
@@ -954,7 +954,7 @@ value class ViewPadding internal constructor(private val view: View) {
     class Axis internal constructor(private val view: View, private val type: AxisType) {
 
         /**
-         * Set the view's padding axis (px).
+         * Sets the view's padding axis (px).
          * @param value the padding value.
          */
         fun set(@Px value: Int) = when (type) {
@@ -964,7 +964,7 @@ value class ViewPadding internal constructor(private val view: View) {
         }
 
         /**
-         * Add the value to the view's current padding axis.
+         * Adds the value to the view's current padding axis.
          * @param value the padding value.
          */
         operator fun plusAssign(@Px value: Int) = when (type) {
@@ -983,7 +983,7 @@ value class ViewPadding internal constructor(private val view: View) {
         }
 
         /**
-         * Subtract the value from the view's current padding axis.
+         * Subtracts the value from the view's current padding axis.
          * @param value the padding value.
          */
         operator fun minusAssign(@Px value: Int) = when (type) {
@@ -1106,7 +1106,7 @@ data class AxisPadding(
     else view.updatePadding(horizontal = horizontal, vertical = vertical)
 
     /**
-     * Add another [AxisPadding].
+     * Adds another [AxisPadding].
      * @param other the padding values to add.
      * @return [AxisPadding]
      */
@@ -1116,7 +1116,7 @@ data class AxisPadding(
     )
 
     /**
-     * Subtract another [AxisPadding].
+     * Subtracts another [AxisPadding].
      * @param other the padding values to subtract.
      * @return [AxisPadding]
      */
@@ -1132,7 +1132,7 @@ data class AxisPadding(
 sealed interface PaddingValues {
 
     /**
-     * Apply the padding values to the view.
+     * Applies the padding values to the view.
      * @param view the target view.
      */
     fun applyTo(view: View)

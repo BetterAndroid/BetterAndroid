@@ -27,7 +27,7 @@ package com.highcapable.betterandroid.ui.extension.view
 import androidx.recyclerview.widget.RecyclerView
 
 /**
- * Get the layout manager of the [RecyclerView].
+ * Gets the layout manager of the [RecyclerView].
  * @receiver [RecyclerView]
  * @return [L] or null.
  */

@@ -35,7 +35,7 @@ import platform.CoreGraphics.CGFloatVar
 import platform.UIKit.UIColor
 
 /**
- * Convert [Color] to an sRGB [UIColor].
+ * Converts [Color] to an sRGB [UIColor].
  *
  * - Note: [Color.Unspecified] is represented as transparent black.
  * @see Color.convert
@@ -53,7 +53,7 @@ fun Color.toUIColor() = if (isSpecified) convert(ColorSpaces.Srgb).run {
 } else DefaultPlatformColor
 
 /**
- * Convert [UIColor] to [Color].
+ * Converts [UIColor] to [Color].
  *
  * - Note: If [UIColor.getRed] returns false, [Color.Unspecified] will be returned.
  * @see UIColor.getRed
@@ -81,7 +81,7 @@ private val DefaultPlatformColor = UIColor(red = 0.0, green = 0.0, blue = 0.0, a
 // region Deprecated properties and functions for backward compatibility
 
 /**
- * Convert [Color] to [UIColor].
+ * Converts [Color] to [UIColor].
  *
  * - Use [toUIColor] instead.
  */
@@ -90,7 +90,7 @@ private val DefaultPlatformColor = UIColor(red = 0.0, green = 0.0, blue = 0.0, a
 fun Color.toPlatformColor() = toUIColor()
 
 /**
- * Determine whether the current color is a bright tone.
+ * Determines whether the current color is a bright tone.
  *
  * - Use [Color.isLight] instead.
  */
@@ -99,7 +99,7 @@ fun Color.toPlatformColor() = toUIColor()
 val UIColor.isBrightColor get() = toComposeColor().isLight
 
 /**
- * Convert [UIColor] to hex string.
+ * Converts [UIColor] to hex string.
  *
  * - Use [Color.toHexString] instead.
  */
@@ -108,7 +108,7 @@ val UIColor.isBrightColor get() = toComposeColor().isLight
 fun UIColor.toHexColor() = toComposeColor().toHexString()
 
 /**
- * Mix two colors.
+ * Mixes two colors.
  *
  * - Use [blendArgb] instead.
  */

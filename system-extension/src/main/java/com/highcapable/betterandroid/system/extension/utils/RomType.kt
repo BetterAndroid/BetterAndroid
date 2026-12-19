@@ -175,7 +175,7 @@ object RomType {
     const val VISIONOS = 0x27
 
     /**
-     * Get the current ROM type.
+     * Gets the current ROM type.
      *
      * Returns the ROM type declared in [RomType].
      *
@@ -227,7 +227,7 @@ object RomType {
     }
 
     /**
-     * Determine whether the current ROM is of the specific type.
+     * Determines whether the current ROM is of the specific type.
      *
      * If [type] is filled with a ROM type that exceeds the preset range,
      * it will always return false.

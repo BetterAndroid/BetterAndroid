@@ -51,7 +51,7 @@ class RecyclerAsyncDiffer<E> private constructor(
         private val diffBackgroundExecutor: ExecutorService = Executors.newSingleThreadExecutor()
 
         /**
-         * Create a new instance of [RecyclerAsyncDiffer].
+         * Creates a new instance of [RecyclerAsyncDiffer].
          * @param adapter the current adapter.
          * @param dataSet the current data set.
          * @param callback the current diff callback.
@@ -91,7 +91,7 @@ class RecyclerAsyncDiffer<E> private constructor(
         private set
 
     /**
-     * Submit the current list.
+     * Submits the current list.
      * @param list the current list.
      * @param commitCallback the commit callback, default is null.
      */

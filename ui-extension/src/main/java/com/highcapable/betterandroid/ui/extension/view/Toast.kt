@@ -36,7 +36,7 @@ import androidx.fragment.app.Fragment
 import com.highcapable.betterandroid.ui.extension.component.hostActivity
 
 /**
- * Show a Toast with [Context].
+ * Shows a Toast with [Context].
  *
  * - On Android 13 (33) and higher, you may need this permission [Manifest.permission.POST_NOTIFICATIONS].
  * @see Toast.makeText
@@ -59,7 +59,7 @@ fun Context.toast(message: CharSequence, duration: Int = Toast.LENGTH_SHORT, all
 }
 
 /**
- * Show a Toast with [Window].
+ * Shows a Toast with [Window].
  *
  * - On Android 13 (33) and higher, you may need this permission [Manifest.permission.POST_NOTIFICATIONS].
  * @see Toast.makeText
@@ -75,7 +75,7 @@ fun Window.toast(message: CharSequence, duration: Int = Toast.LENGTH_SHORT, allo
     context.toast(message, duration, allowBackground)
 
 /**
- * Show a Toast with [Fragment].
+ * Shows a Toast with [Fragment].
  *
  * - On Android 13 (33) and higher, you may need this permission [Manifest.permission.POST_NOTIFICATIONS].
  * @see Toast.makeText
@@ -91,7 +91,7 @@ fun Fragment.toast(message: CharSequence, duration: Int = Toast.LENGTH_SHORT, al
     context?.toast(message, duration, allowBackground) ?: Unit
 
 /**
- * Show a Toast with [View].
+ * Shows a Toast with [View].
  *
  * - On Android 13 (33) and higher, you may need this permission [Manifest.permission.POST_NOTIFICATIONS].
  * @see Toast.makeText
@@ -107,7 +107,7 @@ fun View.toast(message: CharSequence, duration: Int = Toast.LENGTH_SHORT, allowB
     context.toast(message, duration, allowBackground)
 
 /**
- * Show a Toast with [Dialog].
+ * Shows a Toast with [Dialog].
  *
  * - On Android 13 (33) and higher, you may need this permission [Manifest.permission.POST_NOTIFICATIONS].
  * @see Toast.makeText

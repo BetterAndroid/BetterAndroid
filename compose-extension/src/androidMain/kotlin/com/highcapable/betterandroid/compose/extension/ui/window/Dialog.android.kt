@@ -65,7 +65,7 @@ actual fun Dialog(
 }
 
 /**
- * Convert [SecureFlagPolicyWrapper] to [SecureFlagPolicy].
+ * Converts [SecureFlagPolicyWrapper] to [SecureFlagPolicy].
  * @receiver [SecureFlagPolicyWrapper]
  * @return [SecureFlagPolicy]
  */

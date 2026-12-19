@@ -33,7 +33,7 @@ import kotlin.math.roundToInt
 import android.R as Android_R
 
 /**
- * Determine whether the current color is a light tone.
+ * Determines whether the current color is a light tone.
  * @see Int.luminanceCompat
  * @receiver the current color.
  * @return [Boolean]
@@ -41,7 +41,7 @@ import android.R as Android_R
 val @receiver:ColorInt Int.isLightColor get() = luminanceCompat > 0.5f
 
 /**
- * Return the relative luminance of the current color (compat).
+ * Returns the relative luminance of the current color (compat).
  *
  * - Note: The alpha component is ignored.
  * @see Color.luminance
@@ -55,7 +55,7 @@ val @receiver:ColorInt Int.luminanceCompat
     else ColorUtils.calculateLuminance(this).toFloat()
 
 /**
- * Convert integer color to an uppercase hex string.
+ * Converts integer color to an uppercase hex string.
  * @receiver the current color.
  * @param includeAlpha whether to output `#AARRGGBB` instead of `#RRGGBB`, default is true.
  * @return [String]
@@ -74,7 +74,7 @@ fun @receiver:ColorInt Int.toHexColorString(includeAlpha: Boolean = true): Strin
 }
 
 /**
- * Modify color transparency using a normalized alpha value.
+ * Modifies color transparency using a normalized alpha value.
  *
  * - Note: The value is clamped to 0.0f–1.0f and rounded to the nearest integer alpha.
  *   NaN and negative infinity produce alpha 0. Positive infinity produces alpha 255.
@@ -89,7 +89,7 @@ fun @receiver:ColorInt Int.withAlphaColor(alpha: Float) =
     withAlphaColor(if (alpha.isNaN()) 0 else (alpha.coerceIn(0f, 1f) * 255).roundToInt())
 
 /**
- * Modify color transparency using an integer alpha value.
+ * Modifies color transparency using an integer alpha value.
  *
  * - Note: The value is clamped to 0–255. Use 255 for full opacity, or 1f with the float overload.
  * @see ColorUtils.setAlphaComponent
@@ -101,7 +101,7 @@ fun @receiver:ColorInt Int.withAlphaColor(alpha: Float) =
 fun @receiver:ColorInt Int.withAlphaColor(alpha: Int) = ColorUtils.setAlphaComponent(this, alpha.coerceIn(0, 255))
 
 /**
- * Composite the current color over [background].
+ * Composites the current color over [background].
  * @see ColorUtils.compositeColors
  * @receiver the foreground color.
  * @param background the background color.
@@ -111,7 +111,7 @@ fun @receiver:ColorInt Int.withAlphaColor(alpha: Int) = ColorUtils.setAlphaCompo
 fun @receiver:ColorInt Int.compositeColorOver(@ColorInt background: Int) = ColorUtils.compositeColors(this, background)
 
 /**
- * Return the contrast ratio between the current color and [background].
+ * Returns the contrast ratio between the current color and [background].
  * @see ColorUtils.calculateContrast
  * @receiver the foreground color.
  * @param background the opaque background color.
@@ -121,7 +121,7 @@ fun @receiver:ColorInt Int.compositeColorOver(@ColorInt background: Int) = Color
 fun @receiver:ColorInt Int.calculateColorContrast(@ColorInt background: Int) = ColorUtils.calculateContrast(this, background)
 
 /**
- * Convert the current color to HSL components.
+ * Converts the current color to HSL components.
  *
  * - Note: The alpha component is ignored.
  * @see ColorUtils.colorToHSL
@@ -131,7 +131,7 @@ fun @receiver:ColorInt Int.calculateColorContrast(@ColorInt background: Int) = C
 fun @receiver:ColorInt Int.toHslColor() = FloatArray(3).also { ColorUtils.colorToHSL(this, it) }
 
 /**
- * Convert the current color to HSV components.
+ * Converts the current color to HSV components.
  *
  * - Note: The alpha component is ignored.
  * @see Color.colorToHSV
@@ -141,7 +141,7 @@ fun @receiver:ColorInt Int.toHslColor() = FloatArray(3).also { ColorUtils.colorT
 fun @receiver:ColorInt Int.toHsvColor() = FloatArray(3).also { Color.colorToHSV(this, it) }
 
 /**
- * Calculate the minimum alpha needed to reach [minContrastRatio] against [background].
+ * Calculates the minimum alpha needed to reach [minContrastRatio] against [background].
  * @see ColorUtils.calculateMinimumAlpha
  * @receiver the foreground color.
  * @param background the opaque background color.
@@ -153,7 +153,7 @@ fun @receiver:ColorInt Int.minimumColorAlpha(@ColorInt background: Int, minContr
     ColorUtils.calculateMinimumAlpha(this, background, minContrastRatio)
 
 /**
- * Convert integer color to a [ColorStateList] with a single default color.
+ * Converts integer color to a [ColorStateList] with a single default color.
  * @see ColorStateList.valueOf
  * @receiver the current color.
  * @return [ColorStateList]
@@ -161,7 +161,7 @@ fun @receiver:ColorInt Int.minimumColorAlpha(@ColorInt background: Int, minContr
 fun @receiver:ColorInt Int.toColorStateList() = ColorStateList.valueOf(this)
 
 /**
- * Blend between two ARGB colors using the given ratio.
+ * Blends between two ARGB colors using the given ratio.
  *
  * A blend ratio of 0.0f will result in [color1], 0.5f will give an even blend,
  * 1.0f will result in [color2].
@@ -178,7 +178,7 @@ fun @receiver:ColorInt Int.toColorStateList() = ColorStateList.valueOf(this)
 fun blendArgb(@ColorInt color1: Int, @ColorInt color2: Int, ratio: Float = 0.5f) = ColorUtils.blendARGB(color1, color2, ratio.coerceIn(0f, 1f))
 
 /**
- * Create an opaque color from normalized RGB components (compat).
+ * Creates an opaque color from normalized RGB components (compat).
  *
  * - Note: The result is undefined if components are outside 0–1.
  * @see Color.rgb
@@ -194,7 +194,7 @@ fun rgbCompat(red: Float, green: Float, blue: Float) =
     else Color.rgb((red * 255f + 0.5f).toInt(), (green * 255f + 0.5f).toInt(), (blue * 255f + 0.5f).toInt())
 
 /**
- * Create a color from normalized ARGB components (compat).
+ * Creates a color from normalized ARGB components (compat).
  *
  * - Note: The result is undefined if components are outside 0–1.
  * @see Color.argb
@@ -216,7 +216,7 @@ fun argbCompat(alpha: Float, red: Float, green: Float, blue: Float) =
     else Color.argb(alpha, red, green, blue)
 
 /**
- * Create a color from HSL components.
+ * Creates a color from HSL components.
  * @see Int.withAlphaColor
  * @see ColorUtils.HSLToColor
  * @param hue the hue (0–360).
@@ -231,7 +231,7 @@ fun hslColor(hue: Float, saturation: Float, lightness: Float, alpha: Float = 1f)
     ColorUtils.HSLToColor(floatArrayOf(hue, saturation, lightness)).withAlphaColor(alpha)
 
 /**
- * Create a color from HSV components.
+ * Creates a color from HSV components.
  * @see Int.withAlphaColor
  * @see Color.HSVToColor
  * @param hue the hue (0–360).
@@ -246,7 +246,7 @@ fun hsvColor(hue: Float, saturation: Float, value: Float, alpha: Float = 1f) =
     Color.HSVToColor(floatArrayOf(hue, saturation, value)).withAlphaColor(alpha)
 
 /**
- * Create a [ColorStateList] from ordered state specifications.
+ * Creates a [ColorStateList] from ordered state specifications.
  *
  * - Note: Each state array may contain multiple attributes. A negative attribute represents an
  *   absent state. An empty array matches any state. The first matching specification wins.
@@ -267,7 +267,7 @@ fun colorStateListOf(vararg statesAndColors: Pair<IntArray, Int>, @ColorInt defa
 // region Deprecated properties, functions and classes for backward compatibility
 
 /**
- * Determine whether the current color is a bright tone.
+ * Determines whether the current color is a bright tone.
  *
  * - Use [isLightColor] instead.
  */
@@ -275,7 +275,7 @@ fun colorStateListOf(vararg statesAndColors: Pair<IntArray, Int>, @ColorInt defa
 val @receiver:ColorInt Int.isBrightColor get() = isLightColor
 
 /**
- * Convert integer color to hex string.
+ * Converts integer color to hex string.
  *
  * - Use [toHexColorString] instead. Pass `includeAlpha = false` to retain RGB output.
  */
@@ -284,7 +284,7 @@ val @receiver:ColorInt Int.isBrightColor get() = isLightColor
 fun @receiver:ColorInt Int.toHexColor() = toHexColorString(includeAlpha = false)
 
 /**
- * Use (0.0f - 1.0f) to modify color transparency.
+ * Modifies color transparency using a value from 0.0f to 1.0f.
  *
  * - Use [withAlphaColor] instead.
  */
@@ -293,7 +293,7 @@ fun @receiver:ColorInt Int.toHexColor() = toHexColorString(includeAlpha = false)
 fun @receiver:ColorInt Int.toAlphaColor(value: Float) = withAlphaColor(value)
 
 /**
- * Use (0 - 255) to modify color transparency.
+ * Modifies color transparency using a value from 0 to 255.
  *
  * - Use [withAlphaColor] instead.
  */
@@ -302,7 +302,7 @@ fun @receiver:ColorInt Int.toAlphaColor(value: Float) = withAlphaColor(value)
 fun @receiver:ColorInt Int.toAlphaColor(value: Int) = withAlphaColor(value)
 
 /**
- * Convert integer color to a default [ColorStateList].
+ * Converts integer color to a default [ColorStateList].
  *
  * - Use [toColorStateList] instead.
  */
@@ -311,7 +311,7 @@ fun @receiver:ColorInt Int.toAlphaColor(value: Int) = withAlphaColor(value)
 fun @receiver:ColorInt Int.toNormalColorStateList() = toColorStateList()
 
 /**
- * Convert integer color to a default [ColorStateList].
+ * Converts integer color to a default [ColorStateList].
  *
  * - Use [takeIf] with [toColorStateList] instead. Filter only [Color.TRANSPARENT].
  */
@@ -326,7 +326,7 @@ fun @receiver:ColorInt Int.toNormalColorStateList() = toColorStateList()
 fun @receiver:ColorInt Int.toNullableColorStateList() = takeIf { it != Color.TRANSPARENT }?.toColorStateList()
 
 /**
- * Mix two colors.
+ * Mixes two colors.
  *
  * - Use [blendArgb] instead.
  */
@@ -480,7 +480,7 @@ object AttrState {
 }
 
 /**
- * Create a new [ColorStateList].
+ * Creates a new [ColorStateList].
  *
  * - Use [colorStateListOf] with state arrays instead. Replace [AttrState.NORMAL] with an empty array.
  */

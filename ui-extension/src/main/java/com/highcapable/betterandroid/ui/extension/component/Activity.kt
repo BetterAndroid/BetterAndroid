@@ -47,7 +47,7 @@ import com.highcapable.kavaref.extension.classOf
 val Activity.isInMultiWindowModeCompat get() = AndroidVersion.require(AndroidVersion.N, false) { isInMultiWindowMode }
 
 /**
- * Start an [Activity] instance [T].
+ * Starts an [Activity] instance [T].
  * @see Context.startActivityOrElse
  * @receiver the current context.
  * @param newTask whether to start with a new task, default false.
@@ -65,7 +65,7 @@ inline fun <reified T : Activity> Context.startActivity(
 )
 
 /**
- * Start an [Activity] instance [T].
+ * Starts an [Activity] instance [T].
  * @see Fragment.startActivityOrElse
  * @receiver the current context.
  * @param newTask whether to start with a new task, default false.
@@ -79,7 +79,7 @@ inline fun <reified T : Activity> Fragment.startActivity(
 ) = requireContext().startActivity<T>(newTask, options, intent)
 
 /**
- * Start an [Activity] using [ComponentName].
+ * Starts an [Activity] using [ComponentName].
  * @see Context.startActivityOrElse
  * @receiver the current context.
  * @param packageName the target package name.
@@ -103,7 +103,7 @@ inline fun Context.startActivity(
 )
 
 /**
- * Start an [Activity] using [ComponentName].
+ * Starts an [Activity] using [ComponentName].
  * @see Fragment.startActivityOrElse
  * @receiver the current context.
  * @param packageName the target package name.
@@ -122,7 +122,7 @@ inline fun Fragment.startActivity(
 ) = requireContext().startActivity(packageName, activityClass, newTask, options, intent)
 
 /**
- * Start an [Activity] using [ComponentName].
+ * Starts an [Activity] using [ComponentName].
  *
  * This function auto obtains the [Activity] class name that
  * the target app needs to start through [PackageManager.getLaunchIntentForPackage].
@@ -152,7 +152,7 @@ inline fun Context.startActivity(
 }
 
 /**
- * Start an [Activity] using [ComponentName].
+ * Starts an [Activity] using [ComponentName].
  *
  * This function auto obtains the [Activity] class name that
  * the target app needs to start through [PackageManager.getLaunchIntentForPackage].
@@ -177,7 +177,7 @@ inline fun Fragment.startActivity(
 ) = requireContext().startActivity(packageName, newTask, options, intent)
 
 /**
- * Start an [Activity] instance [T].
+ * Starts an [Activity] instance [T].
  * @receiver the current context.
  * @param newTask whether to start with a new task, default false.
  * @param options the [Bundle], default is null.
@@ -191,7 +191,7 @@ inline fun <reified T : Activity> Context.startActivityOrElse(
 ) = runCatching { startActivity<T>(newTask, options, intent) }.isSuccess
 
 /**
- * Start an [Activity] instance [T].
+ * Starts an [Activity] instance [T].
  * @receiver the current context.
  * @param newTask whether to start with a new task, default false.
  * @param options the [Bundle], default is null.
@@ -205,7 +205,7 @@ inline fun <reified T : Activity> Fragment.startActivityOrElse(
 ) = requireContext().startActivityOrElse<T>(newTask, options, intent)
 
 /**
- * Start an [Activity] using [ComponentName].
+ * Starts an [Activity] using [ComponentName].
  * @receiver the current context.
  * @param packageName the target package name.
  * @param activityClass the target app [Activity] class name.
@@ -224,7 +224,7 @@ inline fun Context.startActivityOrElse(
 ) = runCatching { startActivity(packageName, activityClass, newTask, options, intent) }.isSuccess
 
 /**
- * Start an [Activity] using [ComponentName].
+ * Starts an [Activity] using [ComponentName].
  * @receiver the current context.
  * @param packageName the target package name.
  * @param activityClass the target app [Activity] class name.
@@ -243,7 +243,7 @@ inline fun Fragment.startActivityOrElse(
 ) = requireContext().startActivityOrElse(packageName, activityClass, newTask, options, intent)
 
 /**
- * Start an [Activity] using [ComponentName].
+ * Starts an [Activity] using [ComponentName].
  *
  * This function auto obtains the [Activity] class name that
  * the target app needs to start through [PackageManager.getLaunchIntentForPackage].
@@ -269,7 +269,7 @@ inline fun Context.startActivityOrElse(
 }
 
 /**
- * Start an [Activity] using [ComponentName].
+ * Starts an [Activity] using [ComponentName].
  *
  * This function auto obtains the [Activity] class name that
  * the target app needs to start through [PackageManager.getLaunchIntentForPackage].
@@ -292,7 +292,7 @@ inline fun Fragment.startActivityOrElse(
 ) = requireContext().startActivityOrElse(packageName, newTask, options, intent)
 
 /**
- * Start an [Activity].
+ * Starts an [Activity].
  * @receiver the current context.
  * @param intent the intent to start.
  * @param options the [Bundle], default is null.
@@ -301,7 +301,7 @@ inline fun Fragment.startActivityOrElse(
 fun Context.startActivityOrElse(intent: Intent, options: Bundle? = null) = runCatching { startActivity(intent, options) }.isSuccess
 
 /**
- * Start an [Activity].
+ * Starts an [Activity].
  * @receiver the current context.
  * @param intent the intent to start.
  * @param options the [Bundle], default is null.

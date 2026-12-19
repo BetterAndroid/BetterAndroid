@@ -29,7 +29,7 @@ package com.highcapable.betterandroid.ui.component.notification.proxy
 internal interface INotificationWrapper {
 
     /**
-     * Create the instance.
+     * Creates the instance.
      * @return [Any] the notification instance.
      */
     val instance: Any

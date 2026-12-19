@@ -50,7 +50,7 @@ class PagerAdapterBuilder<E> private constructor(private val adapterContext: Con
     companion object {
 
         /**
-         * Create a new [PagerAdapterBuilder]<[E]> from [context].
+         * Creates a new [PagerAdapterBuilder]<[E]> from [context].
          * @see ViewPager.bindAdapter
          * @param context the current context.
          * @return [PagerAdapterBuilder]<[E]>
@@ -72,13 +72,13 @@ class PagerAdapterBuilder<E> private constructor(private val adapterContext: Con
     private val emptyDataSet = emptyList<E>()
 
     /**
-     * Get the entity [E].
-     * @return [E] or null.
+     * Returns the current data set.
+     * @return [List]<[E]>
      */
     private fun currentDataSet() = listDataCallback?.invoke() ?: emptyDataSet
 
     /**
-     * Get the entity [E].
+     * Gets the entity [E].
      * @param dataSet the current data set snapshot.
      * @param position the current position.
      * @return [E] or null.
@@ -88,7 +88,7 @@ class PagerAdapterBuilder<E> private constructor(private val adapterContext: Con
     }
 
     /**
-     * Manually set the total number of data to be displayed.
+     * Manually sets the total number of items to display.
      *
      * If you need an existing data array of entities, please bind using [onBindData].
      *
@@ -98,7 +98,7 @@ class PagerAdapterBuilder<E> private constructor(private val adapterContext: Con
     var dataSetCount = -1
 
     /**
-     * Manually set the total number of data to be displayed.
+     * Manually sets the total number of items to display.
      *
      * If you need an existing data array of entities, please bind using [onBindData].
      *
@@ -110,21 +110,21 @@ class PagerAdapterBuilder<E> private constructor(private val adapterContext: Con
     fun dataSetCount(dataSetCount: Int) = apply { this.dataSetCount = dataSetCount }
 
     /**
-     * Bind [List] to [PagerAdapter].
+     * Binds [List] to [PagerAdapter].
      * @param result callback the data.
      * @return [PagerAdapterBuilder]<[E]>
      */
     fun onBindData(result: (() -> List<E>)) = apply { listDataCallback = result }
 
     /**
-     * Add and bind the page's [PagerMediator].
+     * Adds and binds the page's [PagerMediator].
      * @param body the [PagerMediator] builder body.
      * @return [PagerAdapterBuilder]<[E]>
      */
     fun onBindMediators(body: PagerMediator.() -> Unit) = apply { pagerMediatorsCallback = body }
 
     /**
-     * Create and add view holder from [ViewHolderDelegate]<[VD]>.
+     * Creates and adds a view holder from [ViewHolderDelegate]<[VD]>.
      * @param delegate the custom page view delegate.
      * @param viewHolder callback and return each bound item function.
      * @return [PagerAdapterBuilder]<[E]>
@@ -147,7 +147,7 @@ class PagerAdapterBuilder<E> private constructor(private val adapterContext: Con
     }
 
     /**
-     * Create and add view holder from [ViewBinding]<[VB]>.
+     * Creates and adds a view holder from [ViewBinding]<[VB]>.
      * @param viewHolder callback and return each bound item function.
      * @return [PagerAdapterBuilder]<[E]>
      */
@@ -156,7 +156,7 @@ class PagerAdapterBuilder<E> private constructor(private val adapterContext: Con
     ) = onBindPageView(ViewBinding<VB>(), viewHolder)
 
     /**
-     * Create and add view holder from [ViewBinding]<[VB]>.
+     * Creates and adds a view holder from [ViewBinding]<[VB]>.
      * @param bindingBuilder the view binding builder.
      * @param viewHolder callback and return each bound item function.
      * @return [PagerAdapterBuilder]<[E]>
@@ -168,7 +168,7 @@ class PagerAdapterBuilder<E> private constructor(private val adapterContext: Con
     ) = onBindPageView(ViewBindingHolderDelegate(bindingBuilder), viewHolder)
 
     /**
-     * Create and add view holder from XML layout ID.
+     * Creates and adds a view holder from an XML layout ID.
      * @param resId item view layout ID.
      * @param viewHolder callback and return each bound item function.
      * @return [PagerAdapterBuilder]<[E]>
@@ -203,7 +203,7 @@ class PagerAdapterBuilder<E> private constructor(private val adapterContext: Con
         }
 
         /**
-         * Get the current each item function callbacks.
+         * Gets the current each item function callbacks.
          * @param position the current position.
          * @return [BaseViewHolder]<[E]> or null.
          */

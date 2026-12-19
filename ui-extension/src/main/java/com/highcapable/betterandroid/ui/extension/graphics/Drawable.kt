@@ -62,7 +62,7 @@ open class GradientDrawableCompat : GradientDrawable() {
 }
 
 /**
- * Set drawable padding (compat).
+ * Sets drawable padding (compat).
  *
  * - If target sdk lower than Android 10 (29),
  *   you need to use [GradientDrawableCompat] for backward compatibility.
@@ -81,7 +81,7 @@ fun GradientDrawable.setPaddingCompat(@Px left: Int, @Px top: Int, @Px right: In
 }
 
 /**
- * Set drawable padding.
+ * Sets drawable padding.
  *
  * - Note: Only listed [Drawable]s are supported.
  * @see RippleDrawable
@@ -104,14 +104,14 @@ fun Drawable.setPadding(@Px left: Int, @Px top: Int, @Px right: Int, @Px bottom:
 }
 
 /**
- * Set drawable padding.
+ * Sets drawable padding.
  * @receiver the current drawable.
  * @param size the size of the top, left, bottom and right (px).
  */
 fun Drawable.setPadding(@Px size: Int) = setPadding(size, size, size, size)
 
 /**
- * Update drawable padding.
+ * Updates drawable padding.
  * @receiver the current drawable.
  * @param left the left (px).
  * @param top the top (px).
@@ -137,7 +137,7 @@ fun Drawable.updatePadding(
 }
 
 /**
- * Update drawable padding.
+ * Updates drawable padding.
  * @receiver the current drawable.
  * @param horizontal the horizontal (px).
  * @param vertical the vertical (px).

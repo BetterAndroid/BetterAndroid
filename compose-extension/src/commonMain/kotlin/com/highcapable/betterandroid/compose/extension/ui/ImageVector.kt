@@ -31,7 +31,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.unit.Dp
 
 /**
- * Create an [ImageVector] with [ImageVector.Builder].
+ * Creates an [ImageVector] with [ImageVector.Builder].
  * @param name the name of the image vector, default is [DefaultGroupName].
  * @param defaultWidth the default width of the image vector.
  * @param defaultHeight the default height of the image vector.

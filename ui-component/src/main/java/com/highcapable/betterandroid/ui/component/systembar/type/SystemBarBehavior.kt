@@ -29,8 +29,8 @@ enum class SystemBarBehavior {
     DEFAULT,
 
     /**
-     * Appears as a semi-transparent system bars that slides out of the full screen
-     * and continues to hide after a period of time.
+     * The system bars slide into view as a semi-transparent overlay
+     * and hide again after a period of time.
      */
     SHOW_TRANSIENT_BARS_BY_SWIPE
 }

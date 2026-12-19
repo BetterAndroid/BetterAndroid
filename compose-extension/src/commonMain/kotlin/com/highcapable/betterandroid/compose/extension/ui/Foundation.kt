@@ -40,7 +40,7 @@ import androidx.compose.foundation.selection.selectable as foundationSelectable
 import androidx.compose.foundation.selection.toggleable as foundationToggleable
 
 /**
- * Draw content with [disabledAlpha] if [enabled] is false.
+ * Draws content with [disabledAlpha] if [enabled] is false.
  * @receiver [Modifier]
  * @param enabled whether the content is enabled.
  * @param disabledAlpha the alpha value when the content is disabled, default is 0.5f.

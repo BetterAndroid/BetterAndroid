@@ -52,7 +52,7 @@ class NotificationWrapper internal constructor(internal var builder: Notificatio
     }
 
     /**
-     * Get the defaults value from [NotificationChannelBuilder].
+     * Gets the defaults value from [NotificationChannelBuilder].
      * @receiver the current builder.
      * @return [Int]
      */
@@ -67,7 +67,7 @@ class NotificationWrapper internal constructor(internal var builder: Notificatio
     }
 
     /**
-     * Convert [AudioAttributes] to [AudioManager] types.
+     * Converts [AudioAttributes] to [AudioManager] types.
      * @receiver the [AudioAttributes] type.
      * @return [Int]
      */
@@ -82,7 +82,7 @@ class NotificationWrapper internal constructor(internal var builder: Notificatio
     }
 
     /**
-     * Convert [NotificationImportance] to [NotificationCompat] types.
+     * Converts [NotificationImportance] to [NotificationCompat] types.
      * @receiver the [NotificationImportance] type.
      * @return [Int]
      */

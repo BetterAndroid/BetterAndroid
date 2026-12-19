@@ -32,7 +32,7 @@ import android.os.Bundle
 import com.highcapable.betterandroid.system.extension.utils.AndroidVersion
 
 /**
- * Register a broadcast receiver.
+ * Registers a broadcast receiver.
  *
  * Usage:
  *
@@ -98,7 +98,7 @@ fun Context.registerReceiver(
 }
 
 /**
- * Send a broadcast.
+ * Sends a broadcast.
  *
  * Usage:
  *
@@ -140,7 +140,7 @@ fun Context.sendBroadcast(
 }
 
 /**
- * Create a [BroadcastReceiver] body.
+ * Creates a [BroadcastReceiver] body.
  *
  * Usage:
  *

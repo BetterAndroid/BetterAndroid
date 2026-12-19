@@ -110,16 +110,14 @@ open class GridLayoutManager : AndroidXGridLayoutManager {
     }
 
     /**
-     * Convert the current position of the item view excluding the header view
-     * param position the current position.
+     * Converts the current position of the item view excluding the header view.
      * @param position the current position.
      * @return [Int]
      */
     protected fun excludingPosition(position: Int) = base?.adapter?.wrapper?.excludingPosition(position) ?: position
 
     /**
-     * Convert the current position of the item view excluding the header view
-     * param position the current position.
+     * Converts the current position of the item view including the header view.
      * @param position the current position.
      * @return [Int]
      */

@@ -29,7 +29,7 @@ package com.highcapable.betterandroid.ui.component.adapter.base
 internal interface IAdapterBuilder {
 
     /**
-     * Create the instance.
+     * Creates the instance.
      * @return [Any] the adapter instance.
      */
     fun build(): Any

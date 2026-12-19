@@ -31,7 +31,7 @@ import androidx.core.app.RemoteInput
 import androidx.core.graphics.drawable.IconCompat
 
 /**
- * Create a notification action.
+ * Creates a notification action.
  * @param icon the drawable resource ID that represents the action.
  * @param title the title of the action.
  * @param intent the intent to fire when users trigger the action.
@@ -46,7 +46,7 @@ inline fun NotificationAction(
 ) = NotificationCompat.Action.Builder(icon, title, intent).apply(builder).build()
 
 /**
- * Create a notification action.
+ * Creates a notification action.
  * @param icon the icon that represents the action.
  * @param title the title of the action.
  * @param intent the intent to fire when users trigger the action.
@@ -61,7 +61,7 @@ inline fun NotificationAction(
 ) = NotificationCompat.Action.Builder(icon, title, intent).apply(builder).build()
 
 /**
- * Create a notification action from an existing action.
+ * Creates a notification action from an existing action.
  * @param action the existing action.
  * @param builder the [NotificationCompat.Action.Builder] builder body.
  * @return [NotificationCompat.Action]
@@ -72,7 +72,7 @@ inline fun NotificationAction(
 ) = NotificationCompat.Action.Builder(action).apply(builder).build()
 
 /**
- * Create a notification remote input.
+ * Creates a notification remote input.
  * @param resultKey the key that refers to this input when collected from the user.
  * @param builder the [RemoteInput.Builder] builder body.
  * @return [RemoteInput]
@@ -83,7 +83,7 @@ inline fun NotificationRemoteInput(
 ) = RemoteInput.Builder(resultKey).apply(builder).build()
 
 /**
- * Add a notification remote input to an action builder.
+ * Adds a notification remote input to an action builder.
  * @see NotificationCompat.Action.Builder.addRemoteInput
  * @param resultKey the key that refers to this input when collected from the user.
  * @param builder the [RemoteInput.Builder] builder body.

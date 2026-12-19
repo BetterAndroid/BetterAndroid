@@ -108,7 +108,7 @@ inline fun <reified T : Activity> LifecycleOwner.activity() = activity as? T?
 inline fun <reified T : Activity> LifecycleOwner.requireActivity() = requireActivity() as? T? ?: error("LifecycleOwner is not ${classOf<T>()}.")
 
 /**
- * Get the [LifecycleOwner] from a context.
+ * Gets the [LifecycleOwner] from a context.
  *
  * The context must be attached to a [LifecycleOwner].
  * @see Context.requireLifecycleOwner
@@ -122,7 +122,7 @@ val Context.lifecycleOwner: LifecycleOwner? get() = when (this) {
 }
 
 /**
- * Get the [LifecycleOwner] from a context.
+ * Gets the [LifecycleOwner] from a context.
  *
  * The context must be attached to a [LifecycleOwner].
  * @receiver [Context]
@@ -132,7 +132,7 @@ val Context.lifecycleOwner: LifecycleOwner? get() = when (this) {
 fun Context.requireLifecycleOwner() = lifecycleOwner ?: error("Context $this does not implement LifecycleOwner.")
 
 /**
- * Get the [LifecycleOwner] from the view.
+ * Gets the [LifecycleOwner] from the view.
  *
  * The view must be attached to a [LifecycleOwner].
  * @see View.requireLifecycleOwner
@@ -151,7 +151,7 @@ val View.lifecycleOwner: LifecycleOwner?
     }
 
 /**
- * Get the [LifecycleOwner] from the view.
+ * Gets the [LifecycleOwner] from the view.
  *
  * The view must be attached to a [FragmentActivity] or [Activity].
  * @see View.lifecycleOwner

@@ -72,7 +72,7 @@ actual fun Popup(
 }
 
 /**
- * Convert [AndroidKeyEvent] to [KeyEvent].
+ * Converts [AndroidKeyEvent] to [KeyEvent].
  * @return [KeyEvent]
  */
 private fun AndroidKeyEvent.toPlatformExpect() = KeyEvent(nativeKeyEvent = this)

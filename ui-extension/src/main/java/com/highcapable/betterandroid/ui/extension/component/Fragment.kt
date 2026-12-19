@@ -40,14 +40,14 @@ import com.highcapable.betterandroid.ui.extension.view.firstChildOrNull
 import android.R as Android_R
 
 /**
- * Get the [FragmentManager] from [FragmentActivity].
+ * Gets the [FragmentManager] from [FragmentActivity].
  * @receiver [FragmentActivity]
  * @return [FragmentManager]
  */
 fun FragmentActivity.fragmentManager() = supportFragmentManager
 
 /**
- * Get the [FragmentManager] from [Fragment].
+ * Gets the [FragmentManager] from [Fragment].
  * @receiver [Fragment]
  * @param parent whether to get the parent [FragmentManager], default false.
  * @return [FragmentManager]
@@ -55,14 +55,14 @@ fun FragmentActivity.fragmentManager() = supportFragmentManager
 fun Fragment.fragmentManager(parent: Boolean = false) = if (parent) parentFragmentManager else childFragmentManager
 
 /**
- * Get the parent [Fragment].
+ * Gets the parent [Fragment].
  * @receiver [Fragment]
  * @return [T] or null.
  */
 inline fun <reified T : Fragment> Fragment.parentFragment() = parentFragment as? T?
 
 /**
- * Find an exists [Fragment] by [id].
+ * Finds an existing [Fragment] by [id].
  * @see FragmentManager.findFragmentById
  * @receiver [FragmentManager]
  * @param id the [Fragment] ID to find.
@@ -71,7 +71,7 @@ inline fun <reified T : Fragment> Fragment.parentFragment() = parentFragment as?
 inline fun <reified T : Fragment> FragmentManager.findFragment(@IdRes id: Int) = findFragmentById(id) as? T?
 
 /**
- * Find an exists [Fragment] by [tag].
+ * Finds an existing [Fragment] by [tag].
  * @see FragmentManager.findFragmentByTag
  * @receiver [FragmentManager]
  * @param tag the [Fragment] tag to find.
@@ -80,14 +80,14 @@ inline fun <reified T : Fragment> FragmentManager.findFragment(@IdRes id: Int) =
 inline fun <reified T : Fragment> FragmentManager.findFragment(tag: String) = findFragmentByTag(tag) as? T?
 
 /**
- * Create a [FragmentTransaction] body.
+ * Creates a [FragmentTransaction] body.
  * @param body the [FragmentTransaction] body.
  * @return [FragmentTransaction] body.
  */
 fun FragmentTransaction(body: FragmentTransaction.() -> Unit) = body
 
 /**
- * Attach [Fragment] to a host.
+ * Attaches [Fragment] to a host.
  * @receiver the [Fragment] that needs to be bound to.
  * @param host the host that needs to be bound to, must be [FragmentActivity] or [Fragment].
  * @param container the container view that needs to be bound to, must be a [View] or view id ([Int]),
@@ -119,7 +119,7 @@ fun Fragment.attach(
 }
 
 /**
- * Use the current [Fragment] from host to replace the existing one.
+ * Replaces the existing fragment with the current [Fragment].
  * @receiver the [Fragment] that needs to be replaced to.
  * @param host the host that needs to be replaced to, must be [FragmentActivity] or [Fragment].
  * @param container the container view that needs to be replaced to, must be a [View] or view id ([Int]),
@@ -155,9 +155,9 @@ fun Fragment.replace(
 }
 
 /**
- * Show the current [Fragment].
+ * Shows the current [Fragment].
  *
- * If [Fragment.isAdded] returns false, this function will no effect.
+ * Has no effect if [Fragment.isAdded] returns false.
  * @receiver the current [Fragment].
  * @param host the current host of this [Fragment], must be [FragmentActivity] or [Fragment],
  * default is current [Fragment.parentFragment] or [Fragment.requireActivity].
@@ -183,9 +183,9 @@ fun Fragment.show(
 }
 
 /**
- * Hide the current [Fragment].
+ * Hides the current [Fragment].
  *
- * If [Fragment.isAdded] returns false, this function will no effect.
+ * Has no effect if [Fragment.isAdded] returns false.
  * @receiver the current [Fragment].
  * @param host the current host of this [Fragment], must be [FragmentActivity] or [Fragment],
  * default is current [Fragment.parentFragment] or [Fragment.requireActivity].
@@ -211,9 +211,9 @@ fun Fragment.hide(
 }
 
 /**
- * Detach and remove [Fragment] from host.
+ * Detaches and removes [Fragment] from host.
  *
- * If [Fragment.isAdded] returns false, this function will no effect.
+ * Has no effect if [Fragment.isAdded] returns false.
  * @receiver the [Fragment] that needs to be removed.
  * @param host the current host of this [Fragment], must be [FragmentActivity] or [Fragment],
  * default is current [Fragment.parentFragment] or [Fragment.requireActivity].
@@ -239,7 +239,7 @@ fun Fragment.detach(
 }
 
 /**
- * Get the [FragmentManager] from [FragmentActivity] or [Fragment].
+ * Gets the [FragmentManager] from [FragmentActivity] or [Fragment].
  * @receiver the current [FragmentActivity] or [Fragment].
  * @return [FragmentManager]
  * @throws IllegalStateException if the host type is not [FragmentActivity] or [Fragment].
@@ -251,7 +251,7 @@ private fun LifecycleOwner.fragmentManager() = when (this) {
 }
 
 /**
- * Get the root view from current host.
+ * Gets the root view from current host.
  * @receiver the current [LifecycleOwner].
  * @param generateViewId whether to generate a view id when the resolved root view has no id.
  * @return [ViewGroup]
@@ -267,7 +267,7 @@ private fun LifecycleOwner.requireRootView(generateViewId: Boolean) = when (this
 }
 
 /**
- * Resolve the [Fragment] container view id.
+ * Resolves the [Fragment] container view id.
  * @receiver the container that needs to be bound to.
  * @param default the default container view.
  * @param generateViewId whether to generate a view id when the container view has no id.
@@ -289,7 +289,7 @@ private fun Any?.resolveFragmentContainer(default: View, generateViewId: Boolean
 }
 
 /**
- * Generate or validate the id of the Fragment container view.
+ * Generates or validates the id of the Fragment container view.
  */
 private fun View.ensureFragmentContainerId(generateViewId: Boolean) {
     if (id != View.NO_ID) return
@@ -298,7 +298,7 @@ private fun View.ensureFragmentContainerId(generateViewId: Boolean) {
 }
 
 /**
- * Check if the [Fragment] is added to the host.
+ * Checks if the [Fragment] is added to the host.
  * @receiver the current [Fragment].
  * @param action the action name.
  * @return [Boolean]
@@ -311,7 +311,7 @@ private fun Fragment.checkIsAdded(action: String): Boolean {
 }
 
 /**
- * Generate a random tag for [Fragment].
+ * Generates a random tag for [Fragment].
  * @receiver the current fragment.
  * @return [String] random tag.
  */

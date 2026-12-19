@@ -59,7 +59,7 @@ class BaseAdapterBuilder<E> private constructor(private val adapterContext: Cont
         private const val ITEM_NO_ID = -1L
 
         /**
-         * Create a new [BaseAdapterBuilder]<[E]> from [context].
+         * Creates a new [BaseAdapterBuilder]<[E]> from [context].
          * @see ListView.bindAdapter
          * @see AutoCompleteTextView.bindAdapter
          * @see ListPopupWindow.bindAdapter
@@ -101,13 +101,13 @@ class BaseAdapterBuilder<E> private constructor(private val adapterContext: Cont
     }
 
     /**
-     * Get the entity [E].
-     * @return [E] or null.
+     * Returns the current data set.
+     * @return [List]<[E]>
      */
     private fun currentDataSet() = listDataCallback?.invoke() ?: emptyDataSet
 
     /**
-     * Get the entity [E].
+     * Gets the entity [E].
      * @param dataSet the current data set snapshot.
      * @param position the current position.
      * @return [E] or null.
@@ -117,7 +117,7 @@ class BaseAdapterBuilder<E> private constructor(private val adapterContext: Cont
     }
 
     /**
-     * Manually set the total number of data to be displayed.
+     * Manually sets the total number of items to display.
      *
      * If you need an existing data array of entities, please bind using [onBindData].
      *
@@ -127,7 +127,7 @@ class BaseAdapterBuilder<E> private constructor(private val adapterContext: Cont
     var dataSetCount = -1
 
     /**
-     * Manually set the total number of data to be displayed.
+     * Manually sets the total number of items to display.
      *
      * If you need an existing data array of entities, please bind using [onBindData].
      *
@@ -139,30 +139,30 @@ class BaseAdapterBuilder<E> private constructor(private val adapterContext: Cont
     fun dataSetCount(dataSetCount: Int) = apply { this.dataSetCount = dataSetCount }
 
     /**
-     * Bind [Filter] to [BaseAdapter].
+     * Binds [Filter] to [BaseAdapter].
      * @param result callback the data.
      * @return [BaseAdapterBuilder]<[E]>
      */
     fun onBindFilter(result: (() -> Filter)) = apply { filterCallback = result }
 
     /**
-     * Bind [List] to [BaseAdapter].
+     * Binds [List] to [BaseAdapter].
      * @param result callback the data.
      * @return [BaseAdapterBuilder]<[E]>
      */
     fun onBindData(result: (() -> List<E>)) = apply { listDataCallback = result }
 
     /**
-     * Bind each item ID to [BaseAdapter].
+     * Binds each item ID to [BaseAdapter].
      *
-     * If not set will use current position as the ID.
+     * Uses the current position as the ID if no callback is set.
      * @param entityId callback the item ID function.
      * @return [BaseAdapterBuilder]<[E]>
      */
     fun onBindItemId(entityId: (entity: E, position: Int) -> Long) = apply { entityIdCallback = entityId }
 
     /**
-     * Create and add view holder from [ViewHolderDelegate]<[VD]>.
+     * Creates and adds a view holder from [ViewHolderDelegate]<[VD]>.
      * @param delegate the custom item view delegate.
      * @param viewHolder callback and return each bound item function.
      * @return [BaseAdapterBuilder]<[E]>
@@ -185,7 +185,7 @@ class BaseAdapterBuilder<E> private constructor(private val adapterContext: Cont
     }
 
     /**
-     * Create and add view holder from [ViewBinding]<[VB]>.
+     * Creates and adds a view holder from [ViewBinding]<[VB]>.
      * @param viewHolder callback and return each bound item function.
      * @return [BaseAdapterBuilder]<[E]>
      */
@@ -194,7 +194,7 @@ class BaseAdapterBuilder<E> private constructor(private val adapterContext: Cont
     ) = onBindItemView(ViewBinding<VB>(), viewHolder)
 
     /**
-     * Create and add view holder from [ViewBinding]<[VB]>.
+     * Creates and adds a view holder from [ViewBinding]<[VB]>.
      * @param bindingBuilder the view binding builder.
      * @param viewHolder callback and return each bound item function.
      * @return [BaseAdapterBuilder]<[E]>
@@ -206,7 +206,7 @@ class BaseAdapterBuilder<E> private constructor(private val adapterContext: Cont
     ) = onBindItemView(ViewBindingHolderDelegate(bindingBuilder), viewHolder)
 
     /**
-     * Create and add view holder from XML layout ID.
+     * Creates and adds a view holder from an XML layout ID.
      * @param resId item view layout ID.
      * @param viewHolder callback and return each bound item function.
      * @return [BaseAdapterBuilder]<[E]>
@@ -217,7 +217,7 @@ class BaseAdapterBuilder<E> private constructor(private val adapterContext: Cont
     ) = onBindItemView(XmlLayoutHolderDelegate(resId), viewHolder)
 
     /**
-     * Set the item view on click events.
+     * Sets the item view on click events.
      * @param id specific an item ID to bind the on click event, default is [ITEM_NO_ID].
      * @param onClick callback and return each bound item function (the on click event callback).
      * @return [BaseAdapterBuilder]<[E]>
@@ -227,7 +227,7 @@ class BaseAdapterBuilder<E> private constructor(private val adapterContext: Cont
         apply { viewHolderOnClickCallbacks[id] = onClick }
 
     /**
-     * Set the item view on long click events.
+     * Sets the item view on long click events.
      * @param id specific an item ID to bind the on long click event, default is [ITEM_NO_ID].
      * @param onLongClick callback and return each bound item function (the on long click event callback).
      * @return [BaseAdapterBuilder]<[E]>
@@ -347,7 +347,7 @@ class BaseAdapterBuilder<E> private constructor(private val adapterContext: Cont
         }
 
         /**
-         * Call the onClick event.
+         * Calls the onClick event.
          * @param view the current view.
          * @param position the current position.
          */
@@ -363,7 +363,7 @@ class BaseAdapterBuilder<E> private constructor(private val adapterContext: Cont
         }
 
         /**
-         * Call the onLongClick event.
+         * Calls the onLongClick event.
          * @param view the current view.
          * @param position the current position.
          * @return [Boolean]

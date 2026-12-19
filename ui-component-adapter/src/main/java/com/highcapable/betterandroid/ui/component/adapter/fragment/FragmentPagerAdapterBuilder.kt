@@ -45,7 +45,7 @@ class FragmentPagerAdapterBuilder private constructor(private val lcOwner: Lifec
     companion object {
 
         /**
-         * Create a new [FragmentPagerAdapter] from [activity].
+         * Creates a new [FragmentPagerAdapter] from [activity].
          * @see ViewPager.bindFragments
          * @param activity the current activity.
          * @param behavior the current behavior.
@@ -55,7 +55,7 @@ class FragmentPagerAdapterBuilder private constructor(private val lcOwner: Lifec
         fun from(activity: FragmentActivity, behavior: Int) = FragmentPagerAdapterBuilder(activity, behavior)
 
         /**
-         * Create a new [FragmentPagerAdapter] from [fragment].
+         * Creates a new [FragmentPagerAdapter] from [fragment].
          * @see ViewPager.bindFragments
          * @param fragment the current fragment.
          * @param behavior the current behavior.
@@ -65,7 +65,7 @@ class FragmentPagerAdapterBuilder private constructor(private val lcOwner: Lifec
         fun from(fragment: Fragment, behavior: Int) = FragmentPagerAdapterBuilder(fragment, behavior)
 
         /**
-         * Create a new [FragmentPagerAdapter] from [instance].
+         * Creates a new [FragmentPagerAdapter] from [instance].
          *
          * - This function is deprecated, use [from] instead.
          */
@@ -94,14 +94,14 @@ class FragmentPagerAdapterBuilder private constructor(private val lcOwner: Lifec
     fun pageCount(pageCount: Int) = apply { this.pageCount = pageCount }
 
     /**
-     * Add and bind each [PagerMediator] of pages.
+     * Adds and binds each [PagerMediator] of pages.
      * @param body the [PagerMediator] builder body.
      * @return [FragmentPagerAdapterBuilder]
      */
     fun onBindMediators(body: PagerMediator.() -> Unit) = apply { pagerMediatorsCallback = body }
 
     /**
-     * Add and create each [Fragment].
+     * Adds and creates each [Fragment].
      * @param bindFragments callback and return each [Fragment].
      * @return [FragmentPagerAdapterBuilder]
      */

@@ -49,7 +49,7 @@ expect class PlatformSystemBarsController internal constructor(actual: NativeSys
     internal val actual: NativeSystemBarsController?
 
     /**
-     * Get or set the behavior of system bars.
+     * Gets or sets the behavior of system bars.
      *
      * The default behavior type is [PlatformSystemBarBehavior.Immersive].
      * @return [PlatformSystemBarBehavior]
@@ -57,19 +57,19 @@ expect class PlatformSystemBarsController internal constructor(actual: NativeSys
     var behavior: PlatformSystemBarBehavior
 
     /**
-     * Show system bars.
+     * Shows system bars.
      * @param type the system bars type.
      */
     fun show(type: PlatformSystemBars)
 
     /**
-     * Hide system bars.
+     * Hides system bars.
      * @param type the system bars type.
      */
     fun hide(type: PlatformSystemBars)
 
     /**
-     * Get or set the style of status bars.
+     * Gets or sets the style of status bars.
      * @see PlatformSystemBarStyle
      * @see setStyle
      * @return [PlatformSystemBarStyle]
@@ -77,7 +77,7 @@ expect class PlatformSystemBarsController internal constructor(actual: NativeSys
     var statusBarStyle: PlatformSystemBarStyle
 
     /**
-     * Get or set the style of navigation bars.
+     * Gets or sets the style of navigation bars.
      *
      * - Note: The [PlatformSystemBarStyle.darkContent] will no-op for iOS.
      * @see PlatformSystemBarStyle
@@ -88,7 +88,7 @@ expect class PlatformSystemBarsController internal constructor(actual: NativeSys
 }
 
 /**
- * Set the style of system bars.
+ * Sets the style of system bars.
  *
  * You can also use the [PlatformSystemBarsController.statusBarStyle]
  * and [PlatformSystemBarsController.navigationBarStyle].
@@ -105,7 +105,7 @@ expect class PlatformSystemBarsController internal constructor(actual: NativeSys
 fun PlatformSystemBarsController.setStyle(style: PlatformSystemBarStyle) = setStyle(style, style)
 
 /**
- * Set the style of system bars.
+ * Sets the style of system bars.
  *
  * You can also use the [PlatformSystemBarsController.statusBarStyle]
  * and [PlatformSystemBarsController.navigationBarStyle].
@@ -157,19 +157,19 @@ enum class PlatformSystemBarBehavior {
     /**
      * - Android:
      *
-     * Appears as a semi-transparent system bars that slides out of the full screen
-     * and continues to hide after a period of time.
+     * The system bars slide into view as a semi-transparent overlay
+     * and hide again after a period of time.
      *
      * - iOS:
      *
      * The system bars can be revealed temporarily with system gestures
-     * when the status bars hide, but disappears after a period of time.
+     * when the status bars hide, but disappear after a period of time.
      */
     Immersive
 }
 
 /**
- * Defines the style of the platfom system bars.
+ * Defines the style of the platform system bars.
  * @param color the background color.
  * @param darkContent whether the content color is dark.
  */
@@ -181,9 +181,9 @@ data class PlatformSystemBarStyle(val color: Color = Color.Unspecified, val dark
         /**
          * An auto system bar style.
          *
-         * Follow the dark mode of the system,
-         * the light mode uses a white background & dark content color,
-         * and the dark mode uses a black background & light content color.
+         * Follows the system dark mode setting.
+         * Light mode uses a white background & dark content color,
+         * and dark mode uses a black background & light content color.
          */
         @Stable
         val Auto = PlatformSystemBarStyle()
@@ -191,9 +191,9 @@ data class PlatformSystemBarStyle(val color: Color = Color.Unspecified, val dark
         /**
          * An auto transparent system bar style.
          *
-         * Follow the dark mode of the system,
-         * the light mode uses a dark content color, and the dark mode uses
-         * a light content color, the both mode uses a transparent background.
+         * Follows the system dark mode setting.
+         * Light mode uses a dark content color, and dark mode uses
+         * a light content color. Both modes use a transparent background.
          */
         @Stable
         val AutoTransparent = PlatformSystemBarStyle(color = Color.Transparent)
@@ -261,7 +261,7 @@ data class PlatformSystemBarStyle(val color: Color = Color.Unspecified, val dark
 }
 
 /**
- * Creates and remember a [PlatformSystemBarsController].
+ * Creates and remembers a [PlatformSystemBarsController].
  *
  * Please visit the [compose-multiplatform](https://betterandroid.github.io/BetterAndroid/en/library/compose-multiplatform#system-bars-status-bars-navigation-bars-home-indicator-etc)
  * documentation for usage.
@@ -271,7 +271,7 @@ data class PlatformSystemBarStyle(val color: Color = Color.Unspecified, val dark
 expect fun rememberSystemBarsController(): PlatformSystemBarsController
 
 /**
- * Resolve the [NativeSystemBarsController].
+ * Resolves the [NativeSystemBarsController].
  *
  * If the [NativeSystemBarsController] is destroyed or null, this will return null.
  * @receiver [PlatformSystemBarsController]

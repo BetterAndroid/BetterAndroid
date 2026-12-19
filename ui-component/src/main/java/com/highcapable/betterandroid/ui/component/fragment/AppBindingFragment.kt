@@ -84,7 +84,7 @@ open class AppBindingFragment<VB : ViewBinding> : BaseFragment(), IViewBinding<V
     }
 
     /**
-     * Called when inflate the [ViewBinding] for current fragment.
+     * Called when inflating the [ViewBinding] for the current fragment.
      *
      * You can override this function to manually create the current [ViewBinding].
      * @param inflater the current layout inflater.

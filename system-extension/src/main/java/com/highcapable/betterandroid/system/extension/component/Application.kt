@@ -36,7 +36,7 @@ import com.highcapable.kavaref.KavaRef.Companion.resolve
 import com.highcapable.kavaref.extension.classOf
 
 /**
- * Get the current component name of this application.
+ * Gets the current component name of this application.
  *
  * Usage:
  *
@@ -50,7 +50,7 @@ import com.highcapable.kavaref.extension.classOf
 inline fun <reified T : Any> Context.getComponentName() = getComponentName(classOf<T>())
 
 /**
- * Get the current component name of this application.
+ * Gets the current component name of this application.
  * @see Context.getComponentName
  * @receiver the current context.
  * @param type the target class type.
@@ -59,7 +59,7 @@ inline fun <reified T : Any> Context.getComponentName() = getComponentName(class
 fun <T : Any> Context.getComponentName(type: Class<T>) = ComponentName(this, type)
 
 /**
- * Determine whether the [packageName] was installed.
+ * Determines whether the [packageName] was installed.
  * @receiver the current package manager.
  * @param packageName the target package name.
  * @return [Boolean]
@@ -67,7 +67,7 @@ fun <T : Any> Context.getComponentName(type: Class<T>) = ComponentName(this, typ
 fun PackageManager.hasPackage(packageName: String) = getPackageInfoOrNull(packageName) != null
 
 /**
- * Determine whether the [packageName] has any launch activity.
+ * Determines whether the [packageName] has any launch activity.
  * @receiver the current package manager.
  * @param packageName the target package name.
  * @return [Boolean]
@@ -129,7 +129,7 @@ fun PackageManager.getInstalledPackagesOrNull(vararg flags: PackageInfoFlagsWrap
     runCatching { getInstalledPackages(flags.toSystemType()) }.getOrNull()
 
 /**
- * Query launch activities for [packageName].
+ * Queries launch activities for [packageName].
  * @receiver the current package manager.
  * @param packageName the target package name.
  * @return [List]<[ResolveInfo]>
@@ -139,7 +139,7 @@ fun PackageManager.queryLaunchActivitiesForPackage(packageName: String) =
     queryLaunchActivitiesForPackageOrNull(packageName) ?: error("Unable to get launch activities for package \"$packageName\".")
 
 /**
- * Query launch activities for [packageName].
+ * Queries launch activities for [packageName].
  * @receiver the current package manager.
  * @param packageName the target package name.
  * @return [List]<[ResolveInfo]> or null.
@@ -148,7 +148,7 @@ fun PackageManager.queryLaunchActivitiesForPackageOrNull(packageName: String): L
     runCatching { queryIntentActivities(getLaunchIntentForPackage(packageName)!!, 0) }.getOrNull()
 
 /**
- * Determine whether the [componentName] is enabled or default.
+ * Determines whether the [componentName] is enabled or default.
  *
  * If you want to get the application self component name,
  * see [Context.getComponentName].
@@ -161,9 +161,9 @@ fun PackageManager.isComponentEnabled(componentName: ComponentName) =
     getComponentEnabledSetting(componentName) != PackageManager.COMPONENT_ENABLED_STATE_DISABLED
 
 /**
- * Enable an [componentName].
+ * Enables the component specified by [componentName].
  *
- * There will set the component status to [PackageManager.COMPONENT_ENABLED_STATE_ENABLED].
+ * Sets the component status to [PackageManager.COMPONENT_ENABLED_STATE_ENABLED].
  *
  * If you want to get the application self component name,
  * see [Context.getComponentName].
@@ -178,9 +178,9 @@ fun PackageManager.enableComponent(componentName: ComponentName, vararg flags: I
 }
 
 /**
- * Disable an [componentName].
+ * Disables the component specified by [componentName].
  *
- * There will set the component status to [PackageManager.COMPONENT_ENABLED_STATE_DISABLED].
+ * Sets the component status to [PackageManager.COMPONENT_ENABLED_STATE_DISABLED].
  *
  * If you want to get the application self component name,
  * see [Context.getComponentName].
@@ -195,9 +195,9 @@ fun PackageManager.disableComponent(componentName: ComponentName, vararg flags: 
 }
 
 /**
- * Reset an [componentName].
+ * Resets the component specified by [componentName].
  *
- * There will set the component status to [PackageManager.COMPONENT_ENABLED_STATE_DEFAULT].
+ * Sets the component status to [PackageManager.COMPONENT_ENABLED_STATE_DEFAULT].
  *
  * If you want to get the application self component name,
  * see [Context.getComponentName].
@@ -212,7 +212,7 @@ fun PackageManager.resetComponent(componentName: ComponentName, vararg flags: In
 }
 
 /**
- * Get the version code of package info (compat).
+ * Gets the version code of package info (compat).
  * @receiver [PackageInfo]
  * @return [Long]
  */
@@ -221,7 +221,7 @@ val PackageInfo.versionCodeCompat
     get() = AndroidVersion.require(AndroidVersion.P, versionCode.toLong()) { longVersionCode }
 
 /**
- * Get the primary cpu abi for the application.
+ * Gets the primary cpu abi for the application.
  * @receiver [ApplicationInfo]
  * @return [String]
  */
@@ -229,7 +229,7 @@ val ApplicationInfo.primaryCpuAbi
     get() = primaryCpuAbiCaller?.copy()?.of(this)?.getQuietly<String>() ?: ""
 
 /**
- * Get the secondary cpu abi for the application.
+ * Gets the secondary cpu abi for the application.
  * @receiver [ApplicationInfo]
  * @return [String]
  */
@@ -237,7 +237,7 @@ val ApplicationInfo.secondaryCpuAbi
     get() = secondaryCpuAbiCaller?.copy()?.of(this)?.getQuietly<String>() ?: ""
 
 /**
- * Determine whether the application has given flags.
+ * Determines whether the application has given flags.
  * @receiver the current application info.
  * @param flags the application flags wrappers.
  * @return [Boolean]
@@ -245,9 +245,9 @@ val ApplicationInfo.secondaryCpuAbi
 fun ApplicationInfo.hasFlags(vararg flags: ApplicationInfoFlagsWrapper) = this.flags == flags.toSystemType()
 
 /**
- * Convert [Array]<[PackageInfoFlagsWrapper]> to [PackageManager] types.
+ * Converts [Array]<[PackageInfoFlagsWrapper]> to [PackageManager] types.
  *
- * If empty will return [PackageInfoFlagsWrapper.GET_CONFIGURATIONS].
+ * Returns [PackageInfoFlagsWrapper.GET_CONFIGURATIONS] if the array is empty.
  * @receiver the [PackageInfoFlagsWrapper] type.
  * @return [Int]
  */
@@ -255,9 +255,9 @@ private fun Array<out PackageInfoFlagsWrapper>.toSystemType() =
     fold(PackageInfoFlagsWrapper.GET_CONFIGURATIONS.original) { flag, wrapper -> flag or wrapper.original }
 
 /**
- * Convert [Array]<[ApplicationInfoFlagsWrapper]> to [ApplicationInfo] types.
+ * Converts [Array]<[ApplicationInfoFlagsWrapper]> to [ApplicationInfo] types.
  *
- * If empty will return -1.
+ * Returns -1 if the array is empty.
  * @receiver the [ApplicationInfoFlagsWrapper] type.
  * @return [Int]
  */

@@ -46,7 +46,7 @@ actual class NativeSystemBarsController
 actual class PlatformSystemBarsController internal actual constructor(internal actual val actual: NativeSystemBarsController?) {
 
     /**
-     * Get or set the behavior of system bars.
+     * Gets or sets the behavior of system bars.
      *
      * The default behavior type is [PlatformSystemBarBehavior.Immersive].
      * @return [PlatformSystemBarBehavior]
@@ -59,7 +59,7 @@ actual class PlatformSystemBarsController internal actual constructor(internal a
         }
 
     /**
-     * Show system bars.
+     * Shows system bars.
      * @param type the system bars type.
      */
     actual fun show(type: PlatformSystemBars) {
@@ -67,7 +67,7 @@ actual class PlatformSystemBarsController internal actual constructor(internal a
     }
 
     /**
-     * Hide system bars.
+     * Hides system bars.
      * @param type the system bars type.
      */
     actual fun hide(type: PlatformSystemBars) {
@@ -75,7 +75,7 @@ actual class PlatformSystemBarsController internal actual constructor(internal a
     }
 
     /**
-     * Get or set the style of status bars.
+     * Gets or sets the style of status bars.
      * @see PlatformSystemBarStyle
      * @see setStyle
      * @return [PlatformSystemBarStyle]
@@ -88,7 +88,7 @@ actual class PlatformSystemBarsController internal actual constructor(internal a
         }
 
     /**
-     * Get or set the style of navigation bars.
+     * Gets or sets the style of navigation bars.
      *
      * - Note: The [PlatformSystemBarStyle.darkContent] will no-op for iOS.
      * @see PlatformSystemBarStyle
@@ -104,7 +104,7 @@ actual class PlatformSystemBarsController internal actual constructor(internal a
 }
 
 /**
- * Creates and remember a [PlatformSystemBarsController].
+ * Creates and remembers a [PlatformSystemBarsController].
  *
  * Please visit the [compose-multiplatform](https://betterandroid.github.io/BetterAndroid/en/library/compose-multiplatform#system-bars-status-bars-navigation-bars-home-indicator-etc)
  * documentation for usage.
@@ -119,7 +119,7 @@ actual fun rememberSystemBarsController(): PlatformSystemBarsController {
 }
 
 /**
- * Resolve the [NativeSystemBarsController].
+ * Resolves the [NativeSystemBarsController].
  *
  * If the [NativeSystemBarsController] is destroyed or null, this will return null.
  * @receiver [PlatformSystemBarsController]

@@ -35,7 +35,7 @@ class AdapterPosition private constructor() {
     internal companion object {
 
         /**
-         * Create a new [AdapterPosition].
+         * Creates a new [AdapterPosition].
          * @param layout located in [RecyclerView.ViewHolder.getLayoutPosition]
          * @param binding located in [RecyclerView.ViewHolder.getBindingAdapterPosition]
          * @param absolute located in [RecyclerView.ViewHolder.getAbsoluteAdapterPosition]
@@ -62,7 +62,7 @@ class AdapterPosition private constructor() {
     private var absoluteValueCallback: (() -> Int)? = null
 
     /**
-     * Get the current layout position value.
+     * Gets the current layout position value.
      *
      * Located in [RecyclerView.ViewHolder.getLayoutPosition].
      * @see value
@@ -72,7 +72,7 @@ class AdapterPosition private constructor() {
     val layout get() = layoutValueCallback?.invoke() ?: RecyclerView.NO_POSITION
 
     /**
-     * Get the current binding position value.
+     * Gets the current binding position value.
      *
      * Located in [RecyclerView.ViewHolder.getBindingAdapterPosition].
      * @see layout
@@ -82,7 +82,7 @@ class AdapterPosition private constructor() {
     val value get() = bindingValueCallback?.invoke() ?: RecyclerView.NO_POSITION
 
     /**
-     * Get the current absolute position value.
+     * Gets the current absolute position value.
      *
      * Located in [RecyclerView.ViewHolder.getAbsoluteAdapterPosition].
      * @see layout

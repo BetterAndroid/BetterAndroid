@@ -80,7 +80,7 @@ open class AppBindingActivity<VB : ViewBinding> : BaseCompatActivity(), IViewBin
     }
 
     /**
-     * Called before set content view.
+     * Called before the content view is set.
      *
      * This lifecycle function is called after `super.onCreate(...)` and before `super.setContentView(...)`,
      * you can override this function to do something before set content view.
@@ -90,7 +90,7 @@ open class AppBindingActivity<VB : ViewBinding> : BaseCompatActivity(), IViewBin
     protected open fun onPrepareContentView(savedInstanceState: Bundle?) = layoutInflater
 
     /**
-     * Called when inflate the [ViewBinding] for current activity.
+     * Called when inflating the [ViewBinding] for the current activity.
      *
      * You can override this function to manually create the current [ViewBinding].
      * @param inflater the layout inflater prepared by [onPrepareContentView].
@@ -108,7 +108,7 @@ open class AppBindingActivity<VB : ViewBinding> : BaseCompatActivity(), IViewBin
     override fun setContentView(view: View?, params: ViewGroup.LayoutParams?): Unit = throwUnavailableException()
 
     /**
-     * Throw an unavailable exception.
+     * Throws an unavailable exception.
      * @throws IllegalStateException throw it anyway.
      */
     private fun throwUnavailableException(): Nothing = error("Do not use setContentView, please use binding instead it.")

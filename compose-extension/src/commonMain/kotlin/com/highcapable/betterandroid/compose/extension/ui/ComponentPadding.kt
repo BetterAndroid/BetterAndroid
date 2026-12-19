@@ -103,18 +103,18 @@ interface ComponentPadding : PaddingValues {
     /** The amount of dp to apply to the top and bottom edges. */
     val vertical: Dp
 
-    /** Calculate the left padding. */
+    /** Calculates the left padding. */
     @get:Composable
     @get:ReadOnlyComposable
     val left: Dp
 
-    /** Calculate the right padding. */
+    /** Calculates the right padding. */
     @get:Composable
     @get:ReadOnlyComposable
     val right: Dp
 
     /**
-     * Duplicate this [ComponentPadding] with new values.
+     * Duplicates this [ComponentPadding] with new values.
      * @param start the amount of dp to apply to the start edge.
      * @param top the amount of dp to apply to the top edge.
      * @param end the amount of dp to apply to the end edge.
@@ -129,7 +129,7 @@ interface ComponentPadding : PaddingValues {
     ): ComponentPadding
 
     /**
-     * Convert to [PaddingValues].
+     * Converts to [PaddingValues].
      * @return [PaddingValues]
      */
     fun toPaddingValues(): PaddingValues

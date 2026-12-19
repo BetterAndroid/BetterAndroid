@@ -70,25 +70,25 @@ internal class SystemBarsCompat internal constructor(private val window: Window)
     }
 
     /**
-     * Returns true if a legacy system.
+     * Returns true if the device runs a legacy system.
      * @return [Boolean]
      */
     internal val isLegacySystem get() = isLegacyMiui || isLegacyFlyme
 
     /**
-     * Returns true if a legacy MIUI system.
+     * Returns true if the device runs a legacy MIUI system.
      * @return [Boolean]
      */
     private val isLegacyMiui get() = AndroidVersion.isLessThan(AndroidVersion.M) && RomType.matches(RomType.MIUI)
 
     /**
-     * Returns true if a legacy Flyme system.
+     * Returns true if the device runs a legacy Flyme system.
      * @return [Boolean]
      */
     private val isLegacyFlyme get() = AndroidVersion.isLessThan(AndroidVersion.M) && RomType.matches(RomType.FLYME)
 
     /**
-     * Set the legacy system status bar dark mode.
+     * Sets the legacy system status bar dark mode.
      * @param isDarkMode the current dark mode or bright mode.
      */
     internal fun setStatusBarDarkMode(isDarkMode: Boolean) {
@@ -99,7 +99,7 @@ internal class SystemBarsCompat internal constructor(private val window: Window)
     }
 
     /**
-     * Set the legacy MIUI system status bar dark mode.
+     * Sets the legacy MIUI system status bar dark mode.
      * @param isDarkMode the current dark mode or bright mode.
      */
     private fun setStatusBarDarkModeForLegacyMiui(isDarkMode: Boolean) {
@@ -113,7 +113,7 @@ internal class SystemBarsCompat internal constructor(private val window: Window)
     }
 
     /**
-     * Set the legacy Flyme system status bar dark mode.
+     * Sets the legacy Flyme system status bar dark mode.
      *
      * The adaptation method is referenced from
      * [here](https://github.com/gyf-dev/ImmersionBar/blob/master/immersionbar/src/main/java/com/gyf/immersionbar/SpecialBarFontUtils.java#L131),

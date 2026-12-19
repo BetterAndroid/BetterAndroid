@@ -80,7 +80,7 @@ object SystemProperties {
     }
 
     /**
-     * Determine whether system properties contain the specified [key].
+     * Determines whether system properties contain the specified [key].
      * @param key the key name.
      * @return [Boolean]
      */
@@ -88,7 +88,7 @@ object SystemProperties {
     fun contains(key: String) = get(key).isNotBlank()
 
     /**
-     * Get the system properties key-value, and return as [String].
+     * Returns the system property as [String].
      * @param key the key name.
      * @param default the default value.
      * @return [String]
@@ -99,7 +99,7 @@ object SystemProperties {
         getMethod?.invokeQuietly<String>(key, default) ?: default
 
     /**
-     * Get the system properties key-value, and return as [Int].
+     * Returns the system property as [Int].
      * @param key the key name.
      * @param default the default value.
      * @return [Int]
@@ -110,7 +110,7 @@ object SystemProperties {
         getIntMethod?.invokeQuietly<Int>(key, default) ?: default
 
     /**
-     * Get the system properties key-value, and return as [Long].
+     * Returns the system property as [Long].
      * @param key the key name.
      * @param default the default value.
      * @return [Long]
@@ -121,7 +121,7 @@ object SystemProperties {
         getLongMethod?.invokeQuietly<Long>(key, default) ?: default
 
     /**
-     * Get the system properties key-value, and return as [Boolean].
+     * Returns the system property as [Boolean].
      *
      * Values 'n', 'no', '0', 'false' or 'off' are considered false.
      *

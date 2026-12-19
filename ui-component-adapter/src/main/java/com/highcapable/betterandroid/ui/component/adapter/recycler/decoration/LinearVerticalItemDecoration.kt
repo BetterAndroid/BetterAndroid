@@ -58,7 +58,7 @@ class LinearVerticalItemDecoration : BaseRecyclerItemDecoration {
     )
 
     /**
-     * Initialized as custom entry spacing adaptation.
+     * Initializes the decoration with custom item spacing.
      * @param left the left spacing (px).
      * @param firstTop the first top spacing (px).
      * @param top the top spacing (px).
@@ -78,7 +78,7 @@ class LinearVerticalItemDecoration : BaseRecyclerItemDecoration {
     }
 
     /**
-     * Initialized as fixed row spacing.
+     * Initializes the decoration with fixed row spacing.
      * @param rowSpacing the row spacing (px).
      */
     constructor(@Px rowSpacing: Int) {
@@ -86,7 +86,7 @@ class LinearVerticalItemDecoration : BaseRecyclerItemDecoration {
     }
 
     /**
-     * Update the current item spacing.
+     * Updates the current item spacing.
      * @param left the left spacing (px).
      * @param firstTop the first top spacing (px).
      * @param top the top spacing (px).
@@ -106,7 +106,7 @@ class LinearVerticalItemDecoration : BaseRecyclerItemDecoration {
     }
 
     /**
-     * Update the current item spacing.
+     * Updates the current item spacing.
      * @param rowSpacing the row spacing (px).
      */
     fun update(@Px rowSpacing: Int = this.rowSpacing) {

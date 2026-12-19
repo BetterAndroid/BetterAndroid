@@ -36,7 +36,7 @@ import com.highcapable.betterandroid.ui.component.notification.wrapper.Notificat
 /**
  * Notification poster.
  *
- * Use [NotificationManagerCompat] to post a notification.
+ * Uses [NotificationManagerCompat] to post a notification.
  * @param notification the current notification.
  */
 class NotificationPoster internal constructor(private val notification: NotificationWrapper) {
@@ -55,19 +55,19 @@ class NotificationPoster internal constructor(private val notification: Notifica
     private var isPosted = false
 
     /**
-     * Get the system notification manager.
+     * Gets the system notification manager.
      * @return [NotificationManagerCompat]
      */
     private val manager by lazy { notification.builder.context.notificationManager }
 
     /**
-     * Determine whether the current notification has been canceled.
+     * Determines whether the current notification has been canceled.
      * @return [Boolean]
      */
     val isCanceled get() = !isPosted
 
     /**
-     * Post the current notification.
+     * Posts the current notification.
      * @see NotificationManagerCompat.notify
      * @param id the notification ID, default is 0.
      * @param tag the notification tag.
@@ -96,7 +96,7 @@ class NotificationPoster internal constructor(private val notification: Notifica
     }
 
     /**
-     * Cancel the current notification.
+     * Cancels the current notification.
      * @see NotificationManagerCompat.cancel
      * @return [NotificationPoster]
      */

@@ -30,7 +30,7 @@ import androidx.compose.ui.graphics.toArgb
 import java.awt.Color as AwtColor
 
 /**
- * Convert [Color] to an sRGB [AwtColor].
+ * Converts [Color] to an sRGB [AwtColor].
  *
  * - Note: [Color.Unspecified] is represented as transparent black.
  * @see Color.toArgb
@@ -41,7 +41,7 @@ import java.awt.Color as AwtColor
 fun Color.toAwtColor() = AwtColor(if (isSpecified) toArgb() else 0, true)
 
 /**
- * Convert [AwtColor] to [Color].
+ * Converts [AwtColor] to [Color].
  * @receiver the current color.
  * @return [Color]
  */
@@ -56,7 +56,7 @@ fun AwtColor.toComposeColor() = Color(
 // region Deprecated properties and functions for backward compatibility
 
 /**
- * Convert [Color] to [AwtColor].
+ * Converts [Color] to [AwtColor].
  *
  * - Use [toAwtColor] instead.
  */
@@ -65,7 +65,7 @@ fun AwtColor.toComposeColor() = Color(
 fun Color.toPlatformColor() = toAwtColor()
 
 /**
- * Determine whether the current color is a bright tone.
+ * Determines whether the current color is a bright tone.
  *
  * - Use [Color.isLight] instead.
  */
@@ -74,7 +74,7 @@ fun Color.toPlatformColor() = toAwtColor()
 val AwtColor.isBrightColor get() = toComposeColor().isLight
 
 /**
- * Convert [AwtColor] to hex string.
+ * Converts [AwtColor] to hex string.
  *
  * - Use [Color.toHexString] instead.
  */
@@ -83,7 +83,7 @@ val AwtColor.isBrightColor get() = toComposeColor().isLight
 fun AwtColor.toHexColor() = toComposeColor().toHexString()
 
 /**
- * Mix two colors.
+ * Mixes two colors.
  *
  * - Use [blendArgb] instead.
  */
