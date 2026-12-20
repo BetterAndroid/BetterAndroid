@@ -41,6 +41,8 @@ import com.highcapable.kavaref.extension.genericSuperclassTypeArguments
 import com.highcapable.kavaref.extension.isSubclassOf
 import com.highcapable.kavaref.extension.toClassOrNull
 import com.highcapable.kavaref.resolver.MethodResolver
+import java.lang.reflect.Type
+import java.lang.reflect.TypeVariable
 import java.util.concurrent.ConcurrentHashMap
 
 /**
@@ -311,9 +313,49 @@ class ViewBindingBuilder<VB : ViewBinding> internal constructor(private val bind
          * Finds the super generic class.
          * @return [Class] or null.
          */
-        private fun Class<*>.findSuperGenericClass(): Class<*>? =
-            genericSuperclassTypeArguments().firstOrNull()?.toClassOrNull()
-                ?: superclass?.findSuperGenericClass()
+        private fun Class<*>.findSuperGenericClass(): Class<*>? {
+            val substitutions = mutableMapOf<TypeVariable<*>, Type>()
+
+            fun Type.resolveArgument(): Type {
+                var currentType = this
+
+                while (currentType is TypeVariable<*>) {
+                    val argument = substitutions[currentType] ?: break
+                    if (argument == currentType) break
+                    currentType = argument
+                }
+
+                return currentType
+            }
+
+            fun Type.hasBindingBound(): Boolean = when (this) {
+                is TypeVariable<*> -> bounds.any { it.hasBindingBound() }
+                else -> toClassOrNull()?.let { it isSubclassOf ViewBinding::class } == true
+            }
+
+            var currentClass: Class<*>? = this
+            var firstGenericClass: Class<*>? = null
+
+            while (currentClass != null) {
+                val parent = currentClass.superclass ?: break
+                val arguments = currentClass.genericSuperclassTypeArguments()
+                val parameters = parent.typeParameters
+
+                if (firstGenericClass == null) firstGenericClass = arguments.firstOrNull()?.toClassOrNull()
+
+                parameters.zip(arguments).forEach { [parameter, argument] ->
+                    substitutions[parameter] = argument.resolveArgument()
+                }
+
+                val bindingParameter = parameters.singleOrNull { it.hasBindingBound() }
+                val bindingClass = bindingParameter?.resolveArgument()?.toClassOrNull()
+                if (bindingClass != null && bindingClass isSubclassOf ViewBinding::class) return bindingClass
+
+                currentClass = parent
+            }
+
+            return firstGenericClass
+        }
     }
 
     /**
