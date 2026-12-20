@@ -19,7 +19,7 @@
  *
  * This file is created by fankes on 2023/4/18.
  */
-@file:Suppress("unused", "DEPRECATION", "UNCHECKED_CAST")
+@file:Suppress("unused")
 @file:JvmName("IntentUtils")
 
 package com.highcapable.betterandroid.system.extension.component
@@ -29,7 +29,8 @@ import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
 import android.os.Parcelable
-import com.highcapable.betterandroid.system.extension.utils.AndroidVersion
+import androidx.core.content.IntentCompat
+import androidx.core.os.BundleCompat
 import com.highcapable.kavaref.extension.classOf
 import java.io.Serializable
 
@@ -55,7 +56,8 @@ inline fun <reified T : Any> Intent(action: String, uri: Uri, packageContext: Co
  * @param name the key name.
  * @return [T] or null.
  */
-inline fun <reified T : Serializable> Intent.getSerializableExtraCompat(name: String) = getSerializableExtraCompat(classOf<T>(), name)
+inline fun <reified T : Serializable> Intent.getSerializableExtraCompat(name: String) =
+    IntentCompat.getSerializableExtra(this, name, classOf<T>(primitiveType = false))
 
 /**
  * Gets the [Serializable] data (compat).
@@ -66,7 +68,7 @@ inline fun <reified T : Serializable> Intent.getSerializableExtraCompat(name: St
  * @return [T] or null.
  */
 fun <T : Serializable> Intent.getSerializableExtraCompat(type: Class<T>, name: String) =
-    AndroidVersion.requireOrNull(AndroidVersion.T, getSerializableExtra(name) as? T?) { getSerializableExtra(name, type) }
+    IntentCompat.getSerializableExtra(this, name, type)
 
 /**
  * Gets the [Serializable] data (compat).
@@ -74,7 +76,8 @@ fun <T : Serializable> Intent.getSerializableExtraCompat(type: Class<T>, name: S
  * @param name the key name.
  * @return [T] or null.
  */
-inline fun <reified T : Serializable> Bundle.getSerializableCompat(name: String) = getSerializableCompat(classOf<T>(), name)
+inline fun <reified T : Serializable> Bundle.getSerializableCompat(name: String) =
+    BundleCompat.getSerializable(this, name, classOf<T>(primitiveType = false))
 
 /**
  * Gets the [Serializable] data (compat).
@@ -85,7 +88,7 @@ inline fun <reified T : Serializable> Bundle.getSerializableCompat(name: String)
  * @return [T] or null.
  */
 fun <T : Serializable> Bundle.getSerializableCompat(type: Class<T>, name: String) =
-    AndroidVersion.requireOrNull(AndroidVersion.T, getSerializable(name) as? T?) { getSerializable(name, type) }
+    BundleCompat.getSerializable(this, name, type)
 
 /**
  * Gets the [Parcelable] data (compat).
@@ -93,7 +96,8 @@ fun <T : Serializable> Bundle.getSerializableCompat(type: Class<T>, name: String
  * @param name the key name.
  * @return [T] or null.
  */
-inline fun <reified T : Parcelable> Intent.getParcelableExtraCompat(name: String) = getParcelableExtraCompat(classOf<T>(), name)
+inline fun <reified T : Parcelable> Intent.getParcelableExtraCompat(name: String) =
+    IntentCompat.getParcelableExtra(this, name, classOf<T>())
 
 /**
  * Gets the [Parcelable] data (compat).
@@ -104,7 +108,7 @@ inline fun <reified T : Parcelable> Intent.getParcelableExtraCompat(name: String
  * @return [T] or null.
  */
 fun <T : Parcelable> Intent.getParcelableExtraCompat(type: Class<T>, name: String) =
-    AndroidVersion.requireOrNull(AndroidVersion.T, getParcelableExtra(name) as? T?) { getParcelableExtra(name, type) }
+    IntentCompat.getParcelableExtra(this, name, type)
 
 /**
  * Gets the [Parcelable] data (compat).
@@ -112,7 +116,8 @@ fun <T : Parcelable> Intent.getParcelableExtraCompat(type: Class<T>, name: Strin
  * @param name the key name.
  * @return [T] or null.
  */
-inline fun <reified T : Parcelable> Bundle.getParcelableCompat(name: String) = getParcelableCompat(classOf<T>(), name)
+inline fun <reified T : Parcelable> Bundle.getParcelableCompat(name: String) =
+    BundleCompat.getParcelable(this, name, classOf<T>())
 
 /**
  * Gets the [Parcelable] data (compat).
@@ -123,4 +128,4 @@ inline fun <reified T : Parcelable> Bundle.getParcelableCompat(name: String) = g
  * @return [T] or null.
  */
 fun <T : Parcelable> Bundle.getParcelableCompat(type: Class<T>, name: String) =
-    AndroidVersion.requireOrNull(AndroidVersion.T, getParcelable(name) as? T?) { getParcelable(name, type) }
+    BundleCompat.getParcelable(this, name, type)
