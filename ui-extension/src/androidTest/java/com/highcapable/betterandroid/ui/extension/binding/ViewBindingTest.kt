@@ -56,6 +56,47 @@ class ViewBindingTest {
     }
 
     @Test
+    fun twoArgumentInflateAttachesToItsParentAndCanBeReused() = onMain {
+        val builder = ViewBinding(MergeBinding::class.java)
+        val inflater = LayoutInflater.from(context)
+
+        repeat(2) {
+            val parent = FrameLayout(context)
+
+            val binding = builder.inflate(inflater, parent, attachToParent = false)
+
+            Assert.assertSame(parent, binding.root)
+            Assert.assertEquals(1, parent.childCount)
+            Assert.assertEquals("merge", (parent.getChildAt(0) as TextView).text.toString())
+        }
+    }
+
+    @Test
+    fun missingInflateMethodsKeepTheirOriginalFailureMessages() = onMain {
+        val builder = ViewBinding(RootOnlyBinding::class.java)
+        val inflater = LayoutInflater.from(context)
+
+        val withoutParent = Assert.assertThrows(IllegalStateException::class.java) { builder.inflate(inflater) }
+        val withParent = Assert.assertThrows(IllegalStateException::class.java) { builder.inflate(inflater, FrameLayout(context)) }
+
+        Assert.assertTrue(withoutParent.message.orEmpty().startsWith("Cannot find the inflate(LayoutInflater, ViewGroup, Boolean) method"))
+        Assert.assertTrue(withParent.message.orEmpty().startsWith("Cannot find the inflate(LayoutInflater, ViewGroup) method"))
+    }
+
+    @Test
+    fun missingBindMethodKeepsItsOriginalFailureMessage() = onMain {
+        val builder = ViewBinding(OtherBinding::class.java)
+        val view = TextView(context)
+
+        val failure = Assert.assertThrows(IllegalArgumentException::class.java) { builder.bind(view) }
+
+        Assert.assertEquals(
+            "Cannot find the bind(View) method in ${OtherBinding::class.java}, if you are using R8, please configure obfuscation rules.",
+            failure.message
+        )
+    }
+
+    @Test
     fun concreteIntermediateRetainsTheBindingArgument() = onMain {
         val builder = ViewBindingBuilder.fromGeneric<MainBinding>(ConcreteLeaf::class.java)
 
@@ -138,9 +179,14 @@ class ViewBindingTest {
 
     @Test
     fun unresolvedTypeVariableIsNotReplacedWithItsUpperBound() {
-        Assert.assertThrows(RuntimeException::class.java) {
+        val failure = Assert.assertThrows(IllegalArgumentException::class.java) {
             ViewBindingBuilder.fromGeneric<MainBinding>(ExtraMiddle::class.java)
         }
+
+        Assert.assertEquals(
+            "Cannot find the generic class from ${ExtraMiddle::class.java}, if you are using R8, please configure obfuscation rules.",
+            failure.message
+        )
     }
 
     @Test
@@ -211,6 +257,26 @@ class ViewBindingTest {
             @JvmStatic
             fun bind(view: View) = MainBinding(view as TextView)
         }
+
+        override fun getRoot() = view
+    }
+
+    class MergeBinding private constructor(private val view: ViewGroup) : ViewBinding {
+
+        companion object {
+
+            @JvmStatic
+            fun inflate(inflater: LayoutInflater, parent: ViewGroup): MergeBinding {
+                parent.addView(TextView(inflater.context).apply { text = "merge" })
+
+                return MergeBinding(parent)
+            }
+        }
+
+        override fun getRoot() = view
+    }
+
+    class RootOnlyBinding(private val view: View) : ViewBinding {
 
         override fun getRoot() = view
     }

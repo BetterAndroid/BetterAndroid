@@ -81,8 +81,8 @@ internal class WindowInsetsWrapperCompat internal constructor(private val window
             }
 
             return miuiAddExtraFlagsMethods.getOrPut(this) {
-                doResolve() as? MethodResolver<Window>
-            }?.copy()
+                doResolve() as? MethodResolver<Window> ?: return null
+            }.copy()
         }
     }
 

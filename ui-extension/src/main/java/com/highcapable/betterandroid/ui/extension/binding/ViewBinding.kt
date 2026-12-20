@@ -204,7 +204,7 @@ class ViewBindingBuilder<VB : ViewBinding> internal constructor(private val bind
                 parameters(LayoutInflater::class, ViewGroup::class, Boolean::class)
             }
 
-            return threeArgsMethods.getOrPut(this) { doResolve() }
+            return threeArgsMethods.getOrPut(this) { doResolve() ?: return null }
         }
 
         /**
@@ -217,7 +217,7 @@ class ViewBindingBuilder<VB : ViewBinding> internal constructor(private val bind
                 parameters(LayoutInflater::class, ViewGroup::class)
             }
 
-            return twoArgsMethods.getOrPut(this) { doResolve() }
+            return twoArgsMethods.getOrPut(this) { doResolve() ?: return null }
         }
 
         /**
@@ -230,7 +230,7 @@ class ViewBindingBuilder<VB : ViewBinding> internal constructor(private val bind
                 parameters(View::class)
             }
 
-            return bindMethods.getOrPut(this) { doResolve() }
+            return bindMethods.getOrPut(this) { doResolve() ?: return null }
         }
 
         /**
@@ -295,7 +295,9 @@ class ViewBindingBuilder<VB : ViewBinding> internal constructor(private val bind
         @JvmOverloads
         fun <VB : ViewBinding> fromGeneric(clazz: Class<*>, onlySuperClass: Boolean = false): ViewBindingBuilder<VB> {
             val currentClass = if (onlySuperClass) clazz.superclass else clazz
-            val bindingClass = currentClass?.let { genericBindingClasses.getOrPut(it to onlySuperClass) { it.findSuperGenericClass() } }
+            val bindingClass = currentClass?.let {
+                genericBindingClasses.getOrPut(it to onlySuperClass) { it.findSuperGenericClass() ?: return@let null }
+            }
 
             require(bindingClass != null) {
                 if (currentClass != null)
