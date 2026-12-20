@@ -59,7 +59,7 @@ fun Fragment.fragmentManager(parent: Boolean = false) = if (parent) parentFragme
  * @receiver [Fragment]
  * @return [T] or null.
  */
-inline fun <reified T : Fragment> Fragment.parentFragment() = parentFragment as? T?
+inline fun <reified T : Fragment> Fragment.parentFragment() = parentFragment as? T
 
 /**
  * Finds an existing [Fragment] by [id].
@@ -68,7 +68,7 @@ inline fun <reified T : Fragment> Fragment.parentFragment() = parentFragment as?
  * @param id the [Fragment] ID to find.
  * @return [T] or null.
  */
-inline fun <reified T : Fragment> FragmentManager.findFragment(@IdRes id: Int) = findFragmentById(id) as? T?
+inline fun <reified T : Fragment> FragmentManager.findFragment(@IdRes id: Int) = findFragmentById(id) as? T
 
 /**
  * Finds an existing [Fragment] by [tag].
@@ -77,7 +77,7 @@ inline fun <reified T : Fragment> FragmentManager.findFragment(@IdRes id: Int) =
  * @param tag the [Fragment] tag to find.
  * @return [T] or null.
  */
-inline fun <reified T : Fragment> FragmentManager.findFragment(tag: String) = findFragmentByTag(tag) as? T?
+inline fun <reified T : Fragment> FragmentManager.findFragment(tag: String) = findFragmentByTag(tag) as? T
 
 /**
  * Creates a [FragmentTransaction] body.

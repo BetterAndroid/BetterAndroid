@@ -82,7 +82,7 @@ val View.location
  * @receiver [View]
  * @return [T] or null.
  */
-inline fun <reified T> View.tag() = tag as? T?
+inline fun <reified T> View.tag() = tag as? T
 
 /**
  * Gets the view's tag.
@@ -99,7 +99,7 @@ inline fun <reified T> View.getTag(key: Int, default: T) = getTag<T>(key) ?: def
  * @param key the key name.
  * @return [T] or null.
  */
-inline fun <reified T> View.getTag(key: Int) = getTag(key) as? T?
+inline fun <reified T> View.getTag(key: Int) = getTag(key) as? T
 
 /**
  * Gets the view's parent view [VG].
@@ -109,7 +109,7 @@ inline fun <reified T> View.getTag(key: Int) = getTag(key) as? T?
  * @throws IllegalStateException if the parent view is not a type of [VG] or is null.
  */
 @JvmName("parentTyped")
-inline fun <reified VG : ViewGroup> View.parent() = parent as? VG?
+inline fun <reified VG : ViewGroup> View.parent() = parent as? VG
     ?: error("This view's parent is not a type of ${classOf<VG>()} or is null.")
 
 /**
@@ -119,7 +119,7 @@ inline fun <reified VG : ViewGroup> View.parent() = parent as? VG?
  * @return [VG] or null.
  */
 @JvmName("parentOrNullTyped")
-inline fun <reified VG : ViewGroup> View.parentOrNull() = parent as? VG?
+inline fun <reified VG : ViewGroup> View.parentOrNull() = parent as? VG
 
 /**
  * Gets the view's parent view.
@@ -152,7 +152,7 @@ fun View.parentOrNull() = parentOrNull<ViewGroup>()
  * @throws IllegalStateException if the view at [index] is not a type of [V] or is null.
  */
 @JvmName("childTyped")
-inline fun <reified V : View> ViewGroup.child(index: Int) = getChildAt(index) as? V?
+inline fun <reified V : View> ViewGroup.child(index: Int) = getChildAt(index) as? V
     ?: error("This view at $index is not a type of ${classOf<V>()} or is null.")
 
 /**
@@ -168,7 +168,7 @@ inline fun <reified V : View> ViewGroup.child(index: Int) = getChildAt(index) as
  * @return [V] or null.
  */
 @JvmName("childOrNullTyped")
-inline fun <reified V : View> ViewGroup.childOrNull(index: Int) = getChildAt(index) as? V?
+inline fun <reified V : View> ViewGroup.childOrNull(index: Int) = getChildAt(index) as? V
 
 /**
  * Gets the first child view [V] in its parent view.

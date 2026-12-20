@@ -59,7 +59,7 @@ fun Context.requireHostActivity() = hostActivity ?: error("Context $this is not 
  * @return [T] or null.
  */
 @JvmName("hostActivityTyped")
-inline fun <reified T : Activity> Context.hostActivity() = hostActivity as? T?
+inline fun <reified T : Activity> Context.hostActivity() = hostActivity as? T
 
 /**
  * Returns the [Activity] this [Context] is attached to, or throws an [IllegalStateException] if it is not attached to an [Activity].
@@ -69,4 +69,4 @@ inline fun <reified T : Activity> Context.hostActivity() = hostActivity as? T?
  * @throws IllegalStateException if it is not attached to an [Activity] or if it is not [T].
  */
 @JvmName("requireHostActivityTyped")
-inline fun <reified T : Activity> Context.requireHostActivity() = requireHostActivity() as? T? ?: error("Context is not ${classOf<T>()}.")
+inline fun <reified T : Activity> Context.requireHostActivity() = requireHostActivity() as? T ?: error("Context is not ${classOf<T>()}.")

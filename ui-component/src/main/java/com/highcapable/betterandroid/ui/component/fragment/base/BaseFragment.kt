@@ -46,5 +46,5 @@ abstract class BaseFragment internal constructor() : Fragment(), ISystemBarsCont
      * @return [T] or null.
      */
     @JvmName("getActivityTyped")
-    inline fun <reified T : Activity> activity() = activity as? T?
+    inline fun <reified T : Activity> activity() = activity as? T
 }

@@ -95,7 +95,7 @@ fun LifecycleOwner.requireActivity() = when (this) {
  * @return [T] or null.
  */
 @JvmName("activityTyped")
-inline fun <reified T : Activity> LifecycleOwner.activity() = activity as? T?
+inline fun <reified T : Activity> LifecycleOwner.activity() = activity as? T
 
 /**
  * Returns the [Activity] this [LifecycleOwner] is attached to, or throws an [IllegalStateException] if it is not attached to an [Activity].
@@ -105,7 +105,7 @@ inline fun <reified T : Activity> LifecycleOwner.activity() = activity as? T?
  * @throws IllegalStateException if it is not attached to an [Activity] or if it is not [T].
  */
 @JvmName("requireActivityTyped")
-inline fun <reified T : Activity> LifecycleOwner.requireActivity() = requireActivity() as? T? ?: error("LifecycleOwner is not ${classOf<T>()}.")
+inline fun <reified T : Activity> LifecycleOwner.requireActivity() = requireActivity() as? T ?: error("LifecycleOwner is not ${classOf<T>()}.")
 
 /**
  * Gets the [LifecycleOwner] from a context.

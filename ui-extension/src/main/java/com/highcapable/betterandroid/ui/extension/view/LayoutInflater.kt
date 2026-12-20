@@ -55,7 +55,7 @@ inline fun <reified V : View> LayoutInflater.inflate(
     @LayoutRes resource: Int,
     root: ViewGroup? = null,
     attachToRoot: Boolean = root != null
-) = inflate(resource, root, attachToRoot) as? V?
+) = inflate(resource, root, attachToRoot) as? V
     ?: error("This inflated view ${resource.toHexResourceId()} is not a type of ${classOf<V>()} or is null.")
 
 /**

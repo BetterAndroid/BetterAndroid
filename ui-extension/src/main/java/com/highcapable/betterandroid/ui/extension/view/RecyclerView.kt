@@ -31,4 +31,4 @@ import androidx.recyclerview.widget.RecyclerView
  * @receiver [RecyclerView]
  * @return [L] or null.
  */
-inline fun <reified L : RecyclerView.LayoutManager> RecyclerView.layoutManager() = layoutManager as? L?
+inline fun <reified L : RecyclerView.LayoutManager> RecyclerView.layoutManager() = layoutManager as? L
