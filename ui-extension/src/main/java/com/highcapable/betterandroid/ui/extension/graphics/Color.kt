@@ -491,8 +491,8 @@ object AttrState {
     )
 )
 @JvmName("createColorStateList")
-fun ColorStateList(vararg statesAndColors: Pair<Int, Int>) = colorStateListOf(*statesAndColors.map {
-    [state, color] -> (if (state == 0) intArrayOf() else intArrayOf(state)) to color
+fun ColorStateList(vararg statesAndColors: Pair<Int, Int>) = colorStateListOf(*statesAndColors.map { [state, color] ->
+    (if (state == 0) intArrayOf() else intArrayOf(state)) to color
 }.toTypedArray())
 
 // endregion
