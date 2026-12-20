@@ -173,7 +173,7 @@ fun Context.getDrawableCompat(@DrawableRes id: Int) = resources.getDrawableCompa
  * @throws [IllegalStateException] if [Drawable] type is not [T].
  */
 @JvmName("getDrawableCompatTyped")
-inline fun <reified T : Drawable> Context.getDrawableCompat(@DrawableRes id: Int) = resources.getDrawableCompat(id, theme)
+inline fun <reified T : Drawable> Context.getDrawableCompat(@DrawableRes id: Int) = resources.getDrawableCompat<T>(id, theme)
 
 /**
  * Gets [ColorStateList] from [Context.getResources] (compat).

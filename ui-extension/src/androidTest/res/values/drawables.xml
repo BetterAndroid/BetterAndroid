@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <drawable name="test_color_drawable">#FF123456</drawable>
+</resources>
