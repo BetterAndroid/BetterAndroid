@@ -250,9 +250,8 @@ class RecyclerAdapterBuilder<E> private constructor(private val adapterContext: 
             runCatching {
                 viewHolder(delegate as VD, entity, position)
             }.onFailure {
-                if (it is ClassCastException) error(
-                    "The correct entity type is not provided with onBindData. " +
-                        "Please remove the generic declaration or use onBindData to pass in the corresponding entity type collection."
+                if (it is ClassCastException) throw IllegalStateException(
+                    "A type cast failed while binding the view holder.", it
                 ) else throw it
             }
         })
@@ -272,7 +271,7 @@ class RecyclerAdapterBuilder<E> private constructor(private val adapterContext: 
         viewType: Int = DEFAULT_VIEW_TYPE,
         viewHolder: (delegate: VD, entity: E, position: AdapterPosition) -> Unit = { _, _, _ -> }
     ) = onBindNullableItemView(delegate, viewType) { _delegate, entity, position ->
-        viewHolder(_delegate, entity ?: error("An existing binding object cannot be passed into a null entity."), position)
+        viewHolder(_delegate, entity as E, position)
     }
 
     /**
@@ -583,7 +582,9 @@ class RecyclerAdapterBuilder<E> private constructor(private val adapterContext: 
             val isInHeaderOrFooter = isInHeaderViewHolder(position) || isInFooterViewHolder(position)
             val staticPosition = excludingPosition(position)
             val dataSet = currentDataSet()
-            val currentEntity = if (isInHeaderOrFooter) null else getCurrentEntity(dataSet, staticPosition)
+            val currentEntity = if (isInHeaderOrFooter) null else dataSet.getOrElse(staticPosition) {
+                getCurrentEntity(dataSet, staticPosition) ?: return
+            }
             val dynamicPosition = AdapterPosition.from(
                 layout = { excludingPosition(holder.layoutPosition) },
                 binding = { excludingPosition(holder.bindingAdapterPosition) },
@@ -592,8 +593,7 @@ class RecyclerAdapterBuilder<E> private constructor(private val adapterContext: 
             val callbacks = boundViewHolderCallbacksByViewType[holder.viewType].orEmpty()
 
             callbacks.forEach {
-                val entity = currentEntity ?: return
-                it.onBindCallback(holder.delegateInstance, entity, dynamicPosition)
+                it.onBindCallback(holder.delegateInstance, currentEntity, dynamicPosition)
             }
 
             // Header and footer view does not handle item view click events.
@@ -602,18 +602,19 @@ class RecyclerAdapterBuilder<E> private constructor(private val adapterContext: 
             if (viewHolderOnClickCallbacks.isNotEmpty()) holder.itemView.setOnClickListener {
                 val value = dynamicPosition.value
                 val latestDataSet = currentDataSet()
-                getCurrentEntity(latestDataSet, value)?.let { entity ->
-                    val currentItemId = entityIdCallback?.invoke(entity, value) ?: value.toLong()
+                val entity = latestDataSet.getOrElse(value) {
+                    getCurrentEntity(latestDataSet, value) ?: return@setOnClickListener
+                }
+                val currentItemId = entityIdCallback?.invoke(entity, value) ?: value.toLong()
 
-                    viewHolderOnClickCallbacks.forEach { [key, callback] ->
-                        val isMatch = when (key) {
-                            is Long -> key == ITEM_NO_ID || key == currentItemId
-                            is Int -> key == DEFAULT_VIEW_TYPE || key == holder.viewType
-                            else -> false
-                        }
-
-                        if (isMatch) callback(it, entity, value)
+                viewHolderOnClickCallbacks.forEach { [key, callback] ->
+                    val isMatch = when (key) {
+                        is Long -> key == ITEM_NO_ID || key == currentItemId
+                        is Int -> key == DEFAULT_VIEW_TYPE || key == holder.viewType
+                        else -> false
                     }
+
+                    if (isMatch) callback(it, entity, value)
                 }
             } else holder.itemView.setOnClickListener(null)
 
@@ -622,38 +623,47 @@ class RecyclerAdapterBuilder<E> private constructor(private val adapterContext: 
                 var result = false
 
                 val latestDataSet = currentDataSet()
-                getCurrentEntity(latestDataSet, value)?.let { entity ->
-                    val currentItemId = entityIdCallback?.invoke(entity, value) ?: value.toLong()
+                val entity = latestDataSet.getOrElse(value) {
+                    getCurrentEntity(latestDataSet, value) ?: return@setOnLongClickListener false
+                }
+                val currentItemId = entityIdCallback?.invoke(entity, value) ?: value.toLong()
 
-                    viewHolderOnLongClickCallbacks.forEach { [key, callback] ->
-                        val isMatch = when (key) {
-                            is Long -> key == ITEM_NO_ID || key == currentItemId
-                            is Int -> key == DEFAULT_VIEW_TYPE || key == holder.viewType
-                            else -> false
-                        }
-
-                        if (isMatch) result = callback(it, entity, value) || result
+                viewHolderOnLongClickCallbacks.forEach { [key, callback] ->
+                    val isMatch = when (key) {
+                        is Long -> key == ITEM_NO_ID || key == currentItemId
+                        is Int -> key == DEFAULT_VIEW_TYPE || key == holder.viewType
+                        else -> false
                     }
+
+                    if (isMatch) result = callback(it, entity, value) || result
                 }
 
                 result
             } else holder.rootView.setOnLongClickListener(null)
         }
 
-        override fun getItemViewType(position: Int) = when {
+        override fun getItemViewType(position: Int): Int = when {
             isInHeaderViewHolder(position) -> HEADER_VIEW_TYPE
             isInFooterViewHolder(position) -> FOOTER_VIEW_TYPE
-            else -> getCurrentEntity(currentDataSet(), excludingPosition(position))?.let {
-                entityTypeCallback?.invoke(it, excludingPosition(position))
-            } ?: DEFAULT_VIEW_TYPE
+            else -> {
+                val dataSet = currentDataSet()
+                val entity = dataSet.getOrElse(excludingPosition(position)) {
+                    getCurrentEntity(dataSet, excludingPosition(position)) ?: return DEFAULT_VIEW_TYPE
+                }
+                entityTypeCallback?.invoke(entity, excludingPosition(position)) ?: DEFAULT_VIEW_TYPE
+            }
         }
 
-        override fun getItemId(position: Int) = when {
+        override fun getItemId(position: Int): Long = when {
             isInHeaderViewHolder(position) -> HEADER_VIEW_TYPE.toLong()
             isInFooterViewHolder(position) -> FOOTER_VIEW_TYPE.toLong()
-            else -> getCurrentEntity(currentDataSet(), excludingPosition(position))?.let {
-                entityIdCallback?.invoke(it, excludingPosition(position))
-            } ?: position.toLong()
+            else -> {
+                val dataSet = currentDataSet()
+                val entity = dataSet.getOrElse(excludingPosition(position)) {
+                    getCurrentEntity(dataSet, excludingPosition(position)) ?: return position.toLong()
+                }
+                entityIdCallback?.invoke(entity, excludingPosition(position)) ?: position.toLong()
+            }
         }
 
         override fun getItemCount(): Int {

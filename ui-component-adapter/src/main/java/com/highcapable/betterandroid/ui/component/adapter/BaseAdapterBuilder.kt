@@ -176,9 +176,8 @@ class BaseAdapterBuilder<E> private constructor(private val adapterContext: Cont
             runCatching {
                 viewHolder(delegate as VD, entity, position)
             }.onFailure {
-                if (it is ClassCastException) error(
-                    "The correct entity type is not provided with onBindData. " +
-                        "Please remove the generic declaration or use onBindData to pass in the corresponding entity type collection."
+                if (it is ClassCastException) throw IllegalStateException(
+                    "A type cast failed while binding the view holder.", it
                 ) else throw it
             }
         }
@@ -258,9 +257,13 @@ class BaseAdapterBuilder<E> private constructor(private val adapterContext: Cont
         override fun getFilter() = filterCallback?.invoke() ?: emptyFilterCallback()
         override fun getCount() = dataSetCount.takeIf { it >= 0 } ?: currentDataSet().size
         override fun getItem(position: Int) = getCurrentEntity(currentDataSet(), position)
-        override fun getItemId(position: Int) = getCurrentEntity(currentDataSet(), position)?.let {
-            entityIdCallback?.invoke(it, position)
-        } ?: position.toLong()
+
+        override fun getItemId(position: Int): Long {
+            val dataSet = currentDataSet()
+            val entity = dataSet.getOrElse(position) { getCurrentEntity(dataSet, position) ?: return position.toLong() }
+
+            return entityIdCallback?.invoke(entity, position) ?: position.toLong()
+        }
 
         override fun getView(position: Int, convertView: View?, parent: ViewGroup?): View {
             val owner = parent as? AdapterView<*>?
@@ -275,15 +278,15 @@ class BaseAdapterBuilder<E> private constructor(private val adapterContext: Cont
                 } ?: error("No ViewHolder found, are you sure you have created one using onBindItemView?")
             else convertView.tag as BaseViewHolderImpl<Any>
 
-            val entity = getCurrentEntity(dataSet, position)
-
             itemView?.apply {
                 tag = viewHolder
 
                 if (owner == null)
                     if (viewHolderOnClickCallbacks.isNotEmpty()) setOnClickListener { view ->
                         val latestDataSet = currentDataSet()
-                        getCurrentEntity(latestDataSet, position)?.let { currentEntity ->
+                        latestDataSet.getOrElse(position) {
+                            getCurrentEntity(latestDataSet, position) ?: return@setOnClickListener
+                        }.let { currentEntity ->
                             val currentItemId = entityIdCallback?.invoke(currentEntity, position) ?: position.toLong()
 
                             viewHolderOnClickCallbacks.forEach { [key, callback] ->
@@ -299,7 +302,9 @@ class BaseAdapterBuilder<E> private constructor(private val adapterContext: Cont
                         var result = false
 
                         val latestDataSet = currentDataSet()
-                        getCurrentEntity(latestDataSet, position)?.let { currentEntity ->
+                        latestDataSet.getOrElse(position) {
+                            getCurrentEntity(latestDataSet, position) ?: return@setOnLongClickListener false
+                        }.let { currentEntity ->
                             val currentItemId = entityIdCallback?.invoke(currentEntity, position) ?: position.toLong()
 
                             viewHolderOnLongClickCallbacks.forEach { [key, callback] ->
@@ -339,9 +344,8 @@ class BaseAdapterBuilder<E> private constructor(private val adapterContext: Cont
                 }
             }
 
-            entity?.let {
-                boundViewHolderCallback?.onBindCallback?.invoke(viewHolder.delegateInstance, it, position)
-            }
+            val entity = dataSet.getOrElse(position) { getCurrentEntity(dataSet, position) ?: return viewHolder.rootView }
+            boundViewHolderCallback?.onBindCallback?.invoke(viewHolder.delegateInstance, entity, position)
 
             return itemView ?: error("ViewHolder create failed.")
         }
@@ -353,8 +357,8 @@ class BaseAdapterBuilder<E> private constructor(private val adapterContext: Cont
          */
         private fun doOnItemClick(view: View, position: Int) {
             val dataSet = currentDataSet()
-            val currentEntity = getCurrentEntity(dataSet, position) ?: return
-            val currentItemId = currentEntity.let { entityIdCallback?.invoke(it, position) } ?: position.toLong()
+            val currentEntity = dataSet.getOrElse(position) { getCurrentEntity(dataSet, position) ?: return }
+            val currentItemId = entityIdCallback?.invoke(currentEntity, position) ?: position.toLong()
 
             viewHolderOnClickCallbacks.forEach { [key, callback] ->
                 if (key == ITEM_NO_ID || key == currentItemId)
@@ -370,8 +374,8 @@ class BaseAdapterBuilder<E> private constructor(private val adapterContext: Cont
          */
         private fun doOnItemLongClick(view: View, position: Int): Boolean {
             val dataSet = currentDataSet()
-            val currentEntity = getCurrentEntity(dataSet, position) ?: return false
-            val currentItemId = currentEntity.let { entityIdCallback?.invoke(it, position) } ?: position.toLong()
+            val currentEntity = dataSet.getOrElse(position) { getCurrentEntity(dataSet, position) ?: return false }
+            val currentItemId = entityIdCallback?.invoke(currentEntity, position) ?: position.toLong()
             var result = false
 
             viewHolderOnLongClickCallbacks.forEach { [key, callback] ->

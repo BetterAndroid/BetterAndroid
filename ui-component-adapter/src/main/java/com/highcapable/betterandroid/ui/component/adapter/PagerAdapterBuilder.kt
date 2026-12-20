@@ -138,9 +138,8 @@ class PagerAdapterBuilder<E> private constructor(private val adapterContext: Con
             runCatching {
                 viewHolder(delegate as VD, entity, position)
             }.onFailure {
-                if (it is ClassCastException) error(
-                    "The correct entity type is not provided with onBindData. " +
-                        "Please remove the generic declaration or use onBindData to pass in the corresponding entity type collection."
+                if (it is ClassCastException) throw IllegalStateException(
+                    "A type cast failed while binding the view holder.", it
                 ) else throw it
             }
         })
@@ -222,13 +221,14 @@ class PagerAdapterBuilder<E> private constructor(private val adapterContext: Con
 
         override fun instantiateItem(container: ViewGroup, position: Int) = getCallback(position)?.let { callback ->
             val dataSet = currentDataSet()
-            createOrReuseViewHolder(callback, container, position).let {
-                container.addView(it.rootView)
-                getCurrentEntity(dataSet, position)?.let { entity ->
-                    callback.onBindCallback.invoke(it.delegateInstance, entity, position)
+            createOrReuseViewHolder(callback, container, position).let { holder ->
+                container.addView(holder.rootView)
+                val entity = dataSet.getOrElse(position) {
+                    getCurrentEntity(dataSet, position) ?: return@let holder.rootView
                 }
+                callback.onBindCallback.invoke(holder.delegateInstance, entity, position)
 
-                it.rootView
+                holder.rootView
             }
         } ?: error("No ViewHolder found, are you sure you have created one using onBindPageView?")
 
