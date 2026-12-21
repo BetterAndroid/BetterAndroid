@@ -18,30 +18,4 @@
   limitations under the License.
 
   This file is created by fankes on 2023/10/21. -->
-<manifest xmlns:tools="http://schemas.android.com/tools">
-
-    <!-- This module supports API level 21 and above.
-     This override suppresses the manifest merger check for dependencies that require a higher minimum SDK. -->
-    <uses-sdk tools:overrideLibrary="androidx.core,
-        androidx.core.ktx,
-        androidx.activity,
-        androidx.activity.ktx,
-        androidx.fragment,
-        androidx.fragment.ktx,
-        androidx.appcompat,
-        androidx.appcompat.resources,
-        androidx.navigationevent,
-        androidx.lifecycle.ktx,
-        androidx.lifecycle.livedata.core.ktx,
-        androidx.lifecycle.lifecycle.viewmodel.anchor,
-        androidx.lifecycle.viewmodel,
-        androidx.lifecycle.viewmodel.ktx,
-        androidx.lifecycle.viewmodel.savedstate,
-        androidx.lifecycle.livedata.core,
-        androidx.lifecycle.livedata,
-        androidx.lifecycle.process,
-        androidx.lifecycle.runtime,
-        androidx.savedstate.ktx,
-        androidx.savedstate,
-        androidx.tracing" />
-</manifest>
+<manifest />

@@ -14,7 +14,7 @@ kotlin {
     android {
         namespace = gropify.project.compose.multiplatform.namespace
         compileSdk = gropify.project.android.compileSdk
-        minSdk = gropify.project.android.minSdk
+        minSdk = gropify.project.android.compose.minSdk
     }
 
     jvm("desktop")

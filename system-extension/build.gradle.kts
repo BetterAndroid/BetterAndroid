@@ -33,7 +33,7 @@ dependencies {
     implementation(libs.kavaref.extension)
 
     implementation(libs.androidx.annotation)
-    implementation(libs.androidx.core)
+    implementation(libs.androidx.core.ktx)
 
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.test.ext.junit)

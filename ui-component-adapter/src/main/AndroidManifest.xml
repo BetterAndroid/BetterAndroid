@@ -18,12 +18,4 @@
   limitations under the License.
 
   This file is created by fankes on 2025/7/20. -->
-<manifest xmlns:tools="http://schemas.android.com/tools">
-
-    <!-- This module supports API level 21 and above.
-     This override suppresses the manifest merger check for dependencies that require a higher minimum SDK. -->
-    <uses-sdk tools:overrideLibrary="androidx.core,
-        androidx.core.ktx,
-        androidx.appcompat,
-        androidx.appcompat.resources" />
-</manifest>
+<manifest />
