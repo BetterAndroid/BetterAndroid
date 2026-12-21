@@ -33,14 +33,18 @@ dependencies {
     implementation(projects.systemExtension)
 
     api(libs.androidx.activity)
-    api(libs.androidx.fragment.ktx)
+    api(libs.androidx.fragment)
 
     implementation(platform(libs.kavaref.bom))
     implementation(libs.kavaref.core)
     implementation(libs.kavaref.android)
     implementation(libs.kavaref.extension)
 
-    implementation(libs.androidx.core.ktx)
+    implementation(libs.androidx.annotation)
+    implementation(libs.androidx.core)
+    implementation(libs.androidx.lifecycle.common)
+    implementation(libs.androidx.lifecycle.runtime)
+    implementation(libs.androidx.lifecycle.livedata.core)
     implementation(libs.androidx.appcompat)
     implementation(libs.androidx.recyclerview)
 

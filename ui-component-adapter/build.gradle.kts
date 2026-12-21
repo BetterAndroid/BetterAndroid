@@ -31,14 +31,10 @@ dependencies {
     lintPublish(projects.uiComponentAdapterLint)
 
     implementation(projects.uiExtension)
-    implementation(projects.systemExtension)
 
-    implementation(platform(libs.kavaref.bom))
-    implementation(libs.kavaref.core)
-    implementation(libs.kavaref.android)
-    implementation(libs.kavaref.extension)
-
-    implementation(libs.androidx.core.ktx)
+    implementation(libs.androidx.annotation)
+    implementation(libs.androidx.fragment)
+    implementation(libs.androidx.lifecycle.common)
     implementation(libs.androidx.appcompat)
     implementation(libs.androidx.recyclerview)
     implementation(libs.androidx.viewpager)
