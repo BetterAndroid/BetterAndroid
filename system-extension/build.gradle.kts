@@ -29,7 +29,9 @@ dependencies {
 
     implementation(platform(libs.kavaref.bom))
     implementation(libs.kavaref.core)
-    implementation(libs.kavaref.android)
+    implementation(libs.kavaref.android) {
+        exclude(group = gropify.project.groupName)
+    }
     implementation(libs.kavaref.extension)
 
     implementation(libs.androidx.annotation)
