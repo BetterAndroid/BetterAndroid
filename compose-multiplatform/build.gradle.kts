@@ -20,7 +20,6 @@ kotlin {
     jvm("desktop")
 
     listOf(
-        iosX64(),
         iosArm64(),
         iosSimulatorArm64(),
     ).forEach { iosTarget ->
@@ -63,10 +62,9 @@ kotlin {
                 implementation(projects.uiExtension)
             }
         }
-        val iosX64Main = getByName("iosX64Main")
         val iosArm64Main = getByName("iosArm64Main")
         val iosSimulatorArm64Main = getByName("iosSimulatorArm64Main")
-        listOf(iosX64Main, iosArm64Main, iosSimulatorArm64Main).forEach {
+        listOf(iosArm64Main, iosSimulatorArm64Main).forEach {
             it.languageSettings {
                 optIn("kotlinx.cinterop.ExperimentalForeignApi")
                 optIn("kotlinx.cinterop.BetaInteropApi")
@@ -78,7 +76,6 @@ kotlin {
                 optIn("kotlinx.cinterop.ExperimentalForeignApi")
                 optIn("kotlinx.cinterop.BetaInteropApi")
             }
-            iosX64Main.dependsOn(this)
             iosArm64Main.dependsOn(this)
             iosSimulatorArm64Main.dependsOn(this)
         }
