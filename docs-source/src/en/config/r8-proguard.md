@@ -3,17 +3,17 @@
 > In most scenarios, app packages can be compressed through obfuscation.
 > Here is an introduction to how to configure obfuscation rules.
 
-BetterAndroid uses reflection functionality to load `ViewBinding`, so you need to ensure that
-the `ViewBinding` related functions are not obfuscated, otherwise it will fail to load.
+BetterAndroid includes obfuscation rules for features such as `ViewBinding`, which R8 reads automatically, so usually you don't need any configuration.
 
-If you reference [ui-component](../library/ui-component.md) or [ui-extension](../library/ui-extension.md) related functions,
-please add the following obfuscation rules.
+When using the [ui-extension](../library/ui-extension) module, if you use `ViewBindingBuilder.fromGeneric` to get a custom class's generic type,
+retain the generic information of that class and its relevant superclasses.
+You need to replace `YourBaseClass` in the following example with your actual base class.
 
 ```
--keep class * extends android.app.Activity
--keep class * implements androidx.viewbinding.ViewBinding {
-    <init>();
-    *** bind(***);
-    *** inflate(...);
-}
+-keepattributes Signature
+-keep,allowobfuscation class your.package.YourBaseClass {}
+-keep,allowobfuscation class * extends your.package.YourBaseClass {}
 ```
+
+If your build tool cannot read the obfuscation rules included in dependencies (such as older versions of ProGuard),
+manually add the rules from the modules' `consumer-rules.pro` files to your `proguard-rules.pro` file.

@@ -3229,8 +3229,9 @@ You can also refer to [ui-component → Activity](../library/ui-component.md#act
 
 :::
 
-:::danger
+::: danger
 
-If your application was compiled with obfuscation enabled, you need to refer to [R8 & Proguard Obfuscate](../config/r8-proguard) to correctly configure the obfuscation rules.
+If your application uses obfuscation and you use `ViewBindingBuilder.fromGeneric` to get a custom class's generic type,
+refer to [R8 & ProGuard Obfuscation](../config/r8-proguard) to retain the relevant generic information, otherwise `ViewBinding` may fail to load.
 
 :::

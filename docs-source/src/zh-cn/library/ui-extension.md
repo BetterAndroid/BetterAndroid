@@ -3120,6 +3120,6 @@ class YourActivity : YourBaseActivity<ActivityMainBinding>() {
 
 ::: danger
 
-如果你的应用程序在编译时启用了混淆功能，你需要参考 [R8 与 ProGuard 混淆](../config/r8-proguard) 来正确配置混淆规则。
+如果你的应用程序启用了混淆，并使用 `ViewBindingBuilder.fromGeneric` 获取自定义类的泛型，需要参考 [R8 与 ProGuard 混淆](../config/r8-proguard) 保留相关泛型信息，否则可能无法装载 `ViewBinding`。
 
 :::
