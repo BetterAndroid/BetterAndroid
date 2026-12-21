@@ -251,7 +251,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
 ::: warning
 
 不要使用 `UIViewControllerRepresentable` 为 Swift UI 创建 `UIViewController`，虽然这是目前 Kotlin Multiplatform Wizard 自动为你生成的代码，
-但是这会导致 [系统栏 (状态栏、导航栏、Home Indicator 等)](#系统栏-状态栏、导航栏、home-indicator-等) 相关功能失效，
+但是这会导致 [系统栏 (状态栏、导航栏、Home Indicator 等)](#system-bars-status-bars-navigation-bars-home-indicator-etc) 相关功能失效，
 因为 Swift UI 会接管整个视图的状态，此时，你只能在 Swift UI 中控制系统栏。
 
 :::
@@ -292,7 +292,7 @@ fun main() = application {
 
 BetterAndroid 提供了 `BackHandler` 的多平台分发支持，你可以直接在 `commonMain` 中使用它，但是它仅会在 Android 平台中生效。
 
-如果你正在寻找 Android 侧的返回事件处理方式，可以参考 [ui-extension → BackPressed 扩展](ui-extension.md#backpressed-扩展)。
+如果你正在寻找 Android 侧的返回事件处理方式，可以参考 [ui-extension → BackPressed 扩展](ui-extension.md#backpressed-extension)。
 
 下面是一个使用示例，它与 `androidx.activity:activity-compose` 中提供的 `BackHandler` 用法完全相同。
 
@@ -365,9 +365,9 @@ Android、iOS 对应的原生系统栏控制器。
 
 `PlatformSystemBarsController` 的工作原理是通过 `NativeSystemBarsController` 根据平台的不同而分发到对应的原生控制器。
 
-在开始使用前，确保你已经阅读了 [初始化配置](#初始化配置) 并对当前项目完成了相关配置。
+在开始使用前，确保你已经阅读了 [初始化配置](#initial-configuration) 并对当前项目完成了相关配置。
 
-`PlatformSystemBarsController` 在 Android 中使用 [ui-component → 系统栏 (状态栏、导航栏等)](ui-component.md#系统栏-状态栏、导航栏等) 中的 `SystemBarsController` 实现，
+`PlatformSystemBarsController` 在 Android 中使用 [ui-component → 系统栏 (状态栏、导航栏等)](ui-component.md#system-bars-status-bars-navigation-bars-etc) 中的 `SystemBarsController` 实现，
 你可以参考 [ui-component → Activity](ui-component.md#activity) 使用 `AppComponentActivty` 或为你的 `Activity` 手动实现 `ISystemBarsController` 接口。
 
 你可以通过以下方式来在 Compose 中全局得到 `PlatformSystemBarsController` 对象。
@@ -388,7 +388,7 @@ val systemBars = rememberSystemBarsController()
 
 下面是 `PlatformSystemBarsController` 的详细用法介绍。
 
-这里的大部分用法将与 [ui-component → 系统栏 (状态栏、导航栏等)](ui-component.md#系统栏-状态栏、导航栏等) 中保持一致。
+这里的大部分用法将与 [ui-component → 系统栏 (状态栏、导航栏等)](ui-component.md#system-bars-status-bars-navigation-bars-etc) 中保持一致。
 
 设置系统栏的行为。
 
@@ -505,6 +505,6 @@ val nativeController = systemBars.nativeController
 ::: tip
 
 BetterAndroid 同样为 iOS 提供了一个原生的 `SystemBarsController`，
-它的用法与 [ui-component → 系统栏 (状态栏、导航栏等)](ui-component.md#系统栏-状态栏、导航栏等) 除了初始化功能外基本保持一致，通常情况下你应该不需要直接使用它，这里也不再进行详细的介绍。
+它的用法与 [ui-component → 系统栏 (状态栏、导航栏等)](ui-component.md#system-bars-status-bars-navigation-bars-etc) 除了初始化功能外基本保持一致，通常情况下你应该不需要直接使用它，这里也不再进行详细的介绍。
 
 :::

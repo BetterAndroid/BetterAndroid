@@ -4,7 +4,7 @@
 
 BetterAndroid 已经内置了 `ViewBinding` 等功能所需的混淆规则，R8 会自动读取，通常你无需进行任何配置。
 
-在使用 [ui-extension](../library/ui-extension) 模块时，如果你直接使用 `ViewBindingBuilder.fromGeneric` 获取自定义类的泛型，需要保留该类及相关父类的泛型信息，你需要将以下示例中的 `YourBaseClass` 替换为你的实际基类。
+在使用 [ui-extension](../library/ui-extension.md) 模块时，如果你直接使用 `ViewBindingBuilder.fromGeneric` 获取自定义类的泛型，需要保留该类及相关父类的泛型信息，你需要将以下示例中的 `YourBaseClass` 替换为你的实际基类。
 
 ```
 -keepattributes Signature

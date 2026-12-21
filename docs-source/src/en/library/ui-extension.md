@@ -484,7 +484,7 @@ Extension methods for `Insets`, `WindowInsets`.
 
 ::: warning
 
-Among the library [ui-component](./ui-component) of `1.0.3` and previous versions, BetterAndroid encapsulates insest, window insets and [System Bars (Status Bars, Navigation Bars, etc)](./ui-component#system-bars-status-bars-navigation-bars-etc), this was once incorrect, and now insets and window insets have been decoupled into separate functions, as you can see now.
+Among the library [ui-component](./ui-component.md) of `1.0.3` and previous versions, BetterAndroid encapsulates insest, window insets and [System Bars (Status Bars, Navigation Bars, etc)](./ui-component.md#system-bars-status-bars-navigation-bars-etc), this was once incorrect, and now insets and window insets have been decoupled into separate functions, as you can see now.
 
 :::
 
@@ -3232,6 +3232,6 @@ You can also refer to [ui-component → Activity](../library/ui-component.md#act
 ::: danger
 
 If your application uses obfuscation and you use `ViewBindingBuilder.fromGeneric` to get a custom class's generic type,
-refer to [R8 & ProGuard Obfuscation](../config/r8-proguard) to retain the relevant generic information, otherwise `ViewBinding` may fail to load.
+refer to [R8 & ProGuard Obfuscation](../config/r8-proguard.md) to retain the relevant generic information, otherwise `ViewBinding` may fail to load.
 
 :::

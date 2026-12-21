@@ -52,7 +52,7 @@ implementation("com.highcapable.betterandroid:ui-extension:<version>")
 
 `SystemColors` 相关功能已从 `ui-extension` 中移除。
 
-如果你正在迁移旧版用法，可以参考 [配置 → 迁移指南 → 迁移 SystemColors](../config/migration.md#迁移-systemcolors)。
+如果你正在迁移旧版用法，可以参考 [配置 → 迁移指南 → 迁移 SystemColors](../config/migration.md#migrate-systemcolors)。
 
 :::
 
@@ -475,7 +475,7 @@ fragment.attach(activity, body = myTransaction)
 
 ::: warning
 
-在 [ui-component](./ui-component) `1.0.3` 及之前版本的依赖中，BetterAndroid 将 Insest、Window Insets 与 [系统栏 (状态栏、导航栏等)](./ui-component#系统栏-状态栏、导航栏等) 封装在了一起，
+在 [ui-component](./ui-component.md) `1.0.3` 及之前版本的依赖中，BetterAndroid 将 Insest、Window Insets 与 [系统栏 (状态栏、导航栏等)](./ui-component.md#system-bars-status-bars-navigation-bars-etc) 封装在了一起，
 这是曾经不正确的做法，目前对于 Insets、Window Insets 已被解耦合为独立的功能，正如你现在所看到的。
 
 :::
@@ -3120,6 +3120,6 @@ class YourActivity : YourBaseActivity<ActivityMainBinding>() {
 
 ::: danger
 
-如果你的应用程序启用了混淆，并使用 `ViewBindingBuilder.fromGeneric` 获取自定义类的泛型，需要参考 [R8 与 ProGuard 混淆](../config/r8-proguard) 保留相关泛型信息，否则可能无法装载 `ViewBinding`。
+如果你的应用程序启用了混淆，并使用 `ViewBindingBuilder.fromGeneric` 获取自定义类的泛型，需要参考 [R8 与 ProGuard 混淆](../config/r8-proguard.md) 保留相关泛型信息，否则可能无法装载 `ViewBinding`。
 
 :::

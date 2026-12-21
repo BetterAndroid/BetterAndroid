@@ -370,7 +370,7 @@ viewModel.some.observe(viewLifecycleOwner) {
 
 ::: tip
 
-如果你更希望自己控制前后两份数据集的切换时机，也可以参考后续的 [适配器扩展](#适配器扩展)，使用 `notifyByDiff` 完成另一种工作流。
+如果你更希望自己控制前后两份数据集的切换时机，也可以参考后续的 [适配器扩展](#adapter-extension)，使用 `notifyByDiff` 完成另一种工作流。
 
 :::
 
@@ -464,7 +464,7 @@ val adapter = recyclerView.bindAdapter<MyEntity> {
 
 ::: tip
 
-在 `RecyclerView.Adapter` 中，`onBindItemView` 中的 `position` 类型为 `AdapterPosition` 而非 [基本适配器](#基本适配器) 中的 `Int`。
+在 `RecyclerView.Adapter` 中，`onBindItemView` 中的 `position` 类型为 `AdapterPosition` 而非 [基本适配器](#base-adapter) 中的 `Int`。
 
 由于 `RecyclerView.Adapter` 可以局部更新，所以在动态添加或删除条目后，现有条目的 `onBindItemView` 并不会重新回调，此时你就需要 `AdapterPosition` 这样的动态下标实例，通过 `position.value` 获取到当前条目的正确下标。
 
@@ -593,7 +593,7 @@ val hasFooterView = wrapper?.hasFooterView == true
 
 回到我们前面说到的问题，`RecyclerView.scrollToPosition`、`RecyclerView.smoothScrollToPosition` 等方法也会受到影响，这种情况你可以使用 `com.highcapable.betterandroid.ui.component.adapter.recycler.layoutmanager` 包名下提供的 `LinearLayoutManager`、`GridLayoutManager` 以及 `RecyclerLayoutManager` 来解决。
 
-这些封装后的增强型布局管理器将会通过默认的 `RecyclerCosmetic` 自动集成 (参考下方的 [Recycler 装饰器](#recycler-装饰器))，你无需任何手动操作，当你需要手动创建 `RecyclerView.LayoutManager` 时，我们均建议你继承于这个包名下提供的实例来完成。
+这些封装后的增强型布局管理器将会通过默认的 `RecyclerCosmetic` 自动集成 (参考下方的 [Recycler 装饰器](#recycler-cosmetic))，你无需任何手动操作，当你需要手动创建 `RecyclerView.LayoutManager` 时，我们均建议你继承于这个包名下提供的实例来完成。
 
 当你使用了 BetterAndroid 提供的 `RecyclerView.LayoutManager` 时，由于头部或末位布局会自动处理 `position`，因此在使用 `RecyclerView.scrollToPosition`、`RecyclerView.smoothScrollToPosition` 滚动到顶部、底部时，你需要像这样 `scrollToPosition(-1)` (顶部) 或 `scrollToPosition(lastIndex + 1)` (底部)。
 
@@ -974,7 +974,7 @@ diffResult.dispatchUpdatesTo(
 
 在调用 `notifyByDiff` 前，请确保 `newList` 已经是当前适配器实际持有的数据，并且 `itemCount` 已经能够正确反映更新后的数量。
 
-同样地，在你使用了 [RecyclerView 适配器](#recyclerview-适配器) 后，`onBindData { ... }` 应始终返回当前时刻稳定的数据视图。不要在一次绑定链路中返回会临时变化、会重复创建不同内容的列表，否则会放大局部刷新、点击回调与 `DiffUtil` 之间的状态漂移风险。
+同样地，在你使用了 [RecyclerView 适配器](#recyclerview-adapter) 后，`onBindData { ... }` 应始终返回当前时刻稳定的数据视图。不要在一次绑定链路中返回会临时变化、会重复创建不同内容的列表，否则会放大局部刷新、点击回调与 `DiffUtil` 之间的状态漂移风险。
 
 如果你正在使用 `RecyclerAdapterBuilder` 创建的适配器且设置了头部或末位 `View`，`notifyByDiff` 将自动通过 `wrapper` 处理下标偏移问题，你无需手动额外处理。
 

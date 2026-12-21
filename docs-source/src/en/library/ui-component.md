@@ -50,13 +50,13 @@ You can view the KDoc [click here](kdoc://ui-component).
 
 ::: tip Looking for Adapter?
 
-Adapter related features have been separated into an independent module [ui-component-adapter](./ui-component-adapter), which will be updated separately in the future.
+Adapter related features have been separated into an independent module [ui-component-adapter](./ui-component-adapter.md), which will be updated separately in the future.
 
 :::
 
 ::: tip Looking for Insets?
 
-Insets related features have been migrated to [ui-extension → Insets Extension](./ui-extension#insets-extension), which will be updated following this module in the future.
+Insets related features have been migrated to [ui-extension → Insets Extension](./ui-extension.md#insets-extension), which will be updated following this module in the future.
 
 :::
 
@@ -747,7 +747,7 @@ Without any action, your layout will be blocked by system bars or dangerous area
 
 If you want to maintain and manage the `padding` of the current root view yourself, you must ensure that your interface elements can correctly adapt to the spacing provided by window insets.
 
-You can go to the [ui-extension → Insets](./ui-extension#insets-extension) section of the previous section learn more about window insets.
+You can go to the [ui-extension → Insets](./ui-extension.md#insets-extension) section of the previous section learn more about window insets.
 
 You no longer need to use `enableEdgeToEdge`, `SystemBarsController` will hold this effect by default after initialization,
 you should use `edgeToEdgeInsets` to control the window insets `padding` of the root view.
@@ -759,7 +759,7 @@ you should use `edgeToEdgeInsets` to control the window insets `padding` of the 
 In Jetpack Compose, you can use `AppComponentActivity` to get a `SystemBarsController` initialized with `edgeToEdgeInsets = null`,
 then use Jetpack Compose to set window insets.
 
-BetterAndroid also provides extension support for it, for more functions, you can refer to [compose-multiplatform](./compose-multiplatform).
+BetterAndroid also provides extension support for it, for more functions, you can refer to [compose-multiplatform](./compose-multiplatform.md).
 
 :::
 
@@ -801,7 +801,7 @@ systemBars.show(SystemBars.NAVIGATION_BARS)
 
 ::: tip
 
-If you need to control the showing and hiding of the input method (IME), you can refer to [ui-extension → View Extension](./ui-extension#view-extension).
+If you need to control the showing and hiding of the input method (IME), you can refer to [ui-extension → View Extension](./ui-extension.md#view-extension).
 
 :::
 

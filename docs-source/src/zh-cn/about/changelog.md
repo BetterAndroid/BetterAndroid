@@ -75,7 +75,7 @@
 
 #### ui-component
 
-- **<u>⚠️ 破坏性更新</u>**，移除 `BackPressedController`、`IBackPressedController` 相关系统事件能力，请迁移到 [ui-extension → BackPressed 扩展](../library/ui-extension.md#backpressed-扩展) 或参考 [配置 → 迁移指南 → 迁移 BackPressedController](../config/migration.md#迁移-backpressedcontroller)
+- **<u>⚠️ 破坏性更新</u>**，移除 `BackPressedController`、`IBackPressedController` 相关系统事件能力，请迁移到 [ui-extension → BackPressed 扩展](../library/ui-extension.md#backpressed-extension) 或参考 [配置 → 迁移指南 → 迁移 BackPressedController](../config/migration.md#migrate-backpressedcontroller)
 - 补全 `NotificationBuilder` 中更多与 `NotificationCompat.Builder` 对齐的功能
 - 优化 `SystemBarsCompat` 中旧版系统状态栏深色模式适配相关的反射查找缓存策略，减少重复解析开销
 - 优化 `SystemBarsController` 中系统栏样式设置逻辑，避免重复应用相同样式带来的额外开销
@@ -107,7 +107,7 @@
 #### ui-extension
 
 - 新增 `BackPressed` 扩展，提供 `Fragment`、`View` 的 `onBackPressedDispatcher`、`OnBackPressedCallback` 以及 `trigger` 用法
-- **<u>⚠️ 破坏性更新</u>**，移除 `SystemColors` 相关系统颜色功能，请参考 [配置 → 迁移指南 → 迁移 SystemColors](../config/migration.md#迁移-systemcolors)
+- **<u>⚠️ 破坏性更新</u>**，移除 `SystemColors` 相关系统颜色功能，请参考 [配置 → 迁移指南 → 迁移 SystemColors](../config/migration.md#migrate-systemcolors)
 - 移除 `ui-extension` 中对 `material` 的依赖
 - 调整 `TextView` 扩展中的部分扩展功能，对齐官方 `TextView` 的行为并修复一些潜在的错误使用问题
 - `View` 扩展中的 `walkToRoot`、`walkThroughChildren` 现已对齐官方 `ancestors`、`descendants` 的遍历语义

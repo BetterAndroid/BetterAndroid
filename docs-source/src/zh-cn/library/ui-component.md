@@ -50,21 +50,21 @@ implementation("com.highcapable.betterandroid:ui-component:<version>")
 
 ::: tip 在找适配器 (Adapter) 吗？
 
-适配器 (Adapter) 相关功能已被分离为一个独立的模块 [ui-component-adapter](./ui-component-adapter)，后期将单独进行更新。
+适配器 (Adapter) 相关功能已被分离为一个独立的模块 [ui-component-adapter](./ui-component-adapter.md)，后期将单独进行更新。
 
 :::
 
 ::: tip 在找边衬区 (Insets) 吗？
 
-边衬区 (Insets) 相关功能已被迁移至 [ui-extension → 边衬区 (Insets) 扩展](./ui-extension#边衬区-insets-扩展)，后期将跟随这个模块进行更新。
+边衬区 (Insets) 相关功能已被迁移至 [ui-extension → 边衬区 (Insets) 扩展](./ui-extension.md#insets-extension)，后期将跟随这个模块进行更新。
 
 :::
 
 ::: tip 在找系统事件吗？
 
-返回事件相关功能现在推荐使用 [ui-extension → BackPressed 扩展](./ui-extension.md#backpressed-扩展)。
+返回事件相关功能现在推荐使用 [ui-extension → BackPressed 扩展](./ui-extension.md#backpressed-extension)。
 
-如果你正在从旧的 `BackPressedController` 迁移，可以参考 [配置 → 迁移指南 → 迁移 BackPressedController](../config/migration.md#迁移-backpressedcontroller)。
+如果你正在从旧的 `BackPressedController` 迁移，可以参考 [配置 → 迁移指南 → 迁移 BackPressedController](../config/migration.md#migrate-backpressedcontroller)。
 
 :::
 
@@ -92,7 +92,7 @@ implementation("com.highcapable.betterandroid:ui-component:<version>")
 
 下方的预置组件都实现了 [ISystemBarsController](kdoc://ui-component/ui-component/com.highcapable.betterandroid.ui.component.proxy/-i-system-bars-controller) 接口。
 
-你可以在下方的 [系统栏 (状态栏、导航栏等)](#系统栏-状态栏、导航栏等) 中找到详细的使用方法。
+你可以在下方的 [系统栏 (状态栏、导航栏等)](#system-bars-status-bars-navigation-bars-etc) 中找到详细的使用方法。
 
 :::
 
@@ -212,7 +212,7 @@ class MainActivity : AppComponentActivity() {
 
 有关 Jetpack Compose 的相关扩展你可以参考 [compose-extension](compose-extension.md)、[compose-multiplatform](compose-multiplatform.md)。
 
-BetterAndroid 同样为 `Activity` 提供了相关扩展，你可以参考 [ui-extension → Activity 扩展](ui-extension.md#activity-扩展)。
+BetterAndroid 同样为 `Activity` 提供了相关扩展，你可以参考 [ui-extension → Activity 扩展](ui-extension.md#activity-extension)。
 
 :::
 
@@ -234,7 +234,7 @@ BetterAndroid 同样为 `Activity` 提供了相关扩展，你可以参考 [ui-e
 
 下方的预置组件都实现了 [ISystemBarsController](kdoc://ui-component/ui-component/com.highcapable.betterandroid.ui.component.proxy/-i-system-bars-controller) 接口。
 
-你可以在下方的 [系统栏 (状态栏、导航栏等)](#系统栏-状态栏、导航栏等) 中找到详细的使用方法。
+你可以在下方的 [系统栏 (状态栏、导航栏等)](#system-bars-status-bars-navigation-bars-etc) 中找到详细的使用方法。
 
 :::
 
@@ -295,7 +295,7 @@ class MainFragment : AppViewsFragment(R.layout.fragment_main) {
 
 ::: tip
 
-BetterAndroid 同样为 `Fragment` 提供了相关扩展，你可以参考 [ui-extension → Fragment 扩展](ui-extension.md#fragment-扩展)。
+BetterAndroid 同样为 `Fragment` 提供了相关扩展，你可以参考 [ui-extension → Fragment 扩展](ui-extension.md#fragment-extension)。
 
 :::
 
@@ -716,7 +716,7 @@ systemBars.init(rootView, edgeToEdgeInsets = null)
 
 在不做出任何操作的情况下，你的布局就会被系统栏或系统的危险区域 (例如异形屏的挖空处) 遮挡，这会影响用户体验。
 
-如果你想自己维护并管理当前根布局的 `padding`，你必须确保你的界面元素能够正确适应 Window Insets 提供的间距，你可以前往 [ui-extension](./ui-extension) 的 [边衬区 (Insets)](./ui-extension#边衬区-insets-扩展) 了解更多关于 Window Insets 的内容。
+如果你想自己维护并管理当前根布局的 `padding`，你必须确保你的界面元素能够正确适应 Window Insets 提供的间距，你可以前往 [ui-extension](./ui-extension.md) 的 [边衬区 (Insets)](./ui-extension.md#insets-extension) 了解更多关于 Window Insets 的内容。
 
 你不再需要使用 `enableEdgeToEdge`，`SystemBarsController` 初始化后默认将持有此效果，你应该使用 `edgeToEdgeInsets` 来控制根布局的 Window Insets `padding`。
 
@@ -725,7 +725,7 @@ systemBars.init(rootView, edgeToEdgeInsets = null)
 ::: tip
 
 在 Jetpack Compose 中，你可以使用 `AppComponentActivity` 来获得一个设置了 `edgeToEdgeInsets = null` 初始化的 `SystemBarsController`，
-然后使用 Jetpack Compose 的方式去设置 Window Insets，BetterAndroid 同样为其提供了扩展支持，更多功能你可以参考 [compose-multiplatform](./compose-multiplatform)。
+然后使用 Jetpack Compose 的方式去设置 Window Insets，BetterAndroid 同样为其提供了扩展支持，更多功能你可以参考 [compose-multiplatform](./compose-multiplatform.md)。
 
 :::
 
@@ -767,7 +767,7 @@ systemBars.show(SystemBars.NAVIGATION_BARS)
 
 ::: tip
 
-如果你需要控制输入法 (IME) 的显示与隐藏，你可以参考 [ui-extension → View 扩展](./ui-extension#view-扩展)。
+如果你需要控制输入法 (IME) 的显示与隐藏，你可以参考 [ui-extension → View 扩展](./ui-extension.md#view-extension)。
 
 :::
 

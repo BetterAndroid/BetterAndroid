@@ -5,7 +5,7 @@
 
 BetterAndroid includes obfuscation rules for features such as `ViewBinding`, which R8 reads automatically, so usually you don't need any configuration.
 
-When using the [ui-extension](../library/ui-extension) module, if you use `ViewBindingBuilder.fromGeneric` to get a custom class's generic type,
+When using the [ui-extension](../library/ui-extension.md) module, if you use `ViewBindingBuilder.fromGeneric` to get a custom class's generic type,
 retain the generic information of that class and its relevant superclasses.
 You need to replace `YourBaseClass` in the following example with your actual base class.
 
