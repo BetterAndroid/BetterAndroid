@@ -58,17 +58,6 @@ import java.util.concurrent.ConcurrentHashMap
  * // Then inflate the view binding when you need it.
  * val binding = builder.inflate(layoutInflater)
  * ```
- *
- * - Note: You need to keep the [ViewBinding] class not to be obfuscated,
- *   edit the `proguard-rules.pro` in your project:
- *
- * ```proguard
- * -keep class * implements androidx.viewbinding.ViewBinding {
- *     <init>();
- *     *** bind(***);
- *     *** inflate(...);
- * }
- * ```
  * @see Context.viewBinding
  * @return [ViewBindingBuilder]<[VB]>
  */
@@ -97,17 +86,6 @@ fun <VB : ViewBinding> ViewBinding(bindingClass: Class<VB>) = ViewBindingBuilder
  *         super.onCreate(savedInstanceState)
  *         setContentView(binding.root)
  *     }
- * }
- * ```
- *
- * - Note: You need to keep the [ViewBinding] class not to be obfuscated,
- *   edit the `proguard-rules.pro` in your project:
- *
- * ```proguard
- * -keep class * implements androidx.viewbinding.ViewBinding {
- *     <init>();
- *     *** bind(***);
- *     *** inflate(...);
  * }
  * ```
  * @see Fragment.viewBinding
@@ -145,17 +123,6 @@ fun <VB : ViewBinding> Context.viewBinding(bindingClass: Class<VB>, parent: View
  *         container: ViewGroup?,
  *         savedInstanceState: Bundle?
  *     ) = binding.root
- * }
- * ```
- *
- * - Note: You need to keep the [ViewBinding] class not to be obfuscated,
- *   edit the `proguard-rules.pro` in your project:
- *
- * ```proguard
- * -keep class * implements androidx.viewbinding.ViewBinding {
- *     <init>();
- *     *** bind(***);
- *     *** inflate(...);
  * }
  * ```
  * @see Context.viewBinding
@@ -264,14 +231,6 @@ class ViewBindingBuilder<VB : ViewBinding> internal constructor(private val bind
          *         binding.mainText.text = "Hello World!"
          *     }
          * }
-         * ```
-         *
-         * - Note: You need to keep the [Activity] class's generic not to be obfuscated,
-         *   edit the `proguard-rules.pro` in your project:
-         *
-         * ```proguard
-         * -keepattributes Signature
-         * -keep class * extends android.app.Activity
          * ```
          * @param instance the instance.
          * @param onlySuperClass whether to find the generic class only in the super class, default false.
