@@ -39,8 +39,6 @@ betterandroid-compose-multiplatform = { module = "com.highcapable.betterandroid:
 betterandroid-compose-multiplatform-android = { module = "com.highcapable.betterandroid:compose.multiplatform-android", version.ref = "betterandroid-compose-multiplatform" }
 # iosArm64Main
 betterandroid-compose-multiplatform-iosarm64 = { module = "com.highcapable.betterandroid:compose.multiplatform-iosarm64", version.ref = "betterandroid-compose-multiplatform" }
-# iosX64Main
-betterandroid-compose-multiplatform-iosx64 = { module = "com.highcapable.betterandroid:compose.multiplatform-iosx64", version.ref = "betterandroid-compose-multiplatform" }
 # iosSimulatorArm64Main
 betterandroid-compose-multiplatform-iossimulatorarm64 = { module = "com.highcapable.betterandroid:compose.multiplatform-iossimulatorarm64", version.ref = "betterandroid-compose-multiplatform" }
 # desktopMain
@@ -54,7 +52,6 @@ If you use multi-platform dependencies in a regular project, you only need to de
 ```kotlin
 implementation(libs.betterandroid.compose.multiplatform.android)
 implementation(libs.betterandroid.compose.multiplatform.iosarm64)
-implementation(libs.betterandroid.compose.multiplatform.iosx64)
 implementation(libs.betterandroid.compose.multiplatform.iossimulatorarm64)
 implementation(libs.betterandroid.compose.multiplatform.desktop)
 ```
@@ -84,7 +81,6 @@ If you use multi-platform dependencies in a regular project, you only need to de
 ```kotlin
 implementation("com.highcapable.betterandroid:compose-multiplatform-android:<version>")
 implementation("com.highcapable.betterandroid:compose-multiplatform-iosarm64:<version>")
-implementation("com.highcapable.betterandroid:compose-multiplatform-iosx64:<version>")
 implementation("com.highcapable.betterandroid:compose-multiplatform-iossimulatorarm64:<version>")
 implementation("com.highcapable.betterandroid:compose-multiplatform-desktop:<version>")
 ```
@@ -213,7 +209,6 @@ Then, determine the shared module name you set in `build.gradle.kts` for your iO
 ```kotlin
 kotlin {
     listOf(
-        iosX64(),
         iosArm64(),
         iosSimulatorArm64()
     ).forEach { iosTarget ->

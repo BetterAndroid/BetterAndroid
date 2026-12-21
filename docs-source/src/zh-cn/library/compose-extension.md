@@ -31,8 +31,6 @@ betterandroid-compose-extension = { module = "com.highcapable.betterandroid:comp
 betterandroid-compose-extension-android = { module = "com.highcapable.betterandroid:compose-extension-android", version.ref = "betterandroid-compose-extension" }
 # iosArm64Main
 betterandroid-compose-extension-iosarm64 = { module = "com.highcapable.betterandroid:compose-extension-iosarm64", version.ref = "betterandroid-compose-extension" }
-# iosX64Main
-betterandroid-compose-extension-iosx64 = { module = "com.highcapable.betterandroid:compose-extension-iosx64", version.ref = "betterandroid-compose-extension" }
 # iosSimulatorArm64Main
 betterandroid-compose-extension-iossimulatorarm64 = { module = "com.highcapable.betterandroid:compose-extension-iossimulatorarm64", version.ref = "betterandroid-compose-extension" }
 # desktopMain
@@ -46,7 +44,6 @@ betterandroid-compose-extension-desktop = { module = "com.highcapable.betterandr
 ```kotlin
 implementation(libs.betterandroid.compose.extension.android)
 implementation(libs.betterandroid.compose.extension.iosarm64)
-implementation(libs.betterandroid.compose.extension.iosx64)
 implementation(libs.betterandroid.compose.extension.iossimulatorarm64)
 implementation(libs.betterandroid.compose.extension.desktop)
 ```
@@ -76,7 +73,6 @@ kotlin {
 ```kotlin
 implementation("com.highcapable.betterandroid:compose-extension-android:<version>")
 implementation("com.highcapable.betterandroid:compose-extension-iosarm64:<version>")
-implementation("com.highcapable.betterandroid:compose-extension-iosx64:<version>")
 implementation("com.highcapable.betterandroid:compose-extension-iossimulatorarm64:<version>")
 implementation("com.highcapable.betterandroid:compose-extension-desktop:<version>")
 ```
