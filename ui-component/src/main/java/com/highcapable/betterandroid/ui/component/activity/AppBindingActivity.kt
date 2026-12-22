@@ -98,14 +98,6 @@ open class AppBindingActivity<VB : ViewBinding> : BaseCompatActivity(), IViewBin
      */
     protected open fun onInflateBinding(inflater: LayoutInflater) = ViewBindingBuilder.fromGeneric<VB>(this).inflate(inflater)
 
-    /**
-     * Throws an unavailable exception.
-     * @throws IllegalStateException throw it anyway.
-     */
-    private fun throwUnavailableException(): Nothing = error("Do not use setContentView, please use binding instead it.")
-
-    // region Deprecated functions for backward compatibility
-
     @Deprecated(message = "Use binding instead it.", level = DeprecationLevel.ERROR)
     override fun setContentView(layoutResID: Int): Unit = throwUnavailableException()
 
@@ -115,5 +107,9 @@ open class AppBindingActivity<VB : ViewBinding> : BaseCompatActivity(), IViewBin
     @Deprecated(message = "Use binding instead it.", level = DeprecationLevel.ERROR)
     override fun setContentView(view: View?, params: ViewGroup.LayoutParams?): Unit = throwUnavailableException()
 
-    // endregion
+    /**
+     * Throws an unavailable exception.
+     * @throws IllegalStateException throw it anyway.
+     */
+    private fun throwUnavailableException(): Nothing = error("Do not use setContentView, please use binding instead it.")
 }
