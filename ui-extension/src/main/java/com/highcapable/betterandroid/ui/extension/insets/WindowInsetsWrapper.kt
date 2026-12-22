@@ -420,7 +420,7 @@ class WindowInsetsWrapper private constructor(private val windowInsets: WindowIn
         var insets = if (ignoringVisibility) windowInsets.getInsetsIgnoringVisibility(typeMask) else windowInsets.getInsets(typeMask)
 
         // Workaround for the visible state of the system bars below Android 11.
-        if (AndroidVersion.isLessThan(AndroidVersion.R) && window != null)
+        if (!AndroidVersion.isAtLeast(AndroidVersion.R) && window != null)
             when (typeMask) {
                 WindowInsetsCompat.Type.systemBars() -> {
                     isVisible = wrapperCompat.isStatusBarShowing && wrapperCompat.isNavigationBarShowing

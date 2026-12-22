@@ -413,7 +413,7 @@ class SystemBarsController private constructor(private val window: Window) {
                 // Some systems, such as MIUI based on Android 5,
                 // will automatically adapt to their own set of inverse color schemes.
                 window.statusBarColor =
-                    if (AndroidVersion.isLessThan(AndroidVersion.M) && !systemBarsCompat.isLegacySystem && lightAppearance)
+                    if (!AndroidVersion.isAtLeast(AndroidVersion.M) && !systemBarsCompat.isLegacySystem && lightAppearance)
                         blendArgb(backgroundColor, Color.BLACK)
                     else backgroundColor
 
@@ -426,7 +426,7 @@ class SystemBarsController private constructor(private val window: Window) {
                 // Below Android 8.0 will add a transparent mask,
                 // because the system does not support inverting colors.
                 window.navigationBarColor =
-                    if (AndroidVersion.isLessThan(AndroidVersion.O) && lightAppearance)
+                    if (!AndroidVersion.isAtLeast(AndroidVersion.O) && lightAppearance)
                         blendArgb(backgroundColor, Color.BLACK)
                     else backgroundColor
 

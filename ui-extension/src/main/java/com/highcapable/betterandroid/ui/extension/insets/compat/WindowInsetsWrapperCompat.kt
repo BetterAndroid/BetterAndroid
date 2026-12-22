@@ -130,7 +130,7 @@ internal class WindowInsetsWrapperCompat internal constructor(private val window
         val context = window?.context ?: return InsetsWrapper.NONE
         var safeInsetTop = 0
 
-        if (AndroidVersion.isAtMost(AndroidVersion.P)) when (RomType.current) {
+        if (!AndroidVersion.isAtLeast(AndroidVersion.Q)) when (RomType.current) {
             RomType.EMUI -> runCatching {
                 val huaweiRet = huaweiGetNotchSizeMethod?.copy()?.invoke<IntArray>() ?: intArrayOf(0, 0)
 

@@ -88,7 +88,7 @@ class NotificationPoster internal constructor(private val notification: Notifica
             isPosted = true
 
             // Compat the [NotificationCompat.Builder.setTimeoutAfter].
-            if (AndroidVersion.isLessThan(AndroidVersion.O))
+            if (!AndroidVersion.isAtLeast(AndroidVersion.O))
                 notification.builder.timeoutAfter?.also { timeoutAfter ->
                     mainHandler.postDelayed({ cancel() }, timeoutAfter)
                 }

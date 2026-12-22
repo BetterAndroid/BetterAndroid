@@ -53,7 +53,7 @@ open class GradientDrawableCompat : GradientDrawable() {
 
     @CallSuper
     override fun setPadding(left: Int, top: Int, right: Int, bottom: Int) {
-        if (AndroidVersion.isLessThan(AndroidVersion.Q)) {
+        if (!AndroidVersion.isAtLeast(AndroidVersion.Q)) {
             if (padding == null) padding = Rect()
             padding?.set(left, top, right, bottom)
             invalidateSelf()

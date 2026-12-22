@@ -79,13 +79,13 @@ internal class SystemBarsCompat internal constructor(private val window: Window)
      * Returns true if the device runs a legacy MIUI system.
      * @return [Boolean]
      */
-    private val isLegacyMiui get() = AndroidVersion.isLessThan(AndroidVersion.M) && RomType.matches(RomType.MIUI)
+    private val isLegacyMiui get() = !AndroidVersion.isAtLeast(AndroidVersion.M) && RomType.matches(RomType.MIUI)
 
     /**
      * Returns true if the device runs a legacy Flyme system.
      * @return [Boolean]
      */
-    private val isLegacyFlyme get() = AndroidVersion.isLessThan(AndroidVersion.M) && RomType.matches(RomType.FLYME)
+    private val isLegacyFlyme get() = !AndroidVersion.isAtLeast(AndroidVersion.M) && RomType.matches(RomType.FLYME)
 
     /**
      * Sets the legacy system status bar dark mode.

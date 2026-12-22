@@ -151,14 +151,14 @@ class NotificationWrapper internal constructor(internal var builder: Notificatio
             AndroidVersion.require(AndroidVersion.M) { builder.smallIcon?.also { setSmallIcon(it) } }
             builder.extras?.also { setExtras(it) }
             builder.extenders.forEach { extend(it) }
-            if (AndroidVersion.isLessThan(AndroidVersion.O))
-                builder.channel.builder.also { channel ->
-                    channel.sound?.also { setSound(it.first, it.second.toStreamType()) }
-                    channel.vibrationPattern?.also { setVibrate(it) }
-                    channel.lightColor?.also { setLights(it, LEGACY_LED_ON_OFF_MS, LEGACY_LED_ON_OFF_MS) }
-                    setDefaults(channel.getCompatDefaults())
-                    setPriority(channel.importance.toPriority())
-                }
+
+            if (!AndroidVersion.isAtLeast(AndroidVersion.O)) builder.channel.builder.also { channel ->
+                channel.sound?.also { setSound(it.first, it.second.toStreamType()) }
+                channel.vibrationPattern?.also { setVibrate(it) }
+                channel.lightColor?.also { setLights(it, LEGACY_LED_ON_OFF_MS, LEGACY_LED_ON_OFF_MS) }
+                setDefaults(channel.getCompatDefaults())
+                setPriority(channel.importance.toPriority())
+            }
         }.build()
     }
 }
