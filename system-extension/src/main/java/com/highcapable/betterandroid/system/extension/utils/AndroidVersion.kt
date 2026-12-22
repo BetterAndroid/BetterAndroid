@@ -25,25 +25,11 @@ package com.highcapable.betterandroid.system.extension.utils
 
 import android.os.Build
 import androidx.annotation.ChecksSdkIntAtLeast
-import androidx.annotation.IntDef
-import com.highcapable.betterandroid.system.extension.utils.AndroidVersion.requireOrNull
 
 /**
  * Android SDK version tool.
  */
 object AndroidVersion {
-
-    /**
-     * The Android SDK version code annotation.
-     */
-    @IntDef(
-        B, B_1_1, C, D, E, E_0_1, E_MR1, FROYO, G, G_MR1,
-        H, H_MR1, H_MR2, I, I_MR1, J, J_MR1, J_MR2, K,
-        K_W, L, L_MR1, M, N, N_MR1, O, O_MR1, P,
-        Q, R, S, S_V2, T, U, V, BAKLAVA, CINNAMON_BUN
-    )
-    @Retention(AnnotationRetention.SOURCE)
-    annotation class SdkInt
 
     /** Android 1.0 (1) */
     const val B = Build.VERSION_CODES.BASE
@@ -174,34 +160,8 @@ object AndroidVersion {
      * @return [Int]
      */
     @JvmStatic
+    @get:JvmName("SDK_INT") // Allows Lint to recognize numeric version comparisons.
     inline val code get() = Build.VERSION.SDK_INT
-
-    /**
-     * Less than target sdk. `code < target`
-     * @param target the target sdk.
-     * @return [Boolean]
-     */
-    @JvmStatic
-    @ChecksSdkIntAtLeast(parameter = 0)
-    inline fun isLessThan(@SdkInt target: Int) = code < target
-
-    /**
-     * At most target sdk. `code <= target`
-     * @param target the target sdk.
-     * @return [Boolean]
-     */
-    @JvmStatic
-    @ChecksSdkIntAtLeast(parameter = 0)
-    inline fun isAtMost(@SdkInt target: Int) = code <= target
-
-    /**
-     * Greater than target sdk. `code > target`
-     * @param target the target sdk.
-     * @return [Boolean]
-     */
-    @JvmStatic
-    @ChecksSdkIntAtLeast(parameter = 0)
-    inline fun isGreaterThan(@SdkInt target: Int) = code > target
 
     /**
      * At least target sdk. `code >= target`
@@ -210,7 +170,7 @@ object AndroidVersion {
      */
     @JvmStatic
     @ChecksSdkIntAtLeast(parameter = 0)
-    inline fun isAtLeast(@SdkInt target: Int) = code >= target
+    inline fun isAtLeast(target: Int) = code >= target
 
     /**
      * The target sdk is required to be [target] or higher than [target] to call [callback].
@@ -218,8 +178,8 @@ object AndroidVersion {
      * @param callback callback when the above conditions are met.
      */
     @JvmStatic
-    @ChecksSdkIntAtLeast(parameter = 0)
-    inline fun require(@SdkInt target: Int, callback: () -> Unit) {
+    @ChecksSdkIntAtLeast(parameter = 0, lambda = 1)
+    inline fun require(target: Int, callback: () -> Unit) {
         if (isAtLeast(target)) callback()
     }
 
@@ -232,8 +192,8 @@ object AndroidVersion {
      * @return [T]
      */
     @JvmStatic
-    @ChecksSdkIntAtLeast(parameter = 0)
-    inline fun <T : Any> require(@SdkInt target: Int, defaultValue: T, callback: () -> T): T =
+    @ChecksSdkIntAtLeast(parameter = 0, lambda = 2)
+    inline fun <T : Any> require(target: Int, defaultValue: T, callback: () -> T): T =
         if (isAtLeast(target)) callback() else defaultValue
 
     /**
@@ -244,7 +204,47 @@ object AndroidVersion {
      * @return [T] or null.
      */
     @JvmStatic
-    @ChecksSdkIntAtLeast(parameter = 0)
-    inline fun <T> requireOrNull(@SdkInt target: Int, defaultValue: T?, callback: () -> T?): T? =
+    @ChecksSdkIntAtLeast(parameter = 0, lambda = 2)
+    inline fun <T> requireOrNull(target: Int, defaultValue: T?, callback: () -> T?): T? =
         if (isAtLeast(target)) (callback() ?: defaultValue) else defaultValue
+
+    // region Deprecated functions and classes for backward compatibility
+
+    /**
+     * The Android SDK version code annotation.
+     *
+     * - SDK version codes no longer require an annotation.
+     */
+    @Deprecated(message = "SDK version codes no longer require an annotation.")
+    @Retention(AnnotationRetention.SOURCE)
+    annotation class SdkInt
+
+    /**
+     * Checks whether the version code is less than the target.
+     *
+     * - Use [code] with `<` instead.
+     */
+    @Deprecated(message = "Use code instead.", replaceWith = ReplaceWith("code < target"))
+    @JvmStatic
+    inline fun isLessThan(target: Int) = code < target
+
+    /**
+     * Checks whether the version code is at most the target.
+     *
+     * - Use [code] with `<=` instead.
+     */
+    @Deprecated(message = "Use code instead.", replaceWith = ReplaceWith("code <= target"))
+    @JvmStatic
+    inline fun isAtMost(target: Int) = code <= target
+
+    /**
+     * Checks whether the version code is greater than the target.
+     *
+     * - Use [code] with `>` instead.
+     */
+    @Deprecated(message = "Use code instead.", replaceWith = ReplaceWith("code > target"))
+    @JvmStatic
+    inline fun isGreaterThan(target: Int) = code > target
+
+    // endregion
 }

@@ -56,9 +56,6 @@ class AndroidVersionUsageDetector : Detector(), Detector.UastScanner {
         private const val ANDROID_VERSION_NAME_FIELD = "name"
 
         private const val IS_AT_LEAST_FUNCTION = "isAtLeast"
-        private const val IS_GREATER_THAN_FUNCTION = "isGreaterThan"
-        private const val IS_AT_MOST_FUNCTION = "isAtMost"
-        private const val IS_LESS_THAN_FUNCTION = "isLessThan"
 
         private val VERSION_CODE_MAPPING = mapOf(
             "BASE" to "B",
@@ -114,7 +111,7 @@ class AndroidVersionUsageDetector : Detector(), Detector.UastScanner {
                 The `AndroidVersion` provides:
                 - Direct version name and version code access
                 - Type-safe version constants (AndroidVersion.T, AndroidVersion.U, etc.)
-                - Convenient comparison functions (isAtLeast, isGreaterThan, isAtMost, isLessThan)
+                - Minimum version checks with isAtLeast and other comparisons with code
                 - Better readability and maintainability
 
                 Examples:
@@ -171,17 +168,17 @@ class AndroidVersionUsageDetector : Detector(), Detector.UastScanner {
                 return
             }
 
-            val functionName = when (operator) {
-                UastBinaryOperator.GREATER_OR_EQUALS -> IS_AT_LEAST_FUNCTION
-                UastBinaryOperator.GREATER -> IS_GREATER_THAN_FUNCTION
-                UastBinaryOperator.LESS_OR_EQUALS -> IS_AT_MOST_FUNCTION
-                UastBinaryOperator.LESS -> IS_LESS_THAN_FUNCTION
-                else -> return
-            }
+            if (operator != UastBinaryOperator.GREATER_OR_EQUALS && operator != UastBinaryOperator.GREATER &&
+                operator != UastBinaryOperator.LESS_OR_EQUALS && operator != UastBinaryOperator.LESS
+            ) return
 
-            val rightValue = convertVersionCode(rightOperand.asSourceString())
-            val replacement = "$ANDROID_VERSION_NAME.$functionName($rightValue)"
-            reportAndFix(node, replacement, "$ANDROID_VERSION_NAME.$functionName")
+            val rightValue = convertVersionCode(rightOperand.sourcePsi?.text ?: rightOperand.asSourceString())
+            val usesFunction = operator == UastBinaryOperator.GREATER_OR_EQUALS
+            val member = if (usesFunction) IS_AT_LEAST_FUNCTION else ANDROID_VERSION_CODE_FIELD
+            val replacement = if (usesFunction) "$ANDROID_VERSION_NAME.$member($rightValue)"
+            else "$ANDROID_VERSION_NAME.$member ${operator.text} $rightValue"
+
+            reportAndFix(node, replacement, "$ANDROID_VERSION_NAME.$member")
         }
 
         override fun visitQualifiedReferenceExpression(node: UQualifiedReferenceExpression) {
@@ -256,7 +253,7 @@ class AndroidVersionUsageDetector : Detector(), Detector.UastScanner {
         private fun convertVersionCode(code: String): String {
             // If it is `Build.VERSION_CODES.?`, convert to `AndroidVersion.?`.
             if (code.startsWith("$BUILD_VERSION_CODES_NAME.")) {
-                val fieldName = code.substringAfterLast(".")
+                val fieldName = code.removePrefix("$BUILD_VERSION_CODES_NAME.")
                 return VERSION_CODE_MAPPING[fieldName]?.let { "$ANDROID_VERSION_NAME.$it" } ?: code
             }
 
