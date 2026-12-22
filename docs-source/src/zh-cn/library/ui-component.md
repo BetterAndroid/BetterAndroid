@@ -554,6 +554,12 @@ val isCanceled = poster.isCanceled
 
 :::
 
+::: warning
+
+从 `1.1.6` 开始，BetterAndroid 移除了默认的通知小图标资源，创建通知时必须通过 `smallIconResId` 或 `smallIcon` 显式设置有效图标。
+
+:::
+
 在 `Service` 中推送前台服务通知时，你可以直接将 `NotificationWrapper` 传递给 BetterAndroid 支持的 `startForeground` 扩展，它会优先创建通知渠道，再将通知交给系统。
 
 > 示例如下

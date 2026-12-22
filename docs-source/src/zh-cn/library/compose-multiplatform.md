@@ -99,6 +99,12 @@ kotlin {
 
 请将 `<version>` 修改为此文档顶部显示的版本。
 
+::: danger
+
+从 `0.1.2` 开始，Android 平台的最低支持版本 (Min SDK) 已提升至 `23`，同时移除了对 `iosX64` 架构的支持。
+
+:::
+
 ## 功能介绍
 
 你可以 [点击这里](kdoc://compose-multiplatform) 查看 KDoc。

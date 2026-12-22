@@ -93,6 +93,12 @@ kotlin {
 
 请将 `<version>` 修改为此文档顶部显示的版本。
 
+::: danger
+
+从 `1.0.4` 开始，Android 平台的最低支持版本 (Min SDK) 已提升至 `23`，同时移除了对 `iosX64` 架构的支持。
+
+:::
+
 ## 功能介绍
 
 你可以 [点击这里](kdoc://compose-extension) 查看 KDoc。
@@ -295,6 +301,10 @@ val composeColor = uiColor.toComposeColor()
 `calculateContrast` 和 `minimumAlpha` 适用于 RGB 颜色，背景颜色必须不透明。`minimumAlpha` 返回 `0–1`，无法达到指定对比度时返回 `-1f`。
 
 `toHsl` 和 `toHsv` 适用于已定义且 RGB 分量均在 `0–1` 范围内的 RGB 颜色。
+
+从 `1.0.4` 开始，颜色扩展经过了重新设计，原 `isBrightColor`、`toHexColor`、`mixColorOf`、`orNull` 及 `toPlatformColor` 均已弃用，请分别迁移至 `isLight`、`toHexString`、`blendArgb`、`takeOrNull` 及平台对应的 `toAwtColor`、`toUIColor`。
+
+直接作用于 `AwtColor`、`UIColor` 的平台差异扩展也已弃用，请先调用 `toComposeColor` 转换后再使用通用扩展方法。
 
 :::
 
@@ -585,6 +595,12 @@ val spValue = sp.takeOrNull() ?: 10.sp
 ```
 
 你会发现 `takeOrNull` 的写法更加简洁，而且更容易理解。
+
+::: warning
+
+从 `1.0.4` 开始，原 `orNull` 方法已弃用并更名为 `takeOrNull`，请迁移至新方法。
+
+:::
 
 ### 自适应布局 (Adaptive Layout)
 

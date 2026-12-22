@@ -13,3 +13,9 @@ BetterAndroid 已经内置了 `ViewBinding` 等功能所需的混淆规则，R8 
 ```
 
 如果你使用的构建工具无法读取依赖中内置的混淆规则 (例如旧版本的 ProGuard)，请将所用模块的 `consumer-rules.pro` 中的规则手动添加到你的 `proguard-rules.pro` 文件中。
+
+::: tip
+
+从 `1.2.0` 开始，BetterAndroid 已在模块中内置上述混淆规则，如果你正在使用更早的版本，建议更新至最新版本。
+
+:::

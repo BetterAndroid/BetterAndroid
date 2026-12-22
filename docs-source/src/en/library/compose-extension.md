@@ -93,6 +93,12 @@ kotlin {
 
 Please change `<version>` to the version displayed at the top of this document.
 
+::: danger
+
+Since `1.0.4`, the minimum supported Android SDK version (Min SDK) has been raised to `23`, and support for the `iosX64` target has been removed.
+
+:::
+
 ## Function Introduction
 
 You can view the KDoc [click here](kdoc://compose-extension).
@@ -295,6 +301,12 @@ If `UIColor.getRed` returns `false`, `toComposeColor` returns `Color.Unspecified
 `calculateContrast` and `minimumAlpha` work with RGB colors and require an opaque background. `minimumAlpha` returns `0–1`, or `-1f` if the specified contrast ratio cannot be reached.
 
 `toHsl` and `toHsv` work with specified RGB colors whose RGB components are within `0–1`.
+
+Since `1.0.4`, color extensions have been redesigned.
+The previous `isBrightColor`, `toHexColor`, `mixColorOf`, `orNull`, and `toPlatformColor` are deprecated,
+please migrate to `isLight`, `toHexString`, `blendArgb`, `takeOrNull`, and the platform-specific `toAwtColor` and `toUIColor` respectively.
+
+Platform-specific extensions directly on `AwtColor` and `UIColor` are also deprecated. Convert them via `toComposeColor` first before using the common extensions.
 
 :::
 
@@ -592,6 +604,12 @@ val spValue = sp.takeOrNull() ?: 10.sp
 ```
 
 You will find that `takeOrNull` is more concise and easier to understand.
+
+::: warning
+
+Since `1.0.4`, the previous `orNull` methods are deprecated and renamed to `takeOrNull`, please migrate to the new methods.
+
+:::
 
 ### Adaptive Layout
 

@@ -17,3 +17,9 @@ You need to replace `YourBaseClass` in the following example with your actual ba
 
 If your build tool cannot read the obfuscation rules included in dependencies (such as older versions of ProGuard),
 manually add the rules from the modules' `consumer-rules.pro` files to your `proguard-rules.pro` file.
+
+::: tip
+
+Since `1.2.0`, BetterAndroid includes these obfuscation rules in its modules. If you are using an earlier version, we recommend upgrading to the latest version.
+
+:::

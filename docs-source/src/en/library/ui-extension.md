@@ -1194,11 +1194,26 @@ val lcOwner: LifecycleOwner
 lcOwner.runDelayed(1000) {
     // Your code here.
 }
+// You can also use Duration to specify the delay time.
+lcOwner.runDelayed(1.seconds) {
+    // Your code here.
+}
 // Repeat 10 times, with a default delay of 1s each time.
 lcOwner.repeatWithDelay(10) { index ->
     Log.d("Repeat", "Index: $index")
 }
+// You can also use Duration to specify the delay time for each repetition.
+lcOwner.repeatWithDelay(10, duration = 1.seconds) { index ->
+    Log.d("Repeat", "Index: $index")
+}
 ```
+
+::: warning
+
+Since `1.2.0`, the `timeMillis` parameter of `runDelayed` and `repeatWithDelay` has been renamed to `duration`.
+If you call these methods with named arguments, update the parameter name accordingly.
+
+:::
 
 ### Dimension Extension
 
@@ -1807,6 +1822,11 @@ Alpha is ignored when `toHslColor` and `toHsvColor` extract components.
 ::: warning
 
 The background color for `calculateColorContrast` and `minimumColorAlpha` must be opaque. `minimumColorAlpha` returns `0–255`, or `-1` if the specified contrast ratio cannot be reached.
+
+Since `1.2.0`, color extensions have been redesigned. The previous `isBrightColor`, `toHexColor`, `toAlphaColor`, `mixColorOf`, `toNormalColorStateList`, `toNullableColorStateList`, `AttrState`,
+and `ColorStateList` factory methods are deprecated, please migrate to the corresponding new methods above.
+
+Specifically, `isLightColor` now uses standard relative luminance via `luminanceCompat`, and `toHexColorString` includes alpha by default. Pass `includeAlpha = false` to retain the previous `#RRGGBB` output.
 
 :::
 

@@ -1150,11 +1150,25 @@ val lcOwner: LifecycleOwner
 lcOwner.runDelayed(1000) {
     // Your code here.
 }
+// 也可以使用 Duration 指定延迟时间
+lcOwner.runDelayed(1.seconds) {
+    // Your code here.
+}
 // 重复执行 10 次，每次默认延迟 1s
 lcOwner.repeatWithDelay(10) { index ->
     Log.d("Repeat", "Index: $index")
 }
+// 也可以使用 Duration 指定每次延迟时间
+lcOwner.repeatWithDelay(10, duration = 1.seconds) { index ->
+    Log.d("Repeat", "Index: $index")
+}
 ```
+
+::: warning
+
+从 `1.2.0` 开始，`runDelayed` 和 `repeatWithDelay` 的 `timeMillis` 参数已更名为 `duration`，如果你通过命名参数调用了这些方法，需要同步修改参数名。
+
+:::
 
 ### 尺寸 (Dimension) 扩展
 
@@ -1743,6 +1757,10 @@ val colorStateList = colorStateListOf(
 ::: warning
 
 `calculateColorContrast` 和 `minimumColorAlpha` 的背景颜色必须不透明。`minimumColorAlpha` 返回 `0–255`，无法达到指定对比度时返回 `-1`。
+
+从 `1.2.0` 开始，颜色扩展经过了重新设计，原 `isBrightColor`、`toHexColor`、`toAlphaColor`、`mixColorOf`、`toNormalColorStateList`、`toNullableColorStateList`、`AttrState` 及 `ColorStateList` 构造方法均已弃用，请迁移至上方对应的新方法。
+
+其中 `isLightColor` 改用标准相对亮度 `luminanceCompat` 进行判定，`toHexColorString` 默认包含透明度，如需保留原 `#RRGGBB` 输出请传入 `includeAlpha = false`。
 
 :::
 

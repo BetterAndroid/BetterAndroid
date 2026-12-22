@@ -570,6 +570,12 @@ You can also get the `NotificationManagerCompat` object through `Context.notific
 
 :::
 
+::: warning
+
+Since `1.1.6`, BetterAndroid has removed the default notification small icon resource. You must explicitly set a valid icon via `smallIconResId` or `smallIcon` when creating a notification.
+
+:::
+
 When pushing a foreground service notification in a `Service`, you can directly pass the `NotificationWrapper` to the BetterAndroid supported `startForeground` extension,
 which will create the notification channel first and then hand over the notification to the system.
 

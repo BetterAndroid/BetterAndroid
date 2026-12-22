@@ -101,6 +101,12 @@ kotlin {
 
 Please change `<version>` to the version displayed at the top of this document.
 
+::: danger
+
+Since `0.1.2`, the minimum supported Android SDK version (Min SDK) has been raised to `23`, and support for the `iosX64` target has been removed.
+
+:::
+
 ## Function Introduction
 
 You can view the KDoc [click here](kdoc://compose-multiplatform).
