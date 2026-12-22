@@ -99,23 +99,11 @@ val myData: MyData?
 val result = AndroidVersion.requireOrNull(AndroidVersion.Q, MyData()) { myData }
 ```
 
-You can also use the following methods to judge.
+You can also use the following method to judge.
 
 > The following example
 
 ```kotlin
-// Determine whether API is less than 29.
-if (AndroidVersion.isLessThan(AndroidVersion.Q)) {
-    // Execute relevant code.
-}
-// Determine whether API is greater than 29.
-if (AndroidVersion.isGreaterThan(AndroidVersion.Q)) {
-    // Execute relevant code.
-}
-// Determine whether API is less than or equal to 29.
-if (AndroidVersion.isAtMost(AndroidVersion.Q)) {
-    // Execute relevant code.
-}
 // Determine whether the API is greater than or equal to 29.
 if (AndroidVersion.isAtLeast(AndroidVersion.Q)) {
     // Execute relevant code.
@@ -183,6 +171,15 @@ You can also use `code` directly to get the current Android API level.
 // For example, the API level of Android 10 is integer 29.
 val targetSdk = AndroidVersion.code
 ```
+
+::: warning
+
+Since `1.2.0`, due to the incorrect behavior of the previous `ChecksSdkIntAtLeast` and the coverage issue of Lint, apart from the `isAtLeast` method,
+please directly use comparisons such as `AndroidVersion.code < AndroidVersion.P`.
+
+The JVM method of `AndroidVersion.code` has been renamed to `SDK_INT` to make it effective for Lint checks, and its usage in Kotlin is not affected.
+
+:::
 
 With more and more Android systems for deeply customized Android phones released by manufacturers in mainland China and other countries,
 it is very necessary for us to target the different functions of each customized version of the system, but how to judge the types of these systems is a big problem.

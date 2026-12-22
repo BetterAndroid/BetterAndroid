@@ -104,18 +104,6 @@ val result = AndroidVersion.requireOrNull(AndroidVersion.Q, MyData()) { myData }
 > 示例如下
 
 ```kotlin
-// 判断 API 是否小于 29
-if (AndroidVersion.isLessThan(AndroidVersion.Q)) {
-    // 执行相关代码
-}
-// 判断 API 是否大于 29
-if (AndroidVersion.isGreaterThan(AndroidVersion.Q)) {
-    // 执行相关代码
-}
-// 判断 API 是否小于等于 29
-if (AndroidVersion.isAtMost(AndroidVersion.Q)) {
-    // 执行相关代码
-}
 // 判断 API 是否大于等于 29
 if (AndroidVersion.isAtLeast(AndroidVersion.Q)) {
     // 执行相关代码
@@ -183,6 +171,14 @@ val versionName = AndroidVersion.name
 // 例如，Android 10 的 API 等级为整数 29
 val targetSdk = AndroidVersion.code
 ```
+
+::: warning
+
+从 `1.2.0` 开始，由于过往的 `ChecksSdkIntAtLeast` 行为错误与 Lint 覆盖面问题，除了 `isAtLeast` 方法外，请直接使用例如 `AndroidVersion.code < AndroidVersion.P` 进行比较。
+
+`AndroidVersion.code` 的 JVM 方法已更名为 `SDK_INT` 以使其能生效 Lint 检查，在 Kotlin 中的使用不受影响。
+
+:::
 
 随着中国大陆及其他国家各个厂商相继发布的自家品牌 Android 手机深度定制的 Android 系统越来越多，有时候我们非常有必要针对各个定制版本系统不同的功能去进行定向适配，但是如何判断这些系统的种类就是一个很大的问题。
 
