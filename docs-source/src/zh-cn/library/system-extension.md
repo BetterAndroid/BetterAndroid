@@ -145,6 +145,22 @@ if (AndroidVersion.isAtLeast(AndroidVersion.Full.BAKLAVA_1)) {
 val fullSdk = AndroidVersion.fullCode
 ```
 
+你还可以使用 `majorSdk` 和 `minorSdk` 提取完整 SDK 版本的主版本与次版本，使用 `sdkString` 获取 `"major.minor"` 格式的字符串，默认使用 `AndroidVersion.fullCode`。
+
+> 示例如下
+
+```kotlin
+// 获取当前设备的 SDK 主版本与次版本
+val major = AndroidVersion.majorSdk()
+val minor = AndroidVersion.minorSdk()
+val sdkString = AndroidVersion.sdkString()
+// 指定完整 SDK 版本，分别得到 36 和 1
+val targetMajor = AndroidVersion.majorSdk(AndroidVersion.Full.BAKLAVA_1)
+val targetMinor = AndroidVersion.minorSdk(AndroidVersion.Full.BAKLAVA_1)
+// 得到字符串 "36.1"
+val targetSdkString = AndroidVersion.sdkString(AndroidVersion.Full.BAKLAVA_1)
+```
+
 以下是各个 SDK 版本的常量映射对照表，在 Android 版本更新后，BetterAndroid 会同步更新这些常量。
 
 | API 等级 (Major) | 次版本 (Minor) | `AndroidVersion` | `AndroidVersion.Full` | 平台常量                 | Android 版本      |

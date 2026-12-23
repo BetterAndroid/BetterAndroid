@@ -92,7 +92,8 @@ Now, you can do this very easily in the following way.
 AndroidVersion.require(AndroidVersion.Q) {
     // Execute relevant code.
 }
-// result will get "target" when the API level is greater than or equal to 29, otherwise it will be "legacy".
+// result will get "target" when the API level is greater than or equal to 29,
+// otherwise it will be "legacy".
 val result = AndroidVersion.require(AndroidVersion.Q, "legacy") { "target" }
 // If it is a nullable result, you can use the following method.
 val myData: MyData?
@@ -145,6 +146,23 @@ if (AndroidVersion.isAtLeast(AndroidVersion.Full.BAKLAVA_1)) {
 // Its function is equivalent to Build.VERSION.SDK_INT_FULL.
 // For example, the full API level of Android 16 is integer 3600001.
 val fullSdk = AndroidVersion.fullCode
+```
+
+You can also use `majorSdk` and `minorSdk` to extract the major and minor versions of the full SDK version,
+and use `sdkString` to get a string in `"major.minor"` format, by default using `AndroidVersion.fullCode`.
+
+> The following example
+
+```kotlin
+// Get the current device's major and minor SDK versions.
+val major = AndroidVersion.majorSdk()
+val minor = AndroidVersion.minorSdk()
+val sdkString = AndroidVersion.sdkString()
+// Specify a full SDK version to get 36 and 1, respectively.
+val targetMajor = AndroidVersion.majorSdk(AndroidVersion.Full.BAKLAVA_1)
+val targetMinor = AndroidVersion.minorSdk(AndroidVersion.Full.BAKLAVA_1)
+// Get the string "36.1".
+val targetSdkString = AndroidVersion.sdkString(AndroidVersion.Full.BAKLAVA_1)
 ```
 
 The following is the constant mapping comparison table for each SDK version, after Android version update, BetterAndroid will update these constants synchronously.
