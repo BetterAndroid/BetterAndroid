@@ -78,7 +78,7 @@ Previously, we needed to determine the Android API level of the current system, 
 if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
     // Execute relevant code.
 }
-// Or use hard-coded API version code.
+// Or use hard-coded API level.
 if (Build.VERSION.SDK_INT >= 29) {
     // Execute relevant code.
 }
@@ -92,7 +92,7 @@ Now, you can do this very easily in the following way.
 AndroidVersion.require(AndroidVersion.Q) {
     // Execute relevant code.
 }
-// result will get "target" when API is greater than or equal to 29, otherwise it will be "legacy".
+// result will get "target" when the API level is greater than or equal to 29, otherwise it will be "legacy".
 val result = AndroidVersion.require(AndroidVersion.Q, "legacy") { "target" }
 // If it is a nullable result, you can use the following method.
 val myData: MyData?
@@ -104,53 +104,11 @@ You can also use the following method to judge.
 > The following example
 
 ```kotlin
-// Determine whether the API is greater than or equal to 29.
+// Determine whether the API level is greater than or equal to 29.
 if (AndroidVersion.isAtLeast(AndroidVersion.Q)) {
     // Execute relevant code.
 }
 ```
-
-The following is the constant mapping comparison table for each API, after Android version update, BetterAndroid will update these constants synchronously.
-
-| API Level | `AndroidVersion` Name | `Build.VERSION_CODES` Name | Corresponding System Version |
-| --------- | --------------------- | -------------------------- | ---------------------------- |
-| 1         | `B`                   | `BASE`                     | 1.0                          |
-| 2         | `B_1_1`               | `BASE_1_1`                 | 1.1                          |
-| 3         | `C`                   | `CUPCAKE`                  | 1.5                          |
-| 4         | `D`                   | `DONUT`                    | 1.6                          |
-| 5         | `E`                   | `ECLAIR`                   | 2.0                          |
-| 6         | `E_0_1`               | `ECLAIR_0_1`               | 2.0.1                        |
-| 7         | `E_MR1`               | `ECLAIR_MR1`               | 2.1                          |
-| 8         | `F`                   | `FROYO`                    | 2.2                          |
-| 9         | `G`                   | `GINGERBREAD`              | 2.3                          |
-| 10        | `G_MR1`               | `GINGERBREAD_MR1`          | 2.3.3                        |
-| 11        | `H`                   | `HONEYCOMB`                | 3.0                          |
-| 12        | `H_MR1`               | `HONEYCOMB_MR1`            | 3.1                          |
-| 13        | `H_MR2`               | `HONEYCOMB_MR2`            | 3.2                          |
-| 14        | `I`                   | `ICE_CREAM_SANDWICH`       | 4.0                          |
-| 15        | `I_MR1`               | `ICE_CREAM_SANDWICH_MR1`   | 4.03                         |
-| 16        | `J`                   | `JELLY_BEAN`               | 4.1                          |
-| 17        | `J_MR1`               | `JELLY_BEAN_MR1`           | 4.2                          |
-| 18        | `J_MR2`               | `JELLY_BEAN_MR2`           | 4.3                          |
-| 19        | `K`                   | `KITKAT`                   | 4.4.3, 4.4.4                 |
-| 20        | `K_W`                 | `KITKAT_WATCH`             | 4.4W                         |
-| 21        | `L`                   | `LOLLIPOP`                 | 5.0, 5.0.2                   |
-| 22        | `L_MR1`               | `LOLLIPOP_MR1`             | 5.1, 5.1.1                   |
-| 23        | `M`                   | `M`                        | 6.0, 6.0.1                   |
-| 24        | `N`                   | `N`                        | 7.0                          |
-| 25        | `N_MR1`               | `N_MR1`                    | 7.1, 7.1.1, 7.1.2            |
-| 26        | `O`                   | `O`                        | 8.0                          |
-| 27        | `O_MR1`               | `O_MR1`                    | 8.1                          |
-| 28        | `P`                   | `P`                        | 9                            |
-| 29        | `Q`                   | `Q`                        | 10                           |
-| 30        | `R`                   | `R`                        | 11                           |
-| 31        | `S`                   | `S`                        | 12                           |
-| 32        | `S_V2`                | `S_V2`                     | 12.1, 12L                    |
-| 33        | `T`                   | `TIRAMISU`                 | 13                           |
-| 34        | `U`                   | `UPSIDE_DOWN_CAKE`         | 14                           |
-| 35        | `V`                   | `VANILLA_ICE_CREAM`        | 15                           |
-| 36        | `BAKLAVA`             | `BAKLAVA`                  | 16                           |
-| 37        | `CINNAMON_BUN`        | `CINNAMON_BUN`             | 17                           |
 
 In addition to judging the API level, you can also use the following method to get the current Android version name.
 
@@ -169,8 +127,70 @@ You can also use `code` directly to get the current Android API level.
 // Get the current Android API level.
 // Its function is equivalent to Build.VERSION.SDK_INT.
 // For example, the API level of Android 10 is integer 29.
-val targetSdk = AndroidVersion.code
+val sdk = AndroidVersion.code
 ```
+
+Starting with Android 16, Android supports minor-version checks for SDK versions, and BetterAndroid has adapted to this.
+You can now use the constants in `AndroidVersion.Full` to represent the full SDK version (`Build.VERSION.SDK_INT_FULL`),
+and `isAtLeast`, `require` and `requireOrNull` also accept these constants.
+
+> The following example
+
+```kotlin
+// Determine whether the API level is greater than or equal to 36.1.
+if (AndroidVersion.isAtLeast(AndroidVersion.Full.BAKLAVA_1)) {
+    // Execute relevant code.
+}
+// Get the current Android full API level.
+// Its function is equivalent to Build.VERSION.SDK_INT_FULL.
+// For example, the full API level of Android 16 is integer 3600001.
+val fullSdk = AndroidVersion.fullCode
+```
+
+The following is the constant mapping comparison table for each SDK version, after Android version update, BetterAndroid will update these constants synchronously.
+
+| API Level (Major) | Minor | `AndroidVersion` | `AndroidVersion.Full` | Platform Constant        | Android Version   |
+| ----------------- | ----- | ---------------- | --------------------- | ------------------------ | ----------------- |
+| 1                 | 0     | `B`              | `B`                   | `BASE`                   | 1.0               |
+| 2                 | 0     | `B_1_1`          | `B_1_1`               | `BASE_1_1`               | 1.1               |
+| 3                 | 0     | `C`              | `C`                   | `CUPCAKE`                | 1.5               |
+| 4                 | 0     | `D`              | `D`                   | `DONUT`                  | 1.6               |
+| 5                 | 0     | `E`              | `E`                   | `ECLAIR`                 | 2.0               |
+| 6                 | 0     | `E_0_1`          | `E_0_1`               | `ECLAIR_0_1`             | 2.0.1             |
+| 7                 | 0     | `E_MR1`          | `E_MR1`               | `ECLAIR_MR1`             | 2.1               |
+| 8                 | 0     | `FROYO`          | `FROYO`               | `FROYO`                  | 2.2               |
+| 9                 | 0     | `G`              | `G`                   | `GINGERBREAD`            | 2.3               |
+| 10                | 0     | `G_MR1`          | `G_MR1`               | `GINGERBREAD_MR1`        | 2.3.3             |
+| 11                | 0     | `H`              | `H`                   | `HONEYCOMB`              | 3.0               |
+| 12                | 0     | `H_MR1`          | `H_MR1`               | `HONEYCOMB_MR1`          | 3.1               |
+| 13                | 0     | `H_MR2`          | `H_MR2`               | `HONEYCOMB_MR2`          | 3.2               |
+| 14                | 0     | `I`              | `I`                   | `ICE_CREAM_SANDWICH`     | 4.0               |
+| 15                | 0     | `I_MR1`          | `I_MR1`               | `ICE_CREAM_SANDWICH_MR1` | 4.03              |
+| 16                | 0     | `J`              | `J`                   | `JELLY_BEAN`             | 4.1               |
+| 17                | 0     | `J_MR1`          | `J_MR1`               | `JELLY_BEAN_MR1`         | 4.2               |
+| 18                | 0     | `J_MR2`          | `J_MR2`               | `JELLY_BEAN_MR2`         | 4.3               |
+| 19                | 0     | `K`              | `K`                   | `KITKAT`                 | 4.4.3, 4.4.4      |
+| 20                | 0     | `K_W`            | `K_W`                 | `KITKAT_WATCH`           | 4.4W              |
+| 21                | 0     | `L`              | `L`                   | `LOLLIPOP`               | 5.0, 5.0.2        |
+| 22                | 0     | `L_MR1`          | `L_MR1`               | `LOLLIPOP_MR1`           | 5.1, 5.1.1        |
+| 23                | 0     | `M`              | `M`                   | `M`                      | 6.0, 6.0.1        |
+| 24                | 0     | `N`              | `N`                   | `N`                      | 7.0               |
+| 25                | 0     | `N_MR1`          | `N_MR1`               | `N_MR1`                  | 7.1, 7.1.1, 7.1.2 |
+| 26                | 0     | `O`              | `O`                   | `O`                      | 8.0               |
+| 27                | 0     | `O_MR1`          | `O_MR1`               | `O_MR1`                  | 8.1               |
+| 28                | 0     | `P`              | `P`                   | `P`                      | 9                 |
+| 29                | 0     | `Q`              | `Q`                   | `Q`                      | 10                |
+| 30                | 0     | `R`              | `R`                   | `R`                      | 11                |
+| 31                | 0     | `S`              | `S`                   | `S`                      | 12                |
+| 32                | 0     | `S_V2`           | `S_V2`                | `S_V2`                   | 12.1, 12L         |
+| 33                | 0     | `T`              | `T`                   | `TIRAMISU`               | 13                |
+| 34                | 0     | `U`              | `U`                   | `UPSIDE_DOWN_CAKE`       | 14                |
+| 35                | 0     | `V`              | `V`                   | `VANILLA_ICE_CREAM`      | 15                |
+| 36                | 0     | `BAKLAVA`        | `BAKLAVA`             | `BAKLAVA`                | 16                |
+| 36                | 1     | —                | `BAKLAVA_1`           | `BAKLAVA_1`              | 16                |
+| 37                | 0     | `CINNAMON_BUN`   | `CINNAMON_BUN`        | `CINNAMON_BUN`           | 17                |
+| 37                | 1     | —                | `CINNAMON_BUN_1`      | `CINNAMON_BUN_1`         | 17                |
+| 37                | 2     | —                | `CINNAMON_BUN_2`      | `CINNAMON_BUN_2`         | 17                |
 
 ::: warning
 

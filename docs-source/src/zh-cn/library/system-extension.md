@@ -78,7 +78,7 @@ BetterAndroid 为你准备了更加简便的写法来取代它们。
 if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
     // 执行相关代码
 }
-// 或者使用硬编码 API 版本号的方式
+// 或者使用硬编码 API 等级的方式
 if (Build.VERSION.SDK_INT >= 29) {
     // 执行相关代码
 }
@@ -92,7 +92,7 @@ if (Build.VERSION.SDK_INT >= 29) {
 AndroidVersion.require(AndroidVersion.Q) {
     // 执行相关代码
 }
-// result 在 API 大于等于 29 时将会得到 "target"，否则为 "legacy"
+// result 在 API 等级大于等于 29 时将会得到 "target"，否则为 "legacy"
 val result = AndroidVersion.require(AndroidVersion.Q, "legacy") { "target" }
 // 如果是一个可为 null 的结果，你可以使用以下方式
 val myData: MyData?
@@ -104,53 +104,11 @@ val result = AndroidVersion.requireOrNull(AndroidVersion.Q, MyData()) { myData }
 > 示例如下
 
 ```kotlin
-// 判断 API 是否大于等于 29
+// 判断 API 等级是否大于等于 29
 if (AndroidVersion.isAtLeast(AndroidVersion.Q)) {
     // 执行相关代码
 }
 ```
-
-以下是各个 API 的常量映射对照表，在 Android 版本更新后，BetterAndroid 会同步更新这些常量。
-
-| API 等级 | `AndroidVersion` 名称 | `Build.VERSION_CODES` 名称 | 对应系统版本      |
-| -------- | --------------------- | -------------------------- | ----------------- |
-| 1        | `B`                   | `BASE`                     | 1.0               |
-| 2        | `B_1_1`               | `BASE_1_1`                 | 1.1               |
-| 3        | `C`                   | `CUPCAKE`                  | 1.5               |
-| 4        | `D`                   | `DONUT`                    | 1.6               |
-| 5        | `E`                   | `ECLAIR`                   | 2.0               |
-| 6        | `E_0_1`               | `ECLAIR_0_1`               | 2.0.1             |
-| 7        | `E_MR1`               | `ECLAIR_MR1`               | 2.1               |
-| 8        | `F`                   | `FROYO`                    | 2.2               |
-| 9        | `G`                   | `GINGERBREAD`              | 2.3               |
-| 10       | `G_MR1`               | `GINGERBREAD_MR1`          | 2.3.3             |
-| 11       | `H`                   | `HONEYCOMB`                | 3.0               |
-| 12       | `H_MR1`               | `HONEYCOMB_MR1`            | 3.1               |
-| 13       | `H_MR2`               | `HONEYCOMB_MR2`            | 3.2               |
-| 14       | `I`                   | `ICE_CREAM_SANDWICH`       | 4.0               |
-| 15       | `I_MR1`               | `ICE_CREAM_SANDWICH_MR1`   | 4.03              |
-| 16       | `J`                   | `JELLY_BEAN`               | 4.1               |
-| 17       | `J_MR1`               | `JELLY_BEAN_MR1`           | 4.2               |
-| 18       | `J_MR2`               | `JELLY_BEAN_MR2`           | 4.3               |
-| 19       | `K`                   | `KITKAT`                   | 4.4.3、4.4.4      |
-| 20       | `K_W`                 | `KITKAT_WATCH`             | 4.4W              |
-| 21       | `L`                   | `LOLLIPOP`                 | 5.0、5.0.2        |
-| 22       | `L_MR1`               | `LOLLIPOP_MR1`             | 5.1、5.1.1        |
-| 23       | `M`                   | `M`                        | 6.0、6.0.1        |
-| 24       | `N`                   | `N`                        | 7.0               |
-| 25       | `N_MR1`               | `N_MR1`                    | 7.1、7.1.1、7.1.2 |
-| 26       | `O`                   | `O`                        | 8.0               |
-| 27       | `O_MR1`               | `O_MR1`                    | 8.1               |
-| 28       | `P`                   | `P`                        | 9                 |
-| 29       | `Q`                   | `Q`                        | 10                |
-| 30       | `R`                   | `R`                        | 11                |
-| 31       | `S`                   | `S`                        | 12                |
-| 32       | `S_V2`                | `S_V2`                     | 12.1、12L         |
-| 33       | `T`                   | `TIRAMISU`                 | 13                |
-| 34       | `U`                   | `UPSIDE_DOWN_CAKE`         | 14                |
-| 35       | `V`                   | `VANILLA_ICE_CREAM`        | 15                |
-| 36       | `BAKLAVA`             | `BAKLAVA`                  | 16                |
-| 37       | `CINNAMON_BUN`        | `CINNAMON_BUN`             | 17                |
 
 除了对 API 等级的判断，你还可以使用以下方式来获取当前 Android 的版本名称。
 
@@ -169,8 +127,68 @@ val versionName = AndroidVersion.name
 // 获取当前 Android 的 API 等级
 // 它的作用等效于 Build.VERSION.SDK_INT
 // 例如，Android 10 的 API 等级为整数 29
-val targetSdk = AndroidVersion.code
+val sdk = AndroidVersion.code
 ```
+
+从 Android 16 开始，Android 支持了 SDK 版本的次版本判断，BetterAndroid 为此进行了适配，现在你可以使用 `AndroidVersion.Full` 中的常量来表示完整的 SDK 版本 (`Build.VERSION.SDK_INT_FULL`)，`isAtLeast`、`require` 和 `requireOrNull` 同样接受这些常量。
+
+> 示例如下
+
+```kotlin
+// 判断 API 等级是否大于等于 36.1
+if (AndroidVersion.isAtLeast(AndroidVersion.Full.BAKLAVA_1)) {
+    // 执行相关代码
+}
+// 获取当前 Android 的完整 API 等级
+// 它的作用等效于 Build.VERSION.SDK_INT_FULL
+// 例如，Android 16 的完整 API 等级为整数 3600001
+val fullSdk = AndroidVersion.fullCode
+```
+
+以下是各个 SDK 版本的常量映射对照表，在 Android 版本更新后，BetterAndroid 会同步更新这些常量。
+
+| API 等级 (Major) | 次版本 (Minor) | `AndroidVersion` | `AndroidVersion.Full` | 平台常量                 | Android 版本      |
+| ---------------- | -------------- | ---------------- | --------------------- | ------------------------ | ----------------- |
+| 1                | 0              | `B`              | `B`                   | `BASE`                   | 1.0               |
+| 2                | 0              | `B_1_1`          | `B_1_1`               | `BASE_1_1`               | 1.1               |
+| 3                | 0              | `C`              | `C`                   | `CUPCAKE`                | 1.5               |
+| 4                | 0              | `D`              | `D`                   | `DONUT`                  | 1.6               |
+| 5                | 0              | `E`              | `E`                   | `ECLAIR`                 | 2.0               |
+| 6                | 0              | `E_0_1`          | `E_0_1`               | `ECLAIR_0_1`             | 2.0.1             |
+| 7                | 0              | `E_MR1`          | `E_MR1`               | `ECLAIR_MR1`             | 2.1               |
+| 8                | 0              | `FROYO`          | `FROYO`               | `FROYO`                  | 2.2               |
+| 9                | 0              | `G`              | `G`                   | `GINGERBREAD`            | 2.3               |
+| 10               | 0              | `G_MR1`          | `G_MR1`               | `GINGERBREAD_MR1`        | 2.3.3             |
+| 11               | 0              | `H`              | `H`                   | `HONEYCOMB`              | 3.0               |
+| 12               | 0              | `H_MR1`          | `H_MR1`               | `HONEYCOMB_MR1`          | 3.1               |
+| 13               | 0              | `H_MR2`          | `H_MR2`               | `HONEYCOMB_MR2`          | 3.2               |
+| 14               | 0              | `I`              | `I`                   | `ICE_CREAM_SANDWICH`     | 4.0               |
+| 15               | 0              | `I_MR1`          | `I_MR1`               | `ICE_CREAM_SANDWICH_MR1` | 4.03              |
+| 16               | 0              | `J`              | `J`                   | `JELLY_BEAN`             | 4.1               |
+| 17               | 0              | `J_MR1`          | `J_MR1`               | `JELLY_BEAN_MR1`         | 4.2               |
+| 18               | 0              | `J_MR2`          | `J_MR2`               | `JELLY_BEAN_MR2`         | 4.3               |
+| 19               | 0              | `K`              | `K`                   | `KITKAT`                 | 4.4.3、4.4.4      |
+| 20               | 0              | `K_W`            | `K_W`                 | `KITKAT_WATCH`           | 4.4W              |
+| 21               | 0              | `L`              | `L`                   | `LOLLIPOP`               | 5.0、5.0.2        |
+| 22               | 0              | `L_MR1`          | `L_MR1`               | `LOLLIPOP_MR1`           | 5.1、5.1.1        |
+| 23               | 0              | `M`              | `M`                   | `M`                      | 6.0、6.0.1        |
+| 24               | 0              | `N`              | `N`                   | `N`                      | 7.0               |
+| 25               | 0              | `N_MR1`          | `N_MR1`               | `N_MR1`                  | 7.1、7.1.1、7.1.2 |
+| 26               | 0              | `O`              | `O`                   | `O`                      | 8.0               |
+| 27               | 0              | `O_MR1`          | `O_MR1`               | `O_MR1`                  | 8.1               |
+| 28               | 0              | `P`              | `P`                   | `P`                      | 9                 |
+| 29               | 0              | `Q`              | `Q`                   | `Q`                      | 10                |
+| 30               | 0              | `R`              | `R`                   | `R`                      | 11                |
+| 31               | 0              | `S`              | `S`                   | `S`                      | 12                |
+| 32               | 0              | `S_V2`           | `S_V2`                | `S_V2`                   | 12.1、12L         |
+| 33               | 0              | `T`              | `T`                   | `TIRAMISU`               | 13                |
+| 34               | 0              | `U`              | `U`                   | `UPSIDE_DOWN_CAKE`       | 14                |
+| 35               | 0              | `V`              | `V`                   | `VANILLA_ICE_CREAM`      | 15                |
+| 36               | 0              | `BAKLAVA`        | `BAKLAVA`             | `BAKLAVA`                | 16                |
+| 36               | 1              | —                | `BAKLAVA_1`           | `BAKLAVA_1`              | 16                |
+| 37               | 0              | `CINNAMON_BUN`   | `CINNAMON_BUN`        | `CINNAMON_BUN`           | 17                |
+| 37               | 1              | —                | `CINNAMON_BUN_1`      | `CINNAMON_BUN_1`         | 17                |
+| 37               | 2              | —                | `CINNAMON_BUN_2`      | `CINNAMON_BUN_2`         | 17                |
 
 ::: warning
 
