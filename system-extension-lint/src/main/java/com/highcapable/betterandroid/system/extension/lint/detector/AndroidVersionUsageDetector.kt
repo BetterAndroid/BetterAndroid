@@ -35,6 +35,7 @@ import com.highcapable.betterandroid.system.extension.lint.detector.extension.cr
 import com.highcapable.betterandroid.system.extension.lint.detector.extension.unwrapParenthesized
 import com.intellij.psi.PsiField
 import org.jetbrains.uast.UBinaryExpression
+import org.jetbrains.uast.UCallExpression
 import org.jetbrains.uast.UExpression
 import org.jetbrains.uast.UParenthesizedExpression
 import org.jetbrains.uast.UQualifiedReferenceExpression
@@ -44,6 +45,10 @@ import org.jetbrains.uast.UastBinaryOperator
 class AndroidVersionUsageDetector : Detector(), Detector.UastScanner {
 
     companion object {
+
+        private const val BUILD_CLASS = "android.os.Build"
+        private const val GET_MAJOR_SDK_VERSION_METHOD = "getMajorSdkVersion"
+        private const val GET_MINOR_SDK_VERSION_METHOD = "getMinorSdkVersion"
 
         private const val BUILD_VERSION_NAME = "Build.VERSION"
         private const val BUILD_VERSION_CLASS = "android.os.$BUILD_VERSION_NAME"
@@ -63,6 +68,8 @@ class AndroidVersionUsageDetector : Detector(), Detector.UastScanner {
         private const val ANDROID_VERSION_NAME_FIELD = "name"
 
         private const val IS_AT_LEAST_FUNCTION = "isAtLeast"
+        private const val MAJOR_SDK_FUNCTION = "majorSdk"
+        private const val MINOR_SDK_FUNCTION = "minorSdk"
 
         private val VERSION_CODE_MAPPING = mapOf(
             "BASE" to "B",
@@ -114,7 +121,7 @@ class AndroidVersionUsageDetector : Detector(), Detector.UastScanner {
             id = "ReplaceWithAndroidVersion",
             briefDescription = "Use system-extension's AndroidVersion instead",
             explanation = """
-                Using direct `Build.VERSION` access or `SDK_INT` / `SDK_INT_FULL` comparisons can be \
+                Using direct `Build.VERSION` access, SDK version extraction or `SDK_INT` / `SDK_INT_FULL` comparisons can be \
                 simplified by using `AndroidVersion` from BetterAndroid system-extension library.
 
                 See the documentation for more details:
@@ -123,6 +130,7 @@ class AndroidVersionUsageDetector : Detector(), Detector.UastScanner {
 
                 The `AndroidVersion` provides:
                 - Direct version name, version code and full version code access
+                - Major and minor SDK version extraction
                 - Type-safe version constants (AndroidVersion.T, AndroidVersion.Full.BAKLAVA_1, etc.)
                 - Minimum major/full version checks with isAtLeast and other comparisons with code or fullCode
                 - Better readability and maintainability
@@ -133,6 +141,8 @@ class AndroidVersionUsageDetector : Detector(), Detector.UastScanner {
                 val versionCode = Build.VERSION.SDK_INT
                 val fullVersionCode = Build.VERSION.SDK_INT_FULL
                 val versionName = Build.VERSION.RELEASE
+                val major = Build.getMajorSdkVersion(fullVersionCode)
+                val minor = Build.getMinorSdkVersion(fullVersionCode)
                 if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
                     // Do something for Android T (API 33) and above.
                 }
@@ -144,6 +154,8 @@ class AndroidVersionUsageDetector : Detector(), Detector.UastScanner {
                 val versionCode = AndroidVersion.code
                 val fullVersionCode = AndroidVersion.fullCode
                 val versionName = AndroidVersion.name
+                val major = AndroidVersion.majorSdk(fullVersionCode)
+                val minor = AndroidVersion.minorSdk(fullVersionCode)
                 if (AndroidVersion.isAtLeast(AndroidVersion.T)) {
                     // Do something for Android T (API 33) and above.
                 }
@@ -162,11 +174,30 @@ class AndroidVersionUsageDetector : Detector(), Detector.UastScanner {
         )
     }
 
-    override fun getApplicableUastTypes() = listOf(UBinaryExpression::class.java, UQualifiedReferenceExpression::class.java)
+    override fun getApplicableUastTypes() = listOf(
+        UBinaryExpression::class.java,
+        UQualifiedReferenceExpression::class.java,
+        UCallExpression::class.java
+    )
 
     override fun createUastHandler(context: JavaContext) = context.createKotlinOnlyUastHandler(object : UElementHandler() {
 
         private val visitedBinaryExpressions = hashSetOf<Any>()
+
+        override fun visitCallExpression(node: UCallExpression) {
+            val function = when (node.methodName) {
+                GET_MAJOR_SDK_VERSION_METHOD -> MAJOR_SDK_FUNCTION
+                GET_MINOR_SDK_VERSION_METHOD -> MINOR_SDK_FUNCTION
+                else -> return
+            }
+            val method = node.resolve() ?: return
+            if (!context.evaluator.isMemberInClass(method, BUILD_CLASS)) return
+
+            val argument = node.valueArguments.singleOrNull()?.let { it.sourcePsi?.text ?: it.asSourceString() } ?: return
+            val replacement = "$ANDROID_VERSION_NAME.$function($argument)"
+
+            reportAndFix(node, replacement, "$ANDROID_VERSION_NAME.$function")
+        }
 
         override fun visitBinaryExpression(node: UBinaryExpression) {
             node.sourcePsi?.let { if (!visitedBinaryExpressions.add(it)) return }

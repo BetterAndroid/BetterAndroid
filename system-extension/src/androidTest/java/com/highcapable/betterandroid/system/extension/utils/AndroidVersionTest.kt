@@ -31,7 +31,7 @@ import org.junit.Test
 import org.junit.runner.RunWith
 
 /**
- * Checks SDK comparison boundaries and conditional callback results.
+ * Checks SDK version extraction, comparison boundaries and conditional callback results.
  */
 @RunWith(AndroidJUnit4::class)
 class AndroidVersionTest {
@@ -142,6 +142,54 @@ class AndroidVersionTest {
                 35 -> Assert.assertEquals(3500000, AndroidVersion.fullCode)
             }
         }
+    }
+
+    @Test
+    fun majorSdkExtractsTheSuppliedFullCode() {
+        Assert.assertEquals(1, AndroidVersion.majorSdk(AndroidVersion.Full.B))
+        Assert.assertEquals(22, AndroidVersion.majorSdk(AndroidVersion.Full.L_MR1))
+        Assert.assertEquals(35, AndroidVersion.majorSdk(AndroidVersion.Full.V))
+        Assert.assertEquals(36, AndroidVersion.majorSdk(AndroidVersion.Full.BAKLAVA_1))
+        Assert.assertEquals(37, AndroidVersion.majorSdk(AndroidVersion.Full.CINNAMON_BUN_2))
+    }
+
+    @Test
+    fun minorSdkExtractsTheSuppliedFullCode() {
+        Assert.assertEquals(0, AndroidVersion.minorSdk(AndroidVersion.Full.B))
+        Assert.assertEquals(0, AndroidVersion.minorSdk(AndroidVersion.Full.L_MR1))
+        Assert.assertEquals(0, AndroidVersion.minorSdk(AndroidVersion.Full.V))
+        Assert.assertEquals(0, AndroidVersion.minorSdk(AndroidVersion.Full.BAKLAVA))
+        Assert.assertEquals(1, AndroidVersion.minorSdk(AndroidVersion.Full.BAKLAVA_1))
+        Assert.assertEquals(1, AndroidVersion.minorSdk(AndroidVersion.Full.CINNAMON_BUN_1))
+        Assert.assertEquals(2, AndroidVersion.minorSdk(AndroidVersion.Full.CINNAMON_BUN_2))
+    }
+
+    @Test
+    fun sdkVersionExtractionDefaultsToTheCurrentDevice() {
+        Assert.assertEquals(Build.VERSION.SDK_INT, AndroidVersion.majorSdk())
+        if (Build.VERSION.SDK_INT >= 36) {
+            Assert.assertEquals(Build.getMinorSdkVersion(Build.VERSION.SDK_INT_FULL), AndroidVersion.minorSdk())
+        } else {
+            Assert.assertEquals(0, AndroidVersion.minorSdk())
+        }
+    }
+
+    @Test
+    fun sdkStringFormatsTheSuppliedFullCode() {
+        Assert.assertEquals("35.0", AndroidVersion.sdkString(AndroidVersion.Full.V))
+        Assert.assertEquals("36.0", AndroidVersion.sdkString(AndroidVersion.Full.BAKLAVA))
+        Assert.assertEquals("36.1", AndroidVersion.sdkString(AndroidVersion.Full.BAKLAVA_1))
+        Assert.assertEquals("37.2", AndroidVersion.sdkString(AndroidVersion.Full.CINNAMON_BUN_2))
+        Assert.assertEquals("37.10", AndroidVersion.sdkString(3700010))
+    }
+
+    @Test
+    fun sdkStringDefaultsToTheCurrentDevice() {
+        val major = Build.VERSION.SDK_INT
+        val minor = if (Build.VERSION.SDK_INT >= 36) Build.getMinorSdkVersion(Build.VERSION.SDK_INT_FULL) else 0
+        val expected = "$major.$minor"
+
+        Assert.assertEquals(expected, AndroidVersion.sdkString())
     }
 
     @Test

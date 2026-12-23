@@ -269,6 +269,14 @@ object AndroidVersion {
     }
 
     /**
+     * Android SDK version code multiplier.
+     * @see Build.VERSION_CODES_FULL
+     */
+    @PublishedApi
+    @JvmSynthetic
+    internal const val CODE_MULTIPLIER = 100_000
+
+    /**
      * Gets the current Android version name.
      *
      * For example Android 12, it will return a string "12".
@@ -298,7 +306,7 @@ object AndroidVersion {
      */
     @JvmStatic
     @get:JvmName("SDK_INT_FULL") // Allows Lint to recognize numeric version comparisons.
-    inline val fullCode get() = if (code >= BAKLAVA) Build.VERSION.SDK_INT_FULL else code * 100_000
+    inline val fullCode get() = if (code >= BAKLAVA) Build.VERSION.SDK_INT_FULL else code * CODE_MULTIPLIER
 
     // region JVM call functions for Java compatibility
 
@@ -329,6 +337,39 @@ object AndroidVersion {
     inline fun __JVM_CALL_GET_FULL_CODE__() = fullCode
 
     // endregion
+
+    /**
+     * Gets the major SDK version encoded in [fullCode].
+     * @see Build.getMajorSdkVersion
+     * @param fullCode the full SDK version code.
+     * @return [Int]
+     */
+    @JvmStatic
+    @JvmOverloads
+    inline fun majorSdk(fullCode: Int = this.fullCode) = if (isAtLeast(BAKLAVA))
+        Build.getMajorSdkVersion(fullCode)
+    else fullCode / CODE_MULTIPLIER
+
+    /**
+     * Gets the minor SDK version encoded in [fullCode].
+     * @see Build.getMinorSdkVersion
+     * @param fullCode the full SDK version code.
+     * @return [Int]
+     */
+    @JvmStatic
+    @JvmOverloads
+    inline fun minorSdk(fullCode: Int = this.fullCode) = if (isAtLeast(BAKLAVA))
+        Build.getMinorSdkVersion(fullCode)
+    else fullCode % CODE_MULTIPLIER
+
+    /**
+     * Gets the SDK version encoded in [fullCode] as a "major.minor" string.
+     * @param fullCode the full SDK version code.
+     * @return [String]
+     */
+    @JvmStatic
+    @JvmOverloads
+    inline fun sdkString(fullCode: Int = this.fullCode) = "${majorSdk(fullCode)}.${minorSdk(fullCode)}"
 
     /**
      * Checks whether the SDK version is at least [target].

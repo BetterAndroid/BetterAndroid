@@ -467,6 +467,39 @@ class AndroidVersionTest {
         checkAccessFix("Build.VERSION_CODES_FULL.TIRAMISU", "AndroidVersion.Full.T")
     }
 
+    @Test
+    fun sdkVersionExtractionFixes() {
+        checkAccessFix("Build.getMajorSdkVersion(nextVersion())", "AndroidVersion.majorSdk(nextVersion())", "AndroidVersion.majorSdk")
+        checkAccessFix("Build.getMinorSdkVersion(nextVersion())", "AndroidVersion.minorSdk(nextVersion())", "AndroidVersion.minorSdk")
+        checkAccessFix("Build.getMajorSdkVersion((nextVersion() + 1))", "AndroidVersion.majorSdk((nextVersion() + 1))", "AndroidVersion.majorSdk")
+        checkAccessFix("Build.getMinorSdkVersion((nextVersion() and 3700002))", "AndroidVersion.minorSdk((nextVersion() and 3700002))", "AndroidVersion.minorSdk")
+        checkAccessFix("android.os.Build.getMajorSdkVersion(nextVersion())", "AndroidVersion.majorSdk(nextVersion())", "AndroidVersion.majorSdk")
+        checkAccessFix("android.os.Build.getMinorSdkVersion(nextVersion())", "AndroidVersion.minorSdk(nextVersion())", "AndroidVersion.minorSdk")
+    }
+
+    @Test
+    fun sdkVersionExtractionIgnoresUnrelatedMethods() {
+        TestLintTask.lint().issues(AndroidVersionUsageDetector.ISSUE)
+            .files(
+                TestFiles.kotlin(
+                    """
+                    package test
+                    object Other {
+                        fun getMajorSdkVersion(value: Int) = value
+                        fun getMinorSdkVersion(value: Int) = value
+                    }
+                    fun example() {
+                        Other.getMajorSdkVersion(3700002)
+                        Other.getMinorSdkVersion(3700002)
+                    }
+                    """
+                ).indented()
+            )
+            .testModes(TestMode.DEFAULT)
+            .run()
+            .expectClean()
+    }
+
     private fun checkGuard(condition: String, unsafeCalls: Set<Int>, apis: List<String> = listOf("30", "31")) {
         val thenCalls = apis.mapIndexed { index, api ->
             "Calls.api$api()" + if (index + 1 in unsafeCalls) " // error" else ""
