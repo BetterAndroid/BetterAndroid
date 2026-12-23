@@ -32,9 +32,11 @@ import com.android.tools.lint.detector.api.Severity
 import com.highcapable.betterandroid.system.extension.lint.DeclaredSymbol
 import com.highcapable.betterandroid.system.extension.lint.detector.extension.buildReplaceFix
 import com.highcapable.betterandroid.system.extension.lint.detector.extension.createKotlinOnlyUastHandler
+import com.highcapable.betterandroid.system.extension.lint.detector.extension.unwrapParenthesized
 import com.intellij.psi.PsiField
 import org.jetbrains.uast.UBinaryExpression
 import org.jetbrains.uast.UExpression
+import org.jetbrains.uast.UParenthesizedExpression
 import org.jetbrains.uast.UQualifiedReferenceExpression
 import org.jetbrains.uast.UReferenceExpression
 import org.jetbrains.uast.UastBinaryOperator
@@ -47,12 +49,17 @@ class AndroidVersionUsageDetector : Detector(), Detector.UastScanner {
         private const val BUILD_VERSION_CLASS = "android.os.$BUILD_VERSION_NAME"
         private const val BUILD_VERSION_CODES_NAME = "Build.VERSION_CODES"
         private const val BUILD_VERSION_CODES_CLASS = "android.os.$BUILD_VERSION_CODES_NAME"
+        private const val BUILD_VERSION_CODES_FULL_NAME = "Build.VERSION_CODES_FULL"
+        private const val BUILD_VERSION_CODES_FULL_CLASS = "android.os.$BUILD_VERSION_CODES_FULL_NAME"
         private const val SDK_INT_FIELD = "SDK_INT"
+        private const val SDK_INT_FULL_FIELD = "SDK_INT_FULL"
         private const val RELEASE_FIELD = "RELEASE"
 
         private const val ANDROID_VERSION_NAME = "AndroidVersion"
         private const val ANDROID_VERSION_CLASS = "${DeclaredSymbol.UTILS_PACKAGE}.$ANDROID_VERSION_NAME"
         private const val ANDROID_VERSION_CODE_FIELD = "code"
+        private const val ANDROID_VERSION_FULL_CODE_FIELD = "fullCode"
+        private const val ANDROID_VERSION_FULL_NAME = "$ANDROID_VERSION_NAME.Full"
         private const val ANDROID_VERSION_NAME_FIELD = "name"
 
         private const val IS_AT_LEAST_FUNCTION = "isAtLeast"
@@ -97,11 +104,17 @@ class AndroidVersionUsageDetector : Detector(), Detector.UastScanner {
             "CINNAMON_BUN" to "CINNAMON_BUN"
         )
 
+        private val VERSION_CODE_FULL_MAPPING = VERSION_CODE_MAPPING + mapOf(
+            "BAKLAVA_1" to "BAKLAVA_1",
+            "CINNAMON_BUN_1" to "CINNAMON_BUN_1",
+            "CINNAMON_BUN_2" to "CINNAMON_BUN_2"
+        )
+
         val ISSUE = Issue.create(
             id = "ReplaceWithAndroidVersion",
             briefDescription = "Use system-extension's AndroidVersion instead",
             explanation = """
-                Using direct `Build.VERSION` access or `Build.VERSION.SDK_INT` comparisons can be \
+                Using direct `Build.VERSION` access or `SDK_INT` / `SDK_INT_FULL` comparisons can be \
                 simplified by using `AndroidVersion` from BetterAndroid system-extension library.
 
                 See the documentation for more details:
@@ -109,25 +122,33 @@ class AndroidVersionUsageDetector : Detector(), Detector.UastScanner {
                 - 简体中文: https://betterandroid.github.io/BetterAndroid/zh-cn/library/system-extension#system-information
 
                 The `AndroidVersion` provides:
-                - Direct version name and version code access
-                - Type-safe version constants (AndroidVersion.T, AndroidVersion.U, etc.)
-                - Minimum version checks with isAtLeast and other comparisons with code
+                - Direct version name, version code and full version code access
+                - Type-safe version constants (AndroidVersion.T, AndroidVersion.Full.BAKLAVA_1, etc.)
+                - Minimum major/full version checks with isAtLeast and other comparisons with code or fullCode
                 - Better readability and maintainability
 
                 Examples:
                 ```kotlin
                 // Before
                 val versionCode = Build.VERSION.SDK_INT
+                val fullVersionCode = Build.VERSION.SDK_INT_FULL
                 val versionName = Build.VERSION.RELEASE
                 if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-                    // Do something for Android T and above.
+                    // Do something for Android T (API 33) and above.
+                }
+                if (Build.VERSION.SDK_INT_FULL >= Build.VERSION_CODES_FULL.BAKLAVA_1) {
+                    // Do something for Android BAKLAVA_1 (API 36.1) and above.
                 }
 
                 // After
                 val versionCode = AndroidVersion.code
+                val fullVersionCode = AndroidVersion.fullCode
                 val versionName = AndroidVersion.name
                 if (AndroidVersion.isAtLeast(AndroidVersion.T)) {
-                    // Do something for Android T and above.
+                    // Do something for Android T (API 33) and above.
+                }
+                if (AndroidVersion.isAtLeast(AndroidVersion.Full.BAKLAVA_1)) {
+                    // Do something for Android BAKLAVA_1 (API 36.1) and above.
                 }
                 ```
             """.trimIndent(),
@@ -150,12 +171,11 @@ class AndroidVersionUsageDetector : Detector(), Detector.UastScanner {
         override fun visitBinaryExpression(node: UBinaryExpression) {
             node.sourcePsi?.let { if (!visitedBinaryExpressions.add(it)) return }
 
-            // Detect comparison expressions on `Build.VERSION.SDK_INT`.
+            // Detect comparison expressions on `Build.VERSION.SDK_INT` or `SDK_INT_FULL`.
             val leftOperand = node.leftOperand
             val rightOperand = node.rightOperand
 
-            // Check if the left operand is `Build.VERSION.SDK_INT`.
-            if (!isBuildVersionSdkInt(leftOperand)) return
+            val codeField = buildVersionCodeField(leftOperand) ?: return
 
             val operator = node.operator
 
@@ -163,8 +183,8 @@ class AndroidVersionUsageDetector : Detector(), Detector.UastScanner {
             if (operator.text == "in") {
                 val receiverText = rightOperand.asSourceString()
                 val convertedRange = convertVersionCodesInRange(receiverText)
-                val replacement = "$ANDROID_VERSION_NAME.$ANDROID_VERSION_CODE_FIELD in $convertedRange"
-                reportAndFix(node, replacement, "$ANDROID_VERSION_NAME.$ANDROID_VERSION_CODE_FIELD")
+                val replacement = "$ANDROID_VERSION_NAME.$codeField in $convertedRange"
+                reportAndFix(node, replacement, "$ANDROID_VERSION_NAME.$codeField")
                 return
             }
 
@@ -174,7 +194,7 @@ class AndroidVersionUsageDetector : Detector(), Detector.UastScanner {
 
             val rightValue = convertVersionCode(rightOperand.sourcePsi?.text ?: rightOperand.asSourceString())
             val usesFunction = operator == UastBinaryOperator.GREATER_OR_EQUALS
-            val member = if (usesFunction) IS_AT_LEAST_FUNCTION else ANDROID_VERSION_CODE_FIELD
+            val member = if (usesFunction) IS_AT_LEAST_FUNCTION else codeField
             val replacement = if (usesFunction) "$ANDROID_VERSION_NAME.$member($rightValue)"
             else "$ANDROID_VERSION_NAME.$member ${operator.text} $rightValue"
 
@@ -183,18 +203,23 @@ class AndroidVersionUsageDetector : Detector(), Detector.UastScanner {
 
         override fun visitQualifiedReferenceExpression(node: UQualifiedReferenceExpression) {
             // Exclude cases already in binary expressions (those will be handled in `visitBinaryExpression`).
-            if (node.uastParent is UBinaryExpression) return
+            var parent = node.uastParent
+            while (parent is UParenthesizedExpression) parent = parent.uastParent
+            if (parent is UBinaryExpression) return
 
             val selector = node.selector
             val resolved = (selector as? UReferenceExpression)?.resolve()
             val containingClass = (resolved as? PsiField)?.containingClass
 
             if (containingClass?.qualifiedName == BUILD_VERSION_CLASS) when (selector.resolvedName) {
-                SDK_INT_FIELD -> {
+                SDK_INT_FIELD, SDK_INT_FULL_FIELD -> {
+                    val codeField = if (selector.resolvedName == SDK_INT_FULL_FIELD) ANDROID_VERSION_FULL_CODE_FIELD
+                    else ANDROID_VERSION_CODE_FIELD
+
                     reportAndFix(
                         node = node,
-                        replacement = "$ANDROID_VERSION_NAME.$ANDROID_VERSION_CODE_FIELD",
-                        fixName = "$ANDROID_VERSION_NAME.$ANDROID_VERSION_CODE_FIELD"
+                        replacement = "$ANDROID_VERSION_NAME.$codeField",
+                        fixName = "$ANDROID_VERSION_NAME.$codeField"
                     )
                     return
                 }
@@ -208,13 +233,18 @@ class AndroidVersionUsageDetector : Detector(), Detector.UastScanner {
                 }
             }
 
-            if (containingClass?.qualifiedName == BUILD_VERSION_CODES_CLASS) {
-                val fieldName = selector.resolvedName ?: return
-                val mappedName = VERSION_CODE_MAPPING[fieldName] ?: return
-
-                val replacement = "$ANDROID_VERSION_NAME.$mappedName"
-                reportAndFix(node, replacement, "$ANDROID_VERSION_NAME.$mappedName")
+            val isFull = when (containingClass?.qualifiedName) {
+                BUILD_VERSION_CODES_CLASS -> false
+                BUILD_VERSION_CODES_FULL_CLASS -> true
+                else -> return
             }
+            val fieldName = selector.resolvedName ?: return
+            val mapping = if (isFull) VERSION_CODE_FULL_MAPPING else VERSION_CODE_MAPPING
+            val mappedName = mapping[fieldName] ?: return
+            val owner = if (isFull) ANDROID_VERSION_FULL_NAME else ANDROID_VERSION_NAME
+            val replacement = "$owner.$mappedName"
+
+            reportAndFix(node, replacement, replacement)
         }
 
         private fun reportAndFix(node: UExpression, replacement: String, fixName: String) {
@@ -233,32 +263,27 @@ class AndroidVersionUsageDetector : Detector(), Detector.UastScanner {
             )
         }
 
-        private fun isBuildVersionSdkInt(expression: UExpression): Boolean {
-            // `Build.VERSION.SDK_INT` is a `UQualifiedReferenceExpression`.
-            // Its structure is: `Build.VERSION` (receiver) -> `SDK_INT` (selector)
-            if (expression !is UQualifiedReferenceExpression) return false
+        private fun buildVersionCodeField(expression: UExpression): String? {
+            val reference = expression.unwrapParenthesized() as? UQualifiedReferenceExpression ?: return null
+            val field = (reference.selector as? UReferenceExpression)?.resolve() as? PsiField ?: return null
+            if (field.containingClass?.qualifiedName != BUILD_VERSION_CLASS) return null
 
-            // Check if selector is `SDK_INT`.
-            val selector = expression.selector as? UReferenceExpression
-            if (selector?.resolvedName != SDK_INT_FIELD) return false
-
-            // Check if receiver is `Build.VERSION`.
-            // `Build.VERSION` is also a `UQualifiedReferenceExpression`: `Build` -> `VERSION`
-            val receiver = expression.receiver
-            val receiverText = receiver.asSourceString()
-
-            return receiverText == BUILD_VERSION_NAME || receiverText.endsWith(".$BUILD_VERSION_NAME")
+            return when (field.name) {
+                SDK_INT_FIELD -> ANDROID_VERSION_CODE_FIELD
+                SDK_INT_FULL_FIELD -> ANDROID_VERSION_FULL_CODE_FIELD
+                else -> null
+            }
         }
 
         private fun convertVersionCode(code: String): String {
-            // If it is `Build.VERSION_CODES.?`, convert to `AndroidVersion.?`.
-            if (code.startsWith("$BUILD_VERSION_CODES_NAME.")) {
-                val fieldName = code.removePrefix("$BUILD_VERSION_CODES_NAME.")
-                return VERSION_CODE_MAPPING[fieldName]?.let { "$ANDROID_VERSION_NAME.$it" } ?: code
-            }
+            val isFull = code.startsWith("$BUILD_VERSION_CODES_FULL_NAME.")
+            val prefix = if (isFull) "$BUILD_VERSION_CODES_FULL_NAME." else "$BUILD_VERSION_CODES_NAME."
+            if (!code.startsWith(prefix)) return code
 
-            // If already purely numeric or otherwise, leave it unchanged.
-            return code
+            val mapping = if (isFull) VERSION_CODE_FULL_MAPPING else VERSION_CODE_MAPPING
+            val owner = if (isFull) ANDROID_VERSION_FULL_NAME else ANDROID_VERSION_NAME
+
+            return mapping[code.removePrefix(prefix)]?.let { "$owner.$it" } ?: code
         }
 
         private fun convertVersionCodesInRange(rangeText: String): String {

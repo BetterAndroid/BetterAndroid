@@ -143,6 +143,132 @@ object AndroidVersion {
     const val CINNAMON_BUN = Build.VERSION_CODES.CINNAMON_BUN
 
     /**
+     * Android full version codes.
+     */
+    object Full {
+
+        /** Android 1.0 (1.0) */
+        const val B = Build.VERSION_CODES_FULL.BASE
+
+        /** Android 1.1 (2.0) */
+        const val B_1_1 = Build.VERSION_CODES_FULL.BASE_1_1
+
+        /** Android 1.5 (3.0) */
+        const val C = Build.VERSION_CODES_FULL.CUPCAKE
+
+        /** Android 1.6 (4.0) */
+        const val D = Build.VERSION_CODES_FULL.DONUT
+
+        /** Android 2.0 (5.0) */
+        const val E = Build.VERSION_CODES_FULL.ECLAIR
+
+        /** Android 2.0.1 (6.0) */
+        const val E_0_1 = Build.VERSION_CODES_FULL.ECLAIR_0_1
+
+        /** Android 2.1 (7.0) */
+        const val E_MR1 = Build.VERSION_CODES_FULL.ECLAIR_MR1
+
+        /** Android 2.2 (8.0) */
+        const val FROYO = Build.VERSION_CODES_FULL.FROYO
+
+        /** Android 2.3 (9.0) */
+        const val G = Build.VERSION_CODES_FULL.GINGERBREAD
+
+        /** Android 2.3.3 (10.0) */
+        const val G_MR1 = Build.VERSION_CODES_FULL.GINGERBREAD_MR1
+
+        /** Android 3.0 (11.0) */
+        const val H = Build.VERSION_CODES_FULL.HONEYCOMB
+
+        /** Android 3.1 (12.0) */
+        const val H_MR1 = Build.VERSION_CODES_FULL.HONEYCOMB_MR1
+
+        /** Android 3.2 (13.0) */
+        const val H_MR2 = Build.VERSION_CODES_FULL.HONEYCOMB_MR2
+
+        /** Android 4.0 (14.0) */
+        const val I = Build.VERSION_CODES_FULL.ICE_CREAM_SANDWICH
+
+        /** Android 4.03 (15.0) */
+        const val I_MR1 = Build.VERSION_CODES_FULL.ICE_CREAM_SANDWICH_MR1
+
+        /** Android 4.1 (16.0) */
+        const val J = Build.VERSION_CODES_FULL.JELLY_BEAN
+
+        /** Android 4.2 (17.0) */
+        const val J_MR1 = Build.VERSION_CODES_FULL.JELLY_BEAN_MR1
+
+        /** Android 4.3 (18.0) */
+        const val J_MR2 = Build.VERSION_CODES_FULL.JELLY_BEAN_MR2
+
+        /** Android 4.4.3、4.4.4 (19.0) */
+        const val K = Build.VERSION_CODES_FULL.KITKAT
+
+        /** Android 4.4W (20.0) */
+        const val K_W = Build.VERSION_CODES_FULL.KITKAT_WATCH
+
+        /** Android 5.0、5.0.2 (21.0) */
+        const val L = Build.VERSION_CODES_FULL.LOLLIPOP
+
+        /** Android 5.1、5.1.1 (22.0) */
+        const val L_MR1 = Build.VERSION_CODES_FULL.LOLLIPOP_MR1
+
+        /** Android 6.0、6.0.1 (23.0) */
+        const val M = Build.VERSION_CODES_FULL.M
+
+        /** Android 7.0 (24.0) */
+        const val N = Build.VERSION_CODES_FULL.N
+
+        /** Android 7.1、7.1.1、7.1.2 (25.0) */
+        const val N_MR1 = Build.VERSION_CODES_FULL.N_MR1
+
+        /** Android 8.0 (26.0) */
+        const val O = Build.VERSION_CODES_FULL.O
+
+        /** Android 8.1 (27.0) */
+        const val O_MR1 = Build.VERSION_CODES_FULL.O_MR1
+
+        /** Android 9 (28.0) */
+        const val P = Build.VERSION_CODES_FULL.P
+
+        /** Android 10 (29.0) */
+        const val Q = Build.VERSION_CODES_FULL.Q
+
+        /** Android 11 (30.0) */
+        const val R = Build.VERSION_CODES_FULL.R
+
+        /** Android 12 (31.0) */
+        const val S = Build.VERSION_CODES_FULL.S
+
+        /** Android 12L、12.1 (32.0) */
+        const val S_V2 = Build.VERSION_CODES_FULL.S_V2
+
+        /** Android 13 (33.0) */
+        const val T = Build.VERSION_CODES_FULL.TIRAMISU
+
+        /** Android 14 (34.0) */
+        const val U = Build.VERSION_CODES_FULL.UPSIDE_DOWN_CAKE
+
+        /** Android 15 (35.0) */
+        const val V = Build.VERSION_CODES_FULL.VANILLA_ICE_CREAM
+
+        /** Android 16 (36.0) */
+        const val BAKLAVA = Build.VERSION_CODES_FULL.BAKLAVA
+
+        /** Android 16 (36.1) */
+        const val BAKLAVA_1 = Build.VERSION_CODES_FULL.BAKLAVA_1
+
+        /** Android 17 (37.0) */
+        const val CINNAMON_BUN = Build.VERSION_CODES_FULL.CINNAMON_BUN
+
+        /** Android 17 (37.1) */
+        const val CINNAMON_BUN_1 = Build.VERSION_CODES_FULL.CINNAMON_BUN_1
+
+        /** Android 17 (37.2) */
+        const val CINNAMON_BUN_2 = Build.VERSION_CODES_FULL.CINNAMON_BUN_2
+    }
+
+    /**
      * Gets the current Android version name.
      *
      * For example Android 12, it will return a string "12".
@@ -164,17 +290,28 @@ object AndroidVersion {
     inline val code get() = Build.VERSION.SDK_INT
 
     /**
-     * At least target sdk. `code >= target`
-     * @param target the target sdk.
+     * Gets the current Android full version code.
+     *
+     * For example Android 12, it will return an integer 3100000.
+     * @see Build.VERSION.SDK_INT_FULL
+     * @return [Int]
+     */
+    @JvmStatic
+    @get:JvmName("SDK_INT_FULL") // Allows Lint to recognize numeric version comparisons.
+    inline val fullCode get() = if (code >= BAKLAVA) Build.VERSION.SDK_INT_FULL else code * 100_000
+
+    /**
+     * Checks whether the SDK version is at least [target].
+     * @param target the major or full SDK version code.
      * @return [Boolean]
      */
     @JvmStatic
     @ChecksSdkIntAtLeast(parameter = 0)
-    inline fun isAtLeast(target: Int) = code >= target
+    inline fun isAtLeast(target: Int) = if (target >= Full.B) fullCode >= target else code >= target
 
     /**
-     * The target sdk is required to be [target] or higher than [target] to call [callback].
-     * @param target the target sdk.
+     * The target SDK is required to be [target] or higher than [target] to call [callback].
+     * @param target the major or full SDK version code.
      * @param callback callback when the above conditions are met.
      */
     @JvmStatic
@@ -184,9 +321,9 @@ object AndroidVersion {
     }
 
     /**
-     * The target sdk is required to be [target] or higher than [target] to call [callback].
+     * The target SDK is required to be [target] or higher than [target] to call [callback].
      * @see requireOrNull
-     * @param target the target sdk.
+     * @param target the major or full SDK version code.
      * @param defaultValue the default value when the above conditions are not met.
      * @param callback callback when the above conditions are met.
      * @return [T]
@@ -197,8 +334,8 @@ object AndroidVersion {
         if (isAtLeast(target)) callback() else defaultValue
 
     /**
-     * The target sdk is required to be [target] or higher than [target] to call [callback].
-     * @param target the target sdk.
+     * The target SDK is required to be [target] or higher than [target] to call [callback].
+     * @param target the major or full SDK version code.
      * @param defaultValue the default value when the above conditions are not met.
      * @param callback callback when the above conditions are met.
      * @return [T] or null.
