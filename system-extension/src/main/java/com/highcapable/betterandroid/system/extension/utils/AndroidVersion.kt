@@ -300,6 +300,36 @@ object AndroidVersion {
     @get:JvmName("SDK_INT_FULL") // Allows Lint to recognize numeric version comparisons.
     inline val fullCode get() = if (code >= BAKLAVA) Build.VERSION.SDK_INT_FULL else code * 100_000
 
+    // region JVM call functions for Java compatibility
+
+    /**
+     * Gets the current Android version code. (Java compatibility)
+     *
+     * For example Android 12, it will return an integer 31.
+     * @see code
+     * @see Build.VERSION.SDK_INT
+     * @return [Int]
+     */
+    @Suppress("FunctionName")
+    @JvmStatic
+    @JvmName("getCode")
+    inline fun __JVM_CALL_GET_CODE__() = code
+
+    /**
+     * Gets the current Android full version code. (Java compatibility)
+     *
+     * For example Android 12, it will return an integer 3100000.
+     * @see fullCode
+     * @see Build.VERSION.SDK_INT_FULL
+     * @return [Int]
+     */
+    @Suppress("FunctionName")
+    @JvmStatic
+    @JvmName("getFullCode")
+    inline fun __JVM_CALL_GET_FULL_CODE__() = fullCode
+
+    // endregion
+
     /**
      * Checks whether the SDK version is at least [target].
      * @param target the major or full SDK version code.
