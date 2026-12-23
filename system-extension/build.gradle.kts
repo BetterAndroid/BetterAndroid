@@ -9,7 +9,12 @@ version = gropify.project.android.bom.version
 
 android {
     namespace = gropify.project.system.extension.namespace
-    compileSdk = gropify.project.android.compileSdk
+
+    compileSdk {
+        version = release(gropify.project.android.compileSdk.major) {
+            minorApiLevel = gropify.project.android.compileSdk.minor
+        }
+    }
 
     defaultConfig {
         minSdk = gropify.project.android.minSdk

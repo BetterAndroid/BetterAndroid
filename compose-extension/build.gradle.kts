@@ -13,7 +13,12 @@ version = gropify.project.compose.extension.version
 kotlin {
     android {
         namespace = gropify.project.compose.extension.namespace
-        compileSdk = gropify.project.android.compileSdk
+
+        compileSdk {
+            version = release(gropify.project.android.compileSdk.major) {
+                minorApiLevel = gropify.project.android.compileSdk.minor
+            }
+        }
         minSdk = gropify.project.android.compose.minSdk
     }
 

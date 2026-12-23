@@ -4,7 +4,12 @@ plugins {
 
 android {
     namespace = gropify.project.samples.demo.android.packageName
-    compileSdk = gropify.project.android.compileSdk
+
+    compileSdk {
+        version = release(gropify.project.android.compileSdk.major) {
+            minorApiLevel = gropify.project.android.compileSdk.minor
+        }
+    }
 
     defaultConfig {
         applicationId = gropify.project.samples.demo.android.packageName
