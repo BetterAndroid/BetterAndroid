@@ -323,6 +323,163 @@ BetterAndroid also provides an extension usage for it.
 val isExists = SystemProperties.contains("ro.miui.ui.version.name")
 ```
 
+### Intent Extension
+
+::: tip Content of This Section
+
+[Intent → Intent](kdoc://system-extension/system-extension/com.highcapable.betterandroid.system.extension.component/-intent)
+
+[Intent → getSerializableExtraCompat](kdoc://system-extension/system-extension/com.highcapable.betterandroid.system.extension.component/get-serializable-extra-compat)
+
+[Intent → getParcelableExtraCompat](kdoc://system-extension/system-extension/com.highcapable.betterandroid.system.extension.component/get-parcelable-extra-compat)
+
+[Intent → getParcelableArrayExtraCompat](kdoc://system-extension/system-extension/com.highcapable.betterandroid.system.extension.component/get-parcelable-array-extra-compat)
+
+[Intent → getParcelableArrayListExtraCompat](kdoc://system-extension/system-extension/com.highcapable.betterandroid.system.extension.component/get-parcelable-array-list-extra-compat)
+
+Extensions for `Intent`.
+
+:::
+
+In normal cases, when we need to create an `Intent` for a specific component, we usually have to write something like `Intent(this, MyActivity::class.java)` manually.
+
+Now, you can complete this directly with generics methods provided by BetterAndroid.
+
+> The following example
+
+```kotlin
+// Assume this is your context.
+val context: Context
+// Assume MyActivity is your target component.
+val intent = Intent<MyActivity>(context)
+// You can also specify action and uri at creation time.
+val intent = Intent<MyActivity>(Intent.ACTION_VIEW, "some://uri".toUri(), context)
+```
+
+BetterAndroid provides generic extensions based on `IntentCompat` to obtain `Serializable` and `Parcelable` data, as well as read `Parcelable` arrays and `ArrayList` data.
+
+> The following example
+
+```kotlin
+// Assume this is your intent.
+val intent: Intent
+// Get data of serializable type.
+val myData = intent.getSerializableExtraCompat<MyData>("my_key_name")
+// Get data of parcelable type.
+val myData = intent.getParcelableExtraCompat<MyData>("my_key_name")
+```
+
+The following is a comparison table of the original method and the compatibility method.
+
+| Original Method               | Compatibility Method                |
+| ----------------------------- | ----------------------------------- |
+| `Intent.getSerializableExtra` | `Intent.getSerializableExtraCompat` |
+| `Intent.getParcelableExtra`   | `Intent.getParcelableExtraCompat`   |
+
+::: warning
+
+Since `1.2.0`, `Bundle.getSerializableCompat` and `Bundle.getParcelableCompat` have been moved to the [Bundle Extension](#bundle-extension) below this section.
+
+:::
+
+### Bundle Extension
+
+::: tip Content of This Section
+
+[Bundle → getSerializableCompat](kdoc://system-extension/system-extension/com.highcapable.betterandroid.system.extension.component/get-serializable-compat)
+
+[Bundle → getParcelableCompat](kdoc://system-extension/system-extension/com.highcapable.betterandroid.system.extension.component/get-parcelable-compat)
+
+[Bundle → getParcelableArrayCompat](kdoc://system-extension/system-extension/com.highcapable.betterandroid.system.extension.component/get-parcelable-array-compat)
+
+[Bundle → getParcelableArrayListCompat](kdoc://system-extension/system-extension/com.highcapable.betterandroid.system.extension.component/get-parcelable-array-list-compat)
+
+[Bundle → getSparseParcelableArrayCompat](kdoc://system-extension/system-extension/com.highcapable.betterandroid.system.extension.component/get-sparse-parcelable-array-compat)
+
+Extensions for `Bundle`.
+
+:::
+
+BetterAndroid provides generic extensions based on `BundleCompat` to obtain `Serializable` and `Parcelable` data, as well as read `Parcelable` arrays, `ArrayList` and `SparseArray` data.
+
+> The following example
+
+```kotlin
+// Assume this is your intent.
+val intent: Intent
+// Get data of serializable type.
+val myData = intent.extras?.getSerializableCompat<MyData>("my_key_name")
+// Get data of parcelable type.
+val myData = intent.extras?.getParcelableCompat<MyData>("my_key_name")
+```
+
+The following is a comparison table of the original method and the compatibility method.
+
+| Original Method          | Compatibility Method           |
+| ------------------------ | ------------------------------ |
+| `Bundle.getSerializable` | `Bundle.getSerializableCompat` |
+| `Bundle.getParcelable`   | `Bundle.getParcelableCompat`   |
+
+### Parcel Extension
+
+::: tip Content of This Section
+
+[Parcel → readParcelableCompat](kdoc://system-extension/system-extension/com.highcapable.betterandroid.system.extension.component/read-parcelable-compat)
+
+[Parcel → readSerializableCompat](kdoc://system-extension/system-extension/com.highcapable.betterandroid.system.extension.component/read-serializable-compat)
+
+[Parcel → readArrayCompat](kdoc://system-extension/system-extension/com.highcapable.betterandroid.system.extension.component/read-array-compat)
+
+[Parcel → readArrayListCompat](kdoc://system-extension/system-extension/com.highcapable.betterandroid.system.extension.component/read-array-list-compat)
+
+[Parcel → readSparseArrayCompat](kdoc://system-extension/system-extension/com.highcapable.betterandroid.system.extension.component/read-sparse-array-compat)
+
+[Parcel → readHashMapCompat](kdoc://system-extension/system-extension/com.highcapable.betterandroid.system.extension.component/read-hash-map-compat)
+
+[Parcel → readListCompat](kdoc://system-extension/system-extension/com.highcapable.betterandroid.system.extension.component/read-list-compat)
+
+[Parcel → readMapCompat](kdoc://system-extension/system-extension/com.highcapable.betterandroid.system.extension.component/read-map-compat)
+
+[Parcel → readParcelableArrayTypedCompat](kdoc://system-extension/system-extension/com.highcapable.betterandroid.system.extension.component/read-parcelable-array-typed-compat)
+
+[Parcel → readParcelableListCompat](kdoc://system-extension/system-extension/com.highcapable.betterandroid.system.extension.component/read-parcelable-list-compat)
+
+[Parcel → readParcelableCreatorCompat](kdoc://system-extension/system-extension/com.highcapable.betterandroid.system.extension.component/read-parcelable-creator-compat)
+
+[Parcel → readBooleanCompat](kdoc://system-extension/system-extension/com.highcapable.betterandroid.system.extension.component/read-boolean-compat)
+
+[Parcel → writeBooleanCompat](kdoc://system-extension/system-extension/com.highcapable.betterandroid.system.extension.component/write-boolean-compat)
+
+Extensions for `Parcel`.
+
+:::
+
+BetterAndroid provides extensions based on `ParcelCompat` for generic reads, reading into existing containers, and `Boolean` reads and writes.
+
+> The following example
+
+```kotlin
+// Assume these are the parcels used for reading and writing.
+val input: Parcel
+val output: Parcel
+// Read Parcelable data through generics.
+val myData = input.readParcelableCompat<MyData>()
+// You can also specify the Class and ClassLoader.
+val myData = input.readParcelableCompat(MyData::class.java, loader = MyData::class.java.classLoader)
+// Read data into an existing list.
+val list = mutableListOf<MyData>()
+input.readListCompat<MyData>(list)
+// Write and read Boolean values.
+output.writeBooleanCompat(true)
+val enabled = input.readBooleanCompat()
+```
+
+::: warning
+
+`Parcel.readParcelableListCompat` is only available in Android 10 and above, and `Parcel.readParcelableCreatorCompat` is only available in Android 11 and above.
+
+:::
+
 ### Application Extension
 
 ::: tip Contents of This Section
@@ -925,68 +1082,6 @@ In Android 10 or later, the contents of the clipboard cannot be read while your 
 Please refer to [Limited access to clipboard data](https://developer.android.com/about/versions/10/privacy/changes#clipboard-data).
 
 :::
-
-### Intent Extension
-
-::: tip Content of This Section
-
-[Intent → Intent](kdoc://system-extension/system-extension/com.highcapable.betterandroid.system.extension.component/-intent)
-
-[Intent → getSerializableExtraCompat](kdoc://system-extension/system-extension/com.highcapable.betterandroid.system.extension.component/get-serializable-extra-compat)
-
-[Intent → getSerializableCompat](kdoc://system-extension/system-extension/com.highcapable.betterandroid.system.extension.component/get-serializable-compat)
-
-[Intent → getParcelableExtraCompat](kdoc://system-extension/system-extension/com.highcapable.betterandroid.system.extension.component/get-parcelable-extra-compat)
-
-[Intent → getParcelableCompat](kdoc://system-extension/system-extension/com.highcapable.betterandroid.system.extension.component/get-parcelable-compat)
-
-Extensions for `Intent`.
-
-:::
-
-
-In normal cases, when we need to create an `Intent` for a specific component, we usually have to write something like `Intent(this, MyActivity::class.java)` manually.
-
-Now, you can complete this directly with generics methods provided by BetterAndroid.
-
-> The following example
-
-```kotlin
-// Assume this is your context.
-val context: Context
-// Assume MyActivity is your target component.
-val intent = Intent<MyActivity>(context)
-// You can also specify action and uri at creation time.
-val intent = Intent<MyActivity>(Intent.ACTION_VIEW, "some://uri".toUri(), context)
-```
-
-The remaining extension methods in `Intent` are mainly used to handle the acquisition methods of `Serializable` and `Parcelable` types.
-
-They are marked as deprecated in Android 13 and the official does not provide any effective compatible handling method.
-
-You can use the compatibility handling methods provided by BetterAndroid to obtain data of `Serializable` and `Parcelable` types.
-
-> The following example
-
-```kotlin
-// Assume this is your intent.
-val intent: Intent
-// Get data of serializable type.
-val myData = intent.getSerializableExtraCompat<MyData>("my_key_name")
-val myData = intent.extras?.getSerializableCompat<MyData>("my_key_name")
-// Get data of parcelable type.
-val myData = intent.getParcelableExtraCompat<MyData>("my_key_name")
-val myData = intent.extras?.getParcelableCompat<MyData>("my_key_name")
-```
-
-The following is a comparison table of the original method and the compatibility method.
-
-| Original Method               | Compatibility Method                |
-| ----------------------------- | ----------------------------------- |
-| `Intent.getSerializableExtra` | `Intent.getSerializableExtraCompat` |
-| `Bundle.getSerializable`      | `Bundle.getSerializableCompat`      |
-| `Intent.getParcelableExtra`   | `Intent.getParcelableExtraCompat`   |
-| `Bundle.getParcelable`        | `Bundle.getParcelableCompat`        |
 
 ### Service Extension
 

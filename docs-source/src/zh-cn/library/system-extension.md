@@ -314,6 +314,163 @@ BetterAndroid 还为其提供了一个扩展用法。
 val isExists = SystemProperties.contains("ro.miui.ui.version.name")
 ```
 
+### Intent 扩展
+
+::: tip 本节内容
+
+[Intent → Intent](kdoc://system-extension/system-extension/com.highcapable.betterandroid.system.extension.component/-intent)
+
+[Intent → getSerializableExtraCompat](kdoc://system-extension/system-extension/com.highcapable.betterandroid.system.extension.component/get-serializable-extra-compat)
+
+[Intent → getParcelableExtraCompat](kdoc://system-extension/system-extension/com.highcapable.betterandroid.system.extension.component/get-parcelable-extra-compat)
+
+[Intent → getParcelableArrayExtraCompat](kdoc://system-extension/system-extension/com.highcapable.betterandroid.system.extension.component/get-parcelable-array-extra-compat)
+
+[Intent → getParcelableArrayListExtraCompat](kdoc://system-extension/system-extension/com.highcapable.betterandroid.system.extension.component/get-parcelable-array-list-extra-compat)
+
+适用于 `Intent` 的相关扩展。
+
+:::
+
+通常情况下，我们需要为指定组件创建一个 `Intent` 时，往往需要手动写出 `Intent(this, MyActivity::class.java)` 这样的形式。
+
+现在，你可以直接使用 BetterAndroid 提供的泛型方法完成这个操作。
+
+> 示例如下
+
+```kotlin
+// 假设这就是你的 Context
+val context: Context
+// 假设 MyActivity 就是你的目标组件
+val intent = Intent<MyActivity>(context)
+// 你也可以在创建时同时指定 action 和 uri
+val intent = Intent<MyActivity>(Intent.ACTION_VIEW, "some://uri".toUri(), context)
+```
+
+BetterAndroid 基于 `IntentCompat` 提供了泛型扩展，你可以使用以下方法获取 `Serializable` 和 `Parcelable` 类型的数据，同时也支持 `Parcelable` 数组和 `ArrayList` 的读取。
+
+> 示例如下
+
+```kotlin
+// 假设这就是你的 Intent
+val intent: Intent
+// 获取 Serializable 类型的数据
+val myData = intent.getSerializableExtraCompat<MyData>("my_key_name")
+// 获取 Parcelable 类型的数据
+val myData = intent.getParcelableExtraCompat<MyData>("my_key_name")
+```
+
+以下是原始方法与兼容性处理方法的对照表。
+
+| 原始方法                      | 兼容性处理方法                      |
+| ----------------------------- | ----------------------------------- |
+| `Intent.getSerializableExtra` | `Intent.getSerializableExtraCompat` |
+| `Intent.getParcelableExtra`   | `Intent.getParcelableExtraCompat`   |
+
+::: warning
+
+从 `1.2.0` 开始，`Bundle.getSerializableCompat` 和 `Bundle.getParcelableCompat` 已移至本章节下方的 [Bundle 扩展](#bundle-extension)。
+
+:::
+
+### Bundle 扩展
+
+::: tip 本节内容
+
+[Bundle → getSerializableCompat](kdoc://system-extension/system-extension/com.highcapable.betterandroid.system.extension.component/get-serializable-compat)
+
+[Bundle → getParcelableCompat](kdoc://system-extension/system-extension/com.highcapable.betterandroid.system.extension.component/get-parcelable-compat)
+
+[Bundle → getParcelableArrayCompat](kdoc://system-extension/system-extension/com.highcapable.betterandroid.system.extension.component/get-parcelable-array-compat)
+
+[Bundle → getParcelableArrayListCompat](kdoc://system-extension/system-extension/com.highcapable.betterandroid.system.extension.component/get-parcelable-array-list-compat)
+
+[Bundle → getSparseParcelableArrayCompat](kdoc://system-extension/system-extension/com.highcapable.betterandroid.system.extension.component/get-sparse-parcelable-array-compat)
+
+适用于 `Bundle` 的相关扩展。
+
+:::
+
+BetterAndroid 基于 `BundleCompat` 提供了泛型扩展，你可以使用以下方法获取 `Serializable` 和 `Parcelable` 类型的数据，同时也支持 `Parcelable` 数组、`ArrayList` 和 `SparseArray` 的读取。
+
+> 示例如下
+
+```kotlin
+// 假设这就是你的 Intent
+val intent: Intent
+// 获取 Serializable 类型的数据
+val myData = intent.extras?.getSerializableCompat<MyData>("my_key_name")
+// 获取 Parcelable 类型的数据
+val myData = intent.extras?.getParcelableCompat<MyData>("my_key_name")
+```
+
+以下是原始方法与兼容性处理方法的对照表。
+
+| 原始方法                 | 兼容性处理方法                 |
+| ------------------------ | ------------------------------ |
+| `Bundle.getSerializable` | `Bundle.getSerializableCompat` |
+| `Bundle.getParcelable`   | `Bundle.getParcelableCompat`   |
+
+### Parcel 扩展
+
+::: tip 本节内容
+
+[Parcel → readParcelableCompat](kdoc://system-extension/system-extension/com.highcapable.betterandroid.system.extension.component/read-parcelable-compat)
+
+[Parcel → readSerializableCompat](kdoc://system-extension/system-extension/com.highcapable.betterandroid.system.extension.component/read-serializable-compat)
+
+[Parcel → readArrayCompat](kdoc://system-extension/system-extension/com.highcapable.betterandroid.system.extension.component/read-array-compat)
+
+[Parcel → readArrayListCompat](kdoc://system-extension/system-extension/com.highcapable.betterandroid.system.extension.component/read-array-list-compat)
+
+[Parcel → readSparseArrayCompat](kdoc://system-extension/system-extension/com.highcapable.betterandroid.system.extension.component/read-sparse-array-compat)
+
+[Parcel → readHashMapCompat](kdoc://system-extension/system-extension/com.highcapable.betterandroid.system.extension.component/read-hash-map-compat)
+
+[Parcel → readListCompat](kdoc://system-extension/system-extension/com.highcapable.betterandroid.system.extension.component/read-list-compat)
+
+[Parcel → readMapCompat](kdoc://system-extension/system-extension/com.highcapable.betterandroid.system.extension.component/read-map-compat)
+
+[Parcel → readParcelableArrayTypedCompat](kdoc://system-extension/system-extension/com.highcapable.betterandroid.system.extension.component/read-parcelable-array-typed-compat)
+
+[Parcel → readParcelableListCompat](kdoc://system-extension/system-extension/com.highcapable.betterandroid.system.extension.component/read-parcelable-list-compat)
+
+[Parcel → readParcelableCreatorCompat](kdoc://system-extension/system-extension/com.highcapable.betterandroid.system.extension.component/read-parcelable-creator-compat)
+
+[Parcel → readBooleanCompat](kdoc://system-extension/system-extension/com.highcapable.betterandroid.system.extension.component/read-boolean-compat)
+
+[Parcel → writeBooleanCompat](kdoc://system-extension/system-extension/com.highcapable.betterandroid.system.extension.component/write-boolean-compat)
+
+适用于 `Parcel` 的相关扩展。
+
+:::
+
+BetterAndroid 基于 `ParcelCompat` 提供了泛型读取、向已有容器读取及 `Boolean` 读写的扩展。
+
+> 示例如下
+
+```kotlin
+// 假设这是用于读取和写入的 Parcel
+val input: Parcel
+val output: Parcel
+// 通过泛型读取 Parcelable 数据
+val myData = input.readParcelableCompat<MyData>()
+// 也可以指定 Class 和 ClassLoader
+val myData = input.readParcelableCompat(MyData::class.java, loader = MyData::class.java.classLoader)
+// 将数据读取到已有的 List 中
+val list = mutableListOf<MyData>()
+input.readListCompat<MyData>(list)
+// 写入和读取 Boolean 值
+output.writeBooleanCompat(true)
+val enabled = input.readBooleanCompat()
+```
+
+::: warning
+
+`Parcel.readParcelableListCompat` 仅在 Android 10 及以上版本中可用，`Parcel.readParcelableCreatorCompat` 仅在 Android 11 及以上版本中可用。
+
+:::
+
 ### Application 扩展
 
 ::: tip 本节内容
@@ -897,65 +1054,6 @@ fun ClipDataBuilder.addBitmap(
 请参考 [Limited access to clipboard data](https://developer.android.com/about/versions/10/privacy/changes#clipboard-data)。
 
 :::
-
-### 意图 (Intent) 扩展
-
-::: tip 本节内容
-
-[Intent → Intent](kdoc://system-extension/system-extension/com.highcapable.betterandroid.system.extension.component/-intent)
-
-[Intent → getSerializableExtraCompat](kdoc://system-extension/system-extension/com.highcapable.betterandroid.system.extension.component/get-serializable-extra-compat)
-
-[Intent → getSerializableCompat](kdoc://system-extension/system-extension/com.highcapable.betterandroid.system.extension.component/get-serializable-compat)
-
-[Intent → getParcelableExtraCompat](kdoc://system-extension/system-extension/com.highcapable.betterandroid.system.extension.component/get-parcelable-extra-compat)
-
-[Intent → getParcelableCompat](kdoc://system-extension/system-extension/com.highcapable.betterandroid.system.extension.component/get-parcelable-compat)
-
-适用于 `Intent` 的相关扩展。
-
-:::
-
-通常情况下，我们需要为指定组件创建一个 `Intent` 时，往往需要手动写出 `Intent(this, MyActivity::class.java)` 这样的形式。
-
-现在，你可以直接使用 BetterAndroid 提供的泛型方法完成这个操作。
-
-> 示例如下
-
-```kotlin
-// 假设这就是你的 Context
-val context: Context
-// 假设 MyActivity 就是你的目标组件
-val intent = Intent<MyActivity>(context)
-// 你也可以在创建时同时指定 action 和 uri
-val intent = Intent<MyActivity>(Intent.ACTION_VIEW, "some://uri".toUri(), context)
-```
-
-目前，`Intent` 中的其余扩展方法主要用于处理 `Serializable` 和 `Parcelable` 类型的获取方法在 Android 13 中被标记为作废且官方未提供任何有效的兼容处理方式问题。
-
-你可以使用 BetterAndroid 提供的兼容性处理方法来获取 `Serializable` 和 `Parcelable` 类型的数据。
-
-> 示例如下
-
-```kotlin
-// 假设这就是你的 Intent
-val intent: Intent
-// 获取 Serializable 类型的数据
-val myData = intent.getSerializableExtraCompat<MyData>("my_key_name")
-val myData = intent.extras?.getSerializableCompat<MyData>("my_key_name")
-// 获取 Parcelable 类型的数据
-val myData = intent.getParcelableExtraCompat<MyData>("my_key_name")
-val myData = intent.extras?.getParcelableCompat<MyData>("my_key_name")
-```
-
-以下是原始方法与兼容性处理方法的对照表。
-
-| 原始方法                      | 兼容性处理方法                      |
-| ----------------------------- | ----------------------------------- |
-| `Intent.getSerializableExtra` | `Intent.getSerializableExtraCompat` |
-| `Bundle.getSerializable`      | `Bundle.getSerializableCompat`      |
-| `Intent.getParcelableExtra`   | `Intent.getParcelableExtraCompat`   |
-| `Bundle.getParcelable`        | `Bundle.getParcelableCompat`        |
 
 ### 服务 (Service) 扩展
 
