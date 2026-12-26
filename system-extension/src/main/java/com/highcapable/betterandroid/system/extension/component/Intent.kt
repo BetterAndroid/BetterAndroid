@@ -21,16 +21,15 @@
  */
 @file:Suppress("unused")
 @file:JvmName("IntentUtils")
+@file:JvmMultifileClass
 
 package com.highcapable.betterandroid.system.extension.component
 
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
-import android.os.Bundle
 import android.os.Parcelable
 import androidx.core.content.IntentCompat
-import androidx.core.os.BundleCompat
 import com.highcapable.kavaref.extension.classOf
 import java.io.Serializable
 
@@ -52,16 +51,18 @@ inline fun <reified T : Any> Intent(action: String, uri: Uri, packageContext: Co
 
 /**
  * Gets the [Serializable] data (compat).
+ * @see IntentCompat.getSerializableExtra
  * @receiver the current intent.
  * @param name the key name.
  * @return [T] or null.
  */
 inline fun <reified T : Serializable> Intent.getSerializableExtraCompat(name: String) =
-    IntentCompat.getSerializableExtra(this, name, classOf<T>(primitiveType = false))
+    getSerializableExtraCompat(classOf<T>(primitiveType = false), name)
 
 /**
  * Gets the [Serializable] data (compat).
  * @see Intent.getSerializableExtraCompat
+ * @see IntentCompat.getSerializableExtra
  * @receiver the current intent.
  * @param type the value type.
  * @param name the key name.
@@ -71,37 +72,19 @@ fun <T : Serializable> Intent.getSerializableExtraCompat(type: Class<T>, name: S
     IntentCompat.getSerializableExtra(this, name, type)
 
 /**
- * Gets the [Serializable] data (compat).
- * @receiver the current intent.
- * @param name the key name.
- * @return [T] or null.
- */
-inline fun <reified T : Serializable> Bundle.getSerializableCompat(name: String) =
-    BundleCompat.getSerializable(this, name, classOf<T>(primitiveType = false))
-
-/**
- * Gets the [Serializable] data (compat).
- * @see Bundle.getSerializableCompat
- * @receiver the current intent.
- * @param type the value type.
- * @param name the key name.
- * @return [T] or null.
- */
-fun <T : Serializable> Bundle.getSerializableCompat(type: Class<T>, name: String) =
-    BundleCompat.getSerializable(this, name, type)
-
-/**
  * Gets the [Parcelable] data (compat).
+ * @see IntentCompat.getParcelableExtra
  * @receiver the current intent.
  * @param name the key name.
  * @return [T] or null.
  */
 inline fun <reified T : Parcelable> Intent.getParcelableExtraCompat(name: String) =
-    IntentCompat.getParcelableExtra(this, name, classOf<T>())
+    getParcelableExtraCompat(classOf<T>(), name)
 
 /**
  * Gets the [Parcelable] data (compat).
  * @see Intent.getParcelableExtraCompat
+ * @see IntentCompat.getParcelableExtra
  * @receiver the current intent.
  * @param type the value type.
  * @param name the key name.
@@ -111,21 +94,45 @@ fun <T : Parcelable> Intent.getParcelableExtraCompat(type: Class<T>, name: Strin
     IntentCompat.getParcelableExtra(this, name, type)
 
 /**
- * Gets the [Parcelable] data (compat).
+ * Gets the [Parcelable] array data (compat).
+ * @see IntentCompat.getParcelableArrayExtra
  * @receiver the current intent.
  * @param name the key name.
- * @return [T] or null.
+ * @return [Array]<[Parcelable]> or null.
  */
-inline fun <reified T : Parcelable> Bundle.getParcelableCompat(name: String) =
-    BundleCompat.getParcelable(this, name, classOf<T>())
+inline fun <reified T : Parcelable> Intent.getParcelableArrayExtraCompat(name: String) =
+    getParcelableArrayExtraCompat(classOf<T>(), name)
 
 /**
- * Gets the [Parcelable] data (compat).
- * @see Bundle.getParcelableCompat
+ * Gets the [Parcelable] array data (compat).
+ * @see Intent.getParcelableArrayExtraCompat
+ * @see IntentCompat.getParcelableArrayExtra
  * @receiver the current intent.
- * @param type the value type.
+ * @param type the element type.
  * @param name the key name.
- * @return [T] or null.
+ * @return [Array]<[Parcelable]> or null.
  */
-fun <T : Parcelable> Bundle.getParcelableCompat(type: Class<T>, name: String) =
-    BundleCompat.getParcelable(this, name, type)
+fun <T : Parcelable> Intent.getParcelableArrayExtraCompat(type: Class<T>, name: String) =
+    IntentCompat.getParcelableArrayExtra(this, name, type)
+
+/**
+ * Gets the [Parcelable] array list data (compat).
+ * @see IntentCompat.getParcelableArrayListExtra
+ * @receiver the current intent.
+ * @param name the key name.
+ * @return [ArrayList]<[T]> or null.
+ */
+inline fun <reified T : Parcelable> Intent.getParcelableArrayListExtraCompat(name: String) =
+    getParcelableArrayListExtraCompat(classOf<T>(), name)
+
+/**
+ * Gets the [Parcelable] array list data (compat).
+ * @see Intent.getParcelableArrayListExtraCompat
+ * @see IntentCompat.getParcelableArrayListExtra
+ * @receiver the current intent.
+ * @param type the element type.
+ * @param name the key name.
+ * @return [ArrayList]<[T]> or null.
+ */
+fun <T : Parcelable> Intent.getParcelableArrayListExtraCompat(type: Class<T>, name: String) =
+    IntentCompat.getParcelableArrayListExtra(this, name, type)

@@ -30,53 +30,23 @@ import com.android.tools.lint.detector.api.JavaContext
 import com.android.tools.lint.detector.api.Scope
 import com.android.tools.lint.detector.api.Severity
 import com.highcapable.betterandroid.system.extension.lint.DeclaredSymbol
-import com.highcapable.betterandroid.system.extension.lint.detector.extension.asCall
 import com.highcapable.betterandroid.system.extension.lint.detector.extension.buildReplaceFix
 import com.highcapable.betterandroid.system.extension.lint.detector.extension.createKotlinOnlyUastHandler
-import com.highcapable.betterandroid.system.extension.lint.detector.extension.displayShortName
-import com.highcapable.betterandroid.system.extension.lint.detector.extension.extendsClass
-import com.highcapable.betterandroid.system.extension.lint.detector.extension.receiverPrefix
-import com.highcapable.betterandroid.system.extension.lint.detector.extension.resolveStaticClassLiteralType
-import com.highcapable.betterandroid.system.extension.lint.detector.extension.unwrapParenthesized
-import org.jetbrains.uast.UBinaryExpressionWithType
+import com.highcapable.betterandroid.system.extension.lint.detector.matcher.ComponentUsageMatcher
+import org.jetbrains.kotlin.analysis.api.analyze
+import org.jetbrains.kotlin.psi.KtCallExpression
 import org.jetbrains.uast.UCallExpression
-import org.jetbrains.uast.UElement
-import org.jetbrains.uast.UParenthesizedExpression
-import org.jetbrains.uast.UastBinaryExpressionWithTypeKind
 
 class IntentUsageDetector : Detector(), Detector.UastScanner {
 
     companion object {
 
-        private const val INTENT_CLASS = "android.content.Intent"
-        private const val BUNDLE_CLASS = "android.os.Bundle"
-        private const val PARCELABLE_CLASS = "android.os.Parcelable"
-        private const val SERIALIZABLE_CLASS = "java.io.Serializable"
-
-        private const val GET_PARCELABLE_EXTRA_METHOD = "getParcelableExtra"
-        private const val GET_PARCELABLE_METHOD = "getParcelable"
-        private const val GET_SERIALIZABLE_EXTRA_METHOD = "getSerializableExtra"
-        private const val GET_SERIALIZABLE_METHOD = "getSerializable"
-
-        private const val GET_PARCELABLE_EXTRA_COMPAT = "getParcelableExtraCompat"
-        private const val GET_PARCELABLE_COMPAT = "getParcelableCompat"
-        private const val GET_SERIALIZABLE_EXTRA_COMPAT = "getSerializableExtraCompat"
-        private const val GET_SERIALIZABLE_COMPAT = "getSerializableCompat"
-
-        private const val INTENT_FUNCTION = "Intent"
-
-        private const val AS_OPERATOR = "as"
-        private const val SAFE_AS_OPERATOR = "as?"
-        private const val NOT_NULL_ASSERTION = "!!"
-        private const val NULLABLE_SUFFIX = "?"
-
         val ISSUE = Issue.create(
             id = "ReplaceWithIntentExtension",
             briefDescription = "Use system-extension's intent extensions instead",
             explanation = """
-                Using official `Intent` constructors for component targets, or `Intent` and \
-                `Bundle` parcelable or serializable access APIs, can be simplified by using \
-                extensions from BetterAndroid system-extension library.
+                Using component-targeted `Intent` constructors, `IntentCompat` or typed `Intent` access APIs can be simplified \
+                by using extensions from BetterAndroid system-extension library.
 
                 See the documentation for more details:
                 - English: https://betterandroid.github.io/BetterAndroid/en/library/system-extension#intent-extension
@@ -84,214 +54,77 @@ class IntentUsageDetector : Detector(), Detector.UastScanner {
 
                 The `Intent.kt` provides:
                 - Generic component-targeted `Intent(...)` helpers
-                - Generic compat access APIs for `Parcelable` and `Serializable`
-                - Consistent usage across both `Intent` and `Bundle`
-                - Less version-specific API branching in call sites
-                - Better readability and maintainability
+                - Parcelable and Serializable extra access extensions
+                - Parcelable array and ArrayList access extensions
 
                 Examples:
                 ```kotlin
                 // Before
                 Intent(context, DemoActivity::class.java)
                 Intent(Intent.ACTION_VIEW, uri, context, DemoActivity::class.java)
-                intent.getParcelableExtra("parcelable", DemoParcelable::class.java)
-                bundle.getParcelable("parcelable", DemoParcelable::class.java)
-                intent.getSerializableExtra("serializable", DemoSerializable::class.java)
-                bundle.getSerializable("serializable", DemoSerializable::class.java)
-                intent.getParcelableExtra("parcelable") as? DemoParcelable
-                bundle.getSerializable("serializable") as DemoSerializable
+                IntentCompat.getParcelableExtra(intent, "parcelable", type)
+                IntentCompat.getSerializableExtra(intent, "serializable", serializableType)
+                IntentCompat.getParcelableArrayExtra(intent, "array", type)
+                IntentCompat.getParcelableArrayListExtra<DemoParcelable>(intent, "list", type)
+                intent.getParcelableExtra<DemoParcelable>("typed", DemoParcelable::class.java)
+                intent.getSerializableExtra<DemoSerializable>("typed", DemoSerializable::class.java)
+                intent.getParcelableExtra<Parcelable>("required") as DemoParcelable
+                intent.getParcelableExtra<Parcelable>("optional") as? DemoParcelable
+                intent.getParcelableExtra<DemoParcelable>("asserted")!!
+                intent.getSerializableExtra("required") as DemoSerializable
+                intent.getSerializableExtra("optional") as? DemoSerializable
 
                 // After
                 Intent<DemoActivity>(context)
                 Intent<DemoActivity>(Intent.ACTION_VIEW, uri, context)
-                intent.getParcelableExtraCompat<DemoParcelable>("parcelable")
-                bundle.getParcelableCompat<DemoParcelable>("parcelable")
-                intent.getSerializableExtraCompat<DemoSerializable>("serializable")
-                bundle.getSerializableCompat<DemoSerializable>("serializable")
-                intent.getParcelableExtraCompat<DemoParcelable>("parcelable")
-                bundle.getSerializableCompat<DemoSerializable>("serializable")!!
+                intent.getParcelableExtraCompat(name = "parcelable", type = type)
+                intent.getSerializableExtraCompat(name = "serializable", type = serializableType)
+                intent.getParcelableArrayExtraCompat(name = "array", type = type)
+                intent.getParcelableArrayListExtraCompat<DemoParcelable>(name = "list", type = type)
+                intent.getParcelableExtraCompat<DemoParcelable>(name = "typed", type = DemoParcelable::class.java)
+                intent.getSerializableExtraCompat<DemoSerializable>(name = "typed", type = DemoSerializable::class.java)
+                intent.getParcelableExtraCompat<DemoParcelable>("required")!!
+                intent.getParcelableExtraCompat<DemoParcelable>("optional")
+                intent.getParcelableExtraCompat<DemoParcelable>("asserted")!!
+                intent.getSerializableExtraCompat<DemoSerializable>("required")!!
+                intent.getSerializableExtraCompat<DemoSerializable>("optional")
                 ```
             """.trimIndent(),
             category = Category.PRODUCTIVITY,
             priority = 5,
             severity = Severity.INFORMATIONAL,
-            implementation = Implementation(
-                IntentUsageDetector::class.java,
-                Scope.JAVA_FILE_SCOPE
-            )
+            implementation = Implementation(IntentUsageDetector::class.java, Scope.JAVA_FILE_SCOPE)
         )
     }
 
-    override fun getApplicableUastTypes(): List<Class<out UElement>> = listOf(
-        UCallExpression::class.java,
-        UBinaryExpressionWithType::class.java
-    )
+    override fun getApplicableUastTypes() = listOf(UCallExpression::class.java)
 
     override fun createUastHandler(context: JavaContext) = context.createKotlinOnlyUastHandler(object : UElementHandler() {
 
-        private val visitedBinaryExpressionsWithType = hashSetOf<Any>()
-
         override fun visitCallExpression(node: UCallExpression) {
-            reportIntentConstructor(node)
-            reportExplicitTypedCompat(node)
-            reportGenericParcelable(node)
-        }
+            val call = node.sourcePsi as? KtCallExpression ?: return
+            val match = analyze(call) {
+                ComponentUsageMatcher(context, this).match(node, ComponentUsageMatcher.Component.INTENT)
+            } ?: return
+            val replacement = match.replacement
+            val message = if (replacement == null)
+                "Consider using `Intent.${match.function}()`"
+            else "Can be replaced with `${match.displayReplacement}`"
 
-        override fun visitBinaryExpressionWithType(node: UBinaryExpressionWithType) {
-            node.sourcePsi?.let { if (!visitedBinaryExpressionsWithType.add(it)) return }
-            if (node.operationKind !is UastBinaryExpressionWithTypeKind.TypeCast) return
-            if (node.operationKind.name != AS_OPERATOR && node.operationKind.name != SAFE_AS_OPERATOR) return
-
-            val call = node.operand.unwrapParenthesized().asCall() ?: return
-            val compat = resolveCompat(call) ?: return
-            if (call.valueArguments.size != 1) return
-
-            // This is the `getParcelableExtra(...) as/as? Type` pattern.
-            val key = call.valueArguments[0].asSourceString()
-            if (!node.typeReference?.type.extendsClass(context, compat.requiredClass)) return
-            val castType = node.resolveCastType() ?: return
-            val isNullableCast = node.operationKind.name == SAFE_AS_OPERATOR || castType.isNullable
-
-            val notNullAssertion = if (isNullableCast) "" else NOT_NULL_ASSERTION
-            val replacement = "${call.receiverPrefix()}${compat.functionName}<${castType.name}>($key)$notNullAssertion"
-            reportAndFix(node, replacement, compat.importTarget, fixName = compat.functionName)
-        }
-
-        private fun reportExplicitTypedCompat(node: UCallExpression) {
-            if (node.valueArguments.size != 2) return
-            val compat = resolveCompat(node) ?: return
-
-            // This is the `getParcelableExtra(name, Type::class.java)` pattern.
-            val key = node.valueArguments[0].asSourceString()
-            val type = node.valueArguments[1].resolveStaticClassLiteralType() ?: return
-
-            val receiverPrefix = node.receiverPrefix()
-            val replacement = "$receiverPrefix${compat.functionName}<$type>($key)"
-            val displayReplacement = "$receiverPrefix${compat.functionName}<${type.displayShortName()}>($key)"
-            reportAndFix(node, replacement, compat.importTarget, displayReplacement, compat.functionName)
-        }
-
-        private fun reportIntentConstructor(node: UCallExpression) {
-            val method = node.resolve() ?: return
-
-            // Validate that it is the `Intent` constructor.
-            if (!method.isConstructor || method.containingClass?.qualifiedName != INTENT_CLASS) return
-
-            // This is the `Intent(context, Target::class.java)` or `Intent(action, uri, context, Target::class.java)` pattern.
-            val replacement = when (node.valueArguments.size) {
-                2 -> {
-                    val contextText = node.valueArguments[0].asSourceString()
-                    val type = node.valueArguments[1].resolveStaticClassLiteralType() ?: return
-                    IntentReplacement(
-                        replacement = "$INTENT_FUNCTION<$type>($contextText)",
-                        displayReplacement = "$INTENT_FUNCTION<${type.displayShortName()}>($contextText)"
+            context.report(
+                issue = ISSUE,
+                scope = node,
+                location = context.getLocation(match.expression),
+                message = message,
+                quickfixData = replacement?.let {
+                    buildReplaceFix(
+                        "Replace with '${match.function}'",
+                        it,
+                        "${DeclaredSymbol.COMPONENT_PACKAGE}.${match.function}",
+                        *match.imports.toTypedArray()
                     )
                 }
-                4 -> {
-                    val action = node.valueArguments[0].asSourceString()
-                    val uri = node.valueArguments[1].asSourceString()
-                    val contextText = node.valueArguments[2].asSourceString()
-                    val type = node.valueArguments[3].resolveStaticClassLiteralType() ?: return
-                    IntentReplacement(
-                        replacement = "$INTENT_FUNCTION<$type>($action, $uri, $contextText)",
-                        displayReplacement = "$INTENT_FUNCTION<${type.displayShortName()}>($action, $uri, $contextText)"
-                    )
-                }
-                else -> return
-            }
-
-            reportAndFix(
-                node = node,
-                replacement = replacement.replacement,
-                importTarget = "${DeclaredSymbol.COMPONENT_PACKAGE}.$INTENT_FUNCTION",
-                displayReplacement = replacement.displayReplacement,
-                fixName = INTENT_FUNCTION
             )
         }
-
-        private fun reportGenericParcelable(node: UCallExpression) {
-            if (node.isInsideTypeCast()) return
-            val compat = resolveCompat(node) ?: return
-            if (compat.functionName != GET_PARCELABLE_EXTRA_COMPAT && compat.functionName != GET_PARCELABLE_COMPAT) return
-            if (node.valueArguments.size != 1) return
-
-            // This is the legacy generic `getParcelableExtra<Type>(name)` pattern.
-            val key = node.valueArguments[0].asSourceString()
-            val type = node.typeArguments.firstOrNull()?.canonicalText ?: return
-
-            val receiverPrefix = node.receiverPrefix()
-            val replacement = "$receiverPrefix${compat.functionName}<$type>($key)"
-            val displayReplacement = "$receiverPrefix${compat.functionName}<${type.displayShortName()}>($key)"
-            reportAndFix(node, replacement, compat.importTarget, displayReplacement, compat.functionName)
-        }
-
-        private fun resolveCompat(node: UCallExpression): CompatTarget? {
-            val method = node.resolve() ?: return null
-
-            // Validate that it belongs to `Intent` or `Bundle`.
-            return when {
-                context.evaluator.isMemberInClass(method, INTENT_CLASS) && node.methodName == GET_PARCELABLE_EXTRA_METHOD ->
-                    CompatTarget(GET_PARCELABLE_EXTRA_COMPAT, PARCELABLE_CLASS)
-                context.evaluator.isMemberInClass(method, BUNDLE_CLASS) && node.methodName == GET_PARCELABLE_METHOD ->
-                    CompatTarget(GET_PARCELABLE_COMPAT, PARCELABLE_CLASS)
-                context.evaluator.isMemberInClass(method, INTENT_CLASS) && node.methodName == GET_SERIALIZABLE_EXTRA_METHOD ->
-                    CompatTarget(GET_SERIALIZABLE_EXTRA_COMPAT, SERIALIZABLE_CLASS)
-                context.evaluator.isMemberInClass(method, BUNDLE_CLASS) && node.methodName == GET_SERIALIZABLE_METHOD ->
-                    CompatTarget(GET_SERIALIZABLE_COMPAT, SERIALIZABLE_CLASS)
-                else -> null
-            }
-        }
-
-        private fun UCallExpression.isInsideTypeCast(): Boolean {
-            var parent = uastParent
-            while (parent is UParenthesizedExpression) parent = parent.uastParent
-
-            return parent is UBinaryExpressionWithType
-        }
-
-        private fun UBinaryExpressionWithType.resolveCastType(): CastType? {
-            val type = typeReference?.asSourceString()?.trim() ?: return null
-            val isNullable = type.endsWith(NULLABLE_SUFFIX)
-
-            return CastType(
-                name = if (isNullable) type.dropLast(1).trimEnd() else type,
-                isNullable = isNullable
-            )
-        }
-
-        private fun reportAndFix(
-            node: UElement,
-            replacement: String,
-            importTarget: String,
-            displayReplacement: String = replacement,
-            fixName: String
-        ) = context.report(
-            issue = ISSUE,
-            scope = node,
-            location = context.getLocation(node),
-            message = "Can be replaced with `$displayReplacement`",
-            quickfixData = buildReplaceFix(
-                name = "Replace with '$fixName'",
-                replacement = replacement,
-                imports = arrayOf(importTarget)
-            )
-        )
     })
-
-    private data class CompatTarget(
-        val functionName: String,
-        val requiredClass: String
-    ) {
-        val importTarget = "${DeclaredSymbol.COMPONENT_PACKAGE}.$functionName"
-    }
-
-    private data class IntentReplacement(
-        val replacement: String,
-        val displayReplacement: String
-    )
-
-    private data class CastType(
-        val name: String,
-        val isNullable: Boolean
-    )
 }

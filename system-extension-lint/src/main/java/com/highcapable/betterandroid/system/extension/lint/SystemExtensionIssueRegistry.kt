@@ -30,8 +30,10 @@ import com.highcapable.betterandroid.generated.BetterAndroidProperties
 import com.highcapable.betterandroid.system.extension.lint.detector.AndroidVersionUsageDetector
 import com.highcapable.betterandroid.system.extension.lint.detector.ApplicationUsageDetector
 import com.highcapable.betterandroid.system.extension.lint.detector.BroadcastUsageDetector
+import com.highcapable.betterandroid.system.extension.lint.detector.BundleUsageDetector
 import com.highcapable.betterandroid.system.extension.lint.detector.ClipboardUsageDetector
 import com.highcapable.betterandroid.system.extension.lint.detector.IntentUsageDetector
+import com.highcapable.betterandroid.system.extension.lint.detector.ParcelUsageDetector
 import com.highcapable.betterandroid.system.extension.lint.detector.ServiceUsageDetector
 
 class SystemExtensionIssueRegistry : IssueRegistry() {
@@ -41,6 +43,8 @@ class SystemExtensionIssueRegistry : IssueRegistry() {
         BroadcastUsageDetector.ISSUE,
         ClipboardUsageDetector.ISSUE,
         IntentUsageDetector.ISSUE,
+        BundleUsageDetector.ISSUE,
+        ParcelUsageDetector.ISSUE,
         ServiceUsageDetector.ISSUE,
         AndroidVersionUsageDetector.ISSUE
     )
