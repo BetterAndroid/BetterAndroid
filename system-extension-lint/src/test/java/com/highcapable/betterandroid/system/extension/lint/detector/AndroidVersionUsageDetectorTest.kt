@@ -32,7 +32,7 @@ import org.junit.Test
 /**
  * Checks SDK guards, callback boundaries and version usage fixes.
  */
-class AndroidVersionTest {
+class AndroidVersionUsageDetectorTest {
 
     companion object {
 
